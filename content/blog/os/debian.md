@@ -80,7 +80,7 @@ apt install \
   btrfs-progs \
   grub-efi-amd64 efibootmgr \ # Boot
   network-manager locales tzdata \ # Network, locale, timezone
-  sudo curl wget adduser \
+  sudo curl wget adduser kbd \ # nvidia-sleep.sh needs fgconsole & chvt（in the kbd package）
   intel-microcode firmware-linux # Microcode and drivers
 ```
 

@@ -80,7 +80,7 @@ apt install \
   btrfs-progs \
   grub-efi-amd64 efibootmgr \ # Boot
   network-manager locales tzdata \ # 网络 地区 时区
-  sudo curl wget adduser \
+  sudo curl wget adduser kbd \ # nvidia-sleep.sh需要fgconsole和chvt（位于kbd内）
   intel-microcode firmware-linux # 微码 驱动
 ```
 
