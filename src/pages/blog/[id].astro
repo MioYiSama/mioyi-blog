@@ -1,7 +1,7 @@
 ---
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
-import { marked } from "marked";
+import { parseMarkdown } from "@/lib/markdown";
 
 export async function getStaticPaths() {
     const result: Array<{
@@ -13,7 +13,7 @@ export async function getStaticPaths() {
         const name = path.basename(p, ".md");
         const content = await fs.readFile(p, { encoding: "utf-8" });
 
-        const md = await marked.parse(content, { async: true });
+        const md = await parseMarkdown(content);
 
         result.push({
             params: { id: name },
@@ -27,4 +27,4 @@ export async function getStaticPaths() {
 const { content } = Astro.props;
 ---
 
-<div set:html={content} />
+<article set:html={content} />
