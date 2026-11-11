@@ -1,24 +1,24 @@
 ---
 import { getCollection, render } from "astro:content";
+import "katex/dist/katex.min.css";
 
 export async function getStaticPaths() {
-    const docs = await getCollection("blogs");
-    return docs.map((entry) => ({
+    const blogs = await getCollection("blogs");
+
+    return blogs.map((entry) => ({
         params: { slug: entry.id }, // 例如 "guide/advanced/config"
         props: { entry },
     }));
 }
 
 const { entry } = Astro.props;
-const { Content, headings } = await render(entry);
+const { Content } = await render(entry);
 ---
 
 <html>
-    <head>
-        <title>{entry.data.title ?? entry.id}</title>
-    </head>
+    <head></head>
     <body>
-        <h1>{entry.data.title}</h1>
+        <p>{JSON.stringify(entry.data.tags)}</p>
         <Content />
     </body>
 </html>
