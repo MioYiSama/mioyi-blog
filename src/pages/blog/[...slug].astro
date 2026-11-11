@@ -1,0 +1,24 @@
+---
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+    const docs = await getCollection("blogs");
+    return docs.map((entry) => ({
+        params: { slug: entry.id }, // 例如 "guide/advanced/config"
+        props: { entry },
+    }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+
+<html>
+    <head>
+        <title>{entry.data.title ?? entry.id}</title>
+    </head>
+    <body>
+        <h1>{entry.data.title}</h1>
+        <Content />
+    </body>
+</html>

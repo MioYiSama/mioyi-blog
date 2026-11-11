@@ -17,11 +17,14 @@
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
     "tailwindcss": "^4.3.5",
-    "unified": "^11.0.5"
+    "unified": "^11.0.5",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "@types/mdast": "^4.0.4",
     "@types/node": "^26.6.6",
+    "astro-compressor": "^2.0.1",
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "7.1.0-beta",
     "vite": "npm:@voidzero-dev/vite-plus-core@1.5.1",
