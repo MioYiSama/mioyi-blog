@@ -1,0 +1,28 @@
+---
+import { i18n, getLocale } from "@/i18n";
+import "@/styles/global.css";
+
+interface Props {
+    title?: string;
+}
+
+Astro.locals.locale = getLocale(Astro.currentLocale);
+const locale = Astro.locals.locale;
+
+const defaultTitle = i18n[Astro.locals.locale].title;
+
+const { title } = Astro.props;
+
+const x = title === undefined ? defaultTitle : `${title} | ${defaultTitle}`;
+---
+
+<html lang={locale}>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{x}</title>
+    </head>
+    <body>
+        <slot />
+    </body>
+</html>

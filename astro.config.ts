@@ -3,14 +3,15 @@ import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 import { satteri } from "@astrojs/markdown-satteri";
 import { satteriKatex } from "satteri-katex";
+import { locales, defaultLocale } from "./src/i18n";
 
 export default defineConfig({
   integrations: [sitemap()],
   site: "https://www.mioyi.net",
   output: "static",
   i18n: {
-    locales: ["en", "zh"],
-    defaultLocale: "en",
+    locales,
+    defaultLocale,
   },
   markdown: {
     processor: satteri({

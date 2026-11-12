@@ -1,24 +1,39 @@
 ---
 import { getCollection, render } from "astro:content";
-import "katex/dist/katex.min.css";
 
 export async function getStaticPaths() {
     const blogs = await getCollection("blogs");
 
-    return blogs.map((entry) => ({
-        params: { slug: entry.id }, // 例如 "guide/advanced/config"
-        props: { entry },
+    function getSlug(blog: any): string | undefined {
+        return blog.id;
+    }
+
+    return blogs.map((blog) => ({
+        params: { slug: getSlug(blog) },
+        props: { blog },
     }));
 }
 
-const { entry } = Astro.props;
-const { Content } = await render(entry);
+import Document from "@/layouts/Document.astro";
+import "katex/dist/katex.min.css";
+
+const { blog } = Astro.props;
+const { Content, headings } = await render(blog);
+
+const title = headings.find((heading) => heading.depth === 1)?.text;
+// blog.data -> frontmatter
 ---
 
-<html>
-    <head></head>
-    <body>
-        <p>{JSON.stringify(entry.data.tags)}</p>
+<Document title={title}>
+    <div>
+        <p>Tags:</p>
+        <ul>
+            {blog.data.tags.map((tag) => (
+                <li>{tag}</li>
+            ))}
+        </ul>
+    </div>
+    <article class="prose lg:prose-xl">
         <Content />
-    </body>
-</html>
+    </article>
+</Document>
