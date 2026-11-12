@@ -1,0 +1,28 @@
+---
+import Document from "@/layouts/Document.astro";
+import { getCollection } from "astro:content";
+import { parseBlog } from "@/i18n";
+
+const blogs = await getCollection("blogs");
+
+const filteredBlogs = blogs.filter((blog) => {
+    if (!blog.filePath) return false;
+
+    const locale = parseBlog(blog.filePath).locale;
+    return Astro.locals.locale === locale;
+});
+
+console.log(filteredBlogs);
+
+const tags = Array.from(
+    new Set(filteredBlogs.flatMap((blog) => blog.data.tags)),
+);
+---
+
+<Document>
+    <h1>Tag List</h1>
+
+    {tags.map((tag) => (
+        <p>#{tag}</p>
+    ))}
+</Document>

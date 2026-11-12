@@ -1,0 +1,14 @@
+---
+import Document from "./Document.astro";
+import { defaultLocale, type Locale } from "@/i18n";
+
+interface Props {
+    locale?: Locale;
+}
+
+const { locale = defaultLocale } = Astro.props;
+---
+
+<Document>
+    <p></p>
+</Document>

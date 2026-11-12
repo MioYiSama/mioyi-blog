@@ -8,19 +8,17 @@ interface Props {
 
 Astro.locals.locale = getLocale(Astro.currentLocale);
 const locale = Astro.locals.locale;
-
-const defaultTitle = i18n[Astro.locals.locale].title;
+const { title: siteTitle, description } = i18n[locale];
 
 const { title } = Astro.props;
-
-const x = title === undefined ? defaultTitle : `${title} | ${defaultTitle}`;
 ---
 
 <html lang={locale}>
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>{x}</title>
+        <title>{title === undefined ? siteTitle : `${title} | ${siteTitle}`}</title>
+        <meta name="description" content={description} />
     </head>
     <body>
         <slot />

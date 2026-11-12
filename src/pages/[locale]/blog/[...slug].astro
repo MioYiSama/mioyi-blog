@@ -1,0 +1,26 @@
+---
+import { getCollection, render } from "astro:content";
+import Document from "@/layouts/Document.astro";
+import "katex/dist/katex.min.css";
+
+export async function getStaticPaths() {
+    const blogs = await getCollection("blogs");
+
+    return blogs.map((blog) => ({
+        params: { slug: blog.id },
+        props: { blog },
+    }));
+}
+
+const { blog } = Astro.props;
+const { Content, headings } = await render(blog);
+
+const title = headings.find((heading) => heading.depth === 1)?.text;
+// blog.data -> frontmatter
+---
+
+<Document title={title}>
+    <article class="prose lg:prose-xl">
+        <Content />
+    </article>
+</Document>

@@ -1,21 +1,16 @@
 ---
 import { getCollection, render } from "astro:content";
+import Document from "@/layouts/Document.astro";
+import "katex/dist/katex.min.css";
 
 export async function getStaticPaths() {
     const blogs = await getCollection("blogs");
 
-    function getSlug(blog: any): string | undefined {
-        return blog.id;
-    }
-
     return blogs.map((blog) => ({
-        params: { slug: getSlug(blog) },
+        params: { slug: blog.id },
         props: { blog },
     }));
 }
-
-import Document from "@/layouts/Document.astro";
-import "katex/dist/katex.min.css";
 
 const { blog } = Astro.props;
 const { Content, headings } = await render(blog);
@@ -25,14 +20,6 @@ const title = headings.find((heading) => heading.depth === 1)?.text;
 ---
 
 <Document title={title}>
-    <div>
-        <p>Tags:</p>
-        <ul>
-            {blog.data.tags.map((tag) => (
-                <li>{tag}</li>
-            ))}
-        </ul>
-    </div>
     <article class="prose lg:prose-xl">
         <Content />
     </article>
