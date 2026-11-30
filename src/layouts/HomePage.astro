@@ -20,25 +20,26 @@ const { locale } = Astro.props;
 const i18n = getI18n(locale);
 const blogs = await getBlogs(locale);
 const tags = await getTags(locale);
+// Code first, then public profiles (international, then Chinese, video next to video), direct contact last.
 const socials = [
     { label: "GitHub", href: "https://github.com/MioYiSama", icon: "icon-[simple-icons--github]" },
-    { label: i18n.home.email, href: "mailto:mioyisama@gmail.com", icon: "icon-[lucide--mail]" },
     { label: "X", href: "https://x.com/mioyi_sama", icon: "icon-[simple-icons--x]" },
     { label: "YouTube", href: "https://www.youtube.com/@MioYiSama", icon: "icon-[simple-icons--youtube]" },
-    { label: "QQ", href: "https://qm.qq.com/q/bYeVaQXJ9m", icon: "icon-[simple-icons--qq]" },
     { label: "Bilibili", href: "https://space.bilibili.com/3546701476399826", icon: "icon-[simple-icons--bilibili]" },
-    { label: i18n.home.zhihu, href: "https://www.zhihu.com/people/MioYiSama", icon: "icon-[simple-icons--zhihu]" },
-    {
-        label: i18n.home.xiaohongshu,
-        href: "https://www.xiaohongshu.com/user/profile/666a283b000000001e00f82f",
-        icon: "icon-[simple-icons--xiaohongshu]",
-    },
     {
         label: i18n.home.douyin,
         href: "https://www.douyin.com/user/MS4wLjABAAAAj8nIm1qpz4CYinDc0wxJfvN0xjlyrufPukkv7LIiIDNW6RxICSatMlKXYM1RHWEd",
         // Douyin shares TikTok's note mark; Simple Icons only ships it under that name.
         icon: "icon-[simple-icons--tiktok]",
     },
+    {
+        label: i18n.home.xiaohongshu,
+        href: "https://www.xiaohongshu.com/user/profile/666a283b000000001e00f82f",
+        icon: "icon-[simple-icons--xiaohongshu]",
+    },
+    { label: i18n.home.zhihu, href: "https://www.zhihu.com/people/MioYiSama", icon: "icon-[simple-icons--zhihu]" },
+    { label: "QQ", href: "https://qm.qq.com/q/bYeVaQXJ9m", icon: "icon-[simple-icons--qq]" },
+    { label: i18n.home.email, href: "mailto:mioyisama@gmail.com", icon: "icon-[lucide--mail]" },
 ];
 
 // Light and dark artwork: the <img> carries the light version, a <source> swaps in the dark one.
