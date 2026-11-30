@@ -17,8 +17,6 @@ const tags = await getTags(locale);
 
 <Document locale={locale} alternates={alternatesFor("")}>
     <h1 class="text-3xl font-bold">{i18n.title}</h1>
-    <p class="mt-2 text-zinc-500 dark:text-zinc-400">{i18n.description}</p>
-
     <section class="mt-10">
         <h2 class="mb-4 text-xl font-semibold">{i18n.home.posts}</h2>
         {blogs.length === 0 ? <p class="text-zinc-500 dark:text-zinc-400">{i18n.blogs.empty}</p> : <PostList blogs={blogs.slice(0, 10)} />}

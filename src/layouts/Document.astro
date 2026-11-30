@@ -19,7 +19,6 @@ const alternateLinks = Object.entries(alternates) as [Locale, string][];
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>{title === undefined ? i18n.title : `${title} | ${i18n.title}`}</title>
-        <meta name="description" content={i18n.description} />
         {
             alternateLinks.map(([l, href]) => (
                 <link rel="alternate" hreflang={localeMeta[l].htmlLang} href={new URL(href, Astro.site)} />

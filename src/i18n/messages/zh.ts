@@ -2,7 +2,6 @@ import type { Messages } from "./en";
 
 export default {
   title: "澪依的博客",
-  description: "TODO",
   nav: { home: "首页", blogs: "文章", tags: "标签", language: "语言" },
   home: { posts: "文章", allPosts: "全部文章 →", tags: "标签", allTags: "全部标签 →" },
   blogs: { title: "全部文章", empty: "暂无文章。" },

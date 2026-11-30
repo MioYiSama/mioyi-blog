@@ -1,6 +1,5 @@
 const en = {
   title: "MioYi's Blog",
-  description: "TODO",
   nav: { home: "Home", blogs: "Blogs", tags: "Tags", language: "Language" },
   home: { posts: "Posts", allPosts: "All posts →", tags: "Tags", allTags: "All tags →" },
   blogs: { title: "All Posts", empty: "No posts yet." },
