@@ -1,0 +1,45 @@
+name: Deploy
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm and Node.js
+        uses: pnpm/setup@v3
+        with:
+          runtime: node@lts
+          cache: true
+
+      - name: Build
+        run: pnpm build
+
+      - name: Precompress with zstd
+        run: |
+          find dist -type f \( \
+            -name "*.html" -o \
+            -name "*.css" -o \
+            -name "*.js" -o \
+            -name "*.md" -o \
+            -name "*.xml" -o \
+            -name "*.json" -o \
+            -name "*.svg" -o \
+            -name "*.webmanifest" \
+          \) -exec zstd -k -19 -q {} \;
+
+      - name: Deploy via rsync
+        uses: easingthemes/ssh-deploy@v6
+        with:
+          ARGS: -rlDz --delete --no-owner --no-group --compress-choice=lz4
+          SOURCE: dist/
+          TARGET: /var/www/blog
+          REMOTE_USER: ${{ secrets.SSH_USER }}
+          REMOTE_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_KEY }}
