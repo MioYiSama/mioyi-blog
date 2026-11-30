@@ -63,15 +63,15 @@ const i18n = getI18n(locale);
     });
 </script>
 
-<header class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-4 px-4 py-6">
-    <div class="flex flex-wrap items-center gap-6">
+<header class="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-6 whitespace-nowrap sm:gap-4">
+    <div class="flex items-center gap-4 sm:gap-6">
         <a href={localizePath(locale)} class="font-semibold underline-offset-4 hover:underline">{i18n.title}</a>
-        <nav class="flex gap-4 text-zinc-500 dark:text-zinc-400">
+        <nav class="flex gap-3 text-zinc-500 sm:gap-4 dark:text-zinc-400">
             <a href={localizePath(locale, "blogs")} class="underline-offset-4 hover:underline">{i18n.nav.blogs}</a>
             <a href={localizePath(locale, "tags")} class="underline-offset-4 hover:underline">{i18n.nav.tags}</a>
         </nav>
     </div>
-    <div class="flex items-center gap-4">
+    <div class="flex items-center gap-1 sm:gap-4">
         <button
             type="button"
             class="search-button grid size-8 cursor-pointer place-items-center rounded-md text-zinc-500 hover:bg-zinc-100 hover:text-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-200"
