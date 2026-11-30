@@ -51,7 +51,14 @@ const iconNames: Record<string, string> = {
   vb: "visualstudio",
   blade: "laravel",
   po: "i18n",
+  plaintext: "document",
 };
+
+/**
+ * Header for fences without a language, with one Shiki can't load (Astro downgrades those to `plaintext`),
+ * or with a special plain language (`text`, `txt`, `plain`, `ansi`).
+ */
+const plainText: LanguageInfo = { id: "plaintext", name: "Plain Text" };
 
 const filenameAttribute = /\bfilename\s*=\s*"([^"]*)"/;
 
@@ -98,16 +105,14 @@ export function codeBlockTransformer(customLanguages: LanguageRegistration[] = [
     name: "mioyi:code-block",
     root(root) {
       const header: Element[] = [];
-      const info = languages.get(this.options.lang.toLowerCase());
-      const src = info === undefined ? undefined : languageIcon(info.id);
+      const info = languages.get(this.options.lang.toLowerCase()) ?? plainText;
+      const src = languageIcon(info.id);
       if (src !== undefined) {
         header.push(h("img", { class: "code-icon", src, alt: "", width: 16, height: 16 }));
       }
       // ```lang {filename="x"} shows the file name in place of the language name.
-      const label = filenameAttribute.exec(String(this.options.meta?.__raw ?? ""))?.[1] ?? info?.name;
-      if (label !== undefined) {
-        header.push(h("span", { class: "code-lang" }, [{ type: "text", value: label }]));
-      }
+      const label = filenameAttribute.exec(String(this.options.meta?.__raw ?? ""))?.[1] ?? info.name;
+      header.push(h("span", { class: "code-lang" }, [{ type: "text", value: label }]));
       header.push(
         h("div", { class: "code-actions" }, [
           h("button", { type: "button", class: "code-button code-copy", hidden: true }, [
