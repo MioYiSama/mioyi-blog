@@ -5,10 +5,10 @@ import { nonDefaultLocales } from "@/i18n";
 import { getBlogs } from "@/lib/blogs";
 
 export const getStaticPaths = (async () =>
-    (await Promise.all(nonDefaultLocales.map(getBlogs))).flat().map((blog) => ({
-        params: { locale: blog.locale, slug: blog.slug },
-        props: { blog },
-    }))) satisfies GetStaticPaths;
+  (await Promise.all(nonDefaultLocales.map(getBlogs))).flat().map((blog) => ({
+    params: { locale: blog.locale, slug: blog.slug },
+    props: { blog },
+  }))) satisfies GetStaticPaths;
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 

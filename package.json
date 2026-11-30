@@ -14,6 +14,7 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "@astrojs/compiler-rs": "^0.5.3",
     "@astrojs/markdown-satteri": "^0.4.10",
     "@astrojs/sitemap": "^3.7.6",
     "@iconify-json/lucide": "^1.2.161",
@@ -25,7 +26,6 @@
     "@types/node": "^26.6.11",
     "github-slugger": "^2.0.0",
     "pagefind": "^1.6.0",
-    "prettier-plugin-astro": "^1.1.2",
     "satteri": "^0.11.7",
     "satteri-katex": "^0.3.0",
     "shiki": "^4.6.0",

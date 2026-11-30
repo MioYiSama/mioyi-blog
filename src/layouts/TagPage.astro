@@ -5,8 +5,8 @@ import { getI18n, type Locale } from "@/i18n";
 import { getBlogsByTag, getTagAlternates, type TagSummary } from "@/lib/blogs";
 
 interface Props {
-    locale: Locale;
-    tag: TagSummary;
+  locale: Locale;
+  tag: TagSummary;
 }
 
 const { locale, tag } = Astro.props;
@@ -15,7 +15,7 @@ const title = i18n.tag.title(tag.tag);
 ---
 
 <Document locale={locale} title={title} alternates={await getTagAlternates(tag.slug)}>
-    <h1 class="text-3xl font-bold">{title}</h1>
-    <p class="mt-2 mb-6 text-zinc-500 dark:text-zinc-400">{i18n.tag.count(tag.count)}</p>
-    <PostList blogs={await getBlogsByTag(locale, tag.slug)} />
+  <h1 class="text-3xl font-bold">{title}</h1>
+  <p class="mt-2 mb-6 text-zinc-500 dark:text-zinc-400">{i18n.tag.count(tag.count)}</p>
+  <PostList blogs={await getBlogsByTag(locale, tag.slug)} />
 </Document>

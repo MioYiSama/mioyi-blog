@@ -5,16 +5,16 @@ import { nonDefaultLocales } from "@/i18n";
 import { getTags } from "@/lib/blogs";
 
 export const getStaticPaths = (async () =>
-    (
-        await Promise.all(
-            nonDefaultLocales.map(async (locale) =>
-                (await getTags(locale)).map((tag) => ({
-                    params: { locale, tag: tag.slug },
-                    props: { locale, tag },
-                })),
-            ),
-        )
-    ).flat()) satisfies GetStaticPaths;
+  (
+    await Promise.all(
+      nonDefaultLocales.map(async (locale) =>
+        (await getTags(locale)).map((tag) => ({
+          params: { locale, tag: tag.slug },
+          props: { locale, tag },
+        })),
+      ),
+    )
+  ).flat()) satisfies GetStaticPaths;
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 

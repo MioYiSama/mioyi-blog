@@ -52,115 +52,115 @@ tlmgr --version
 
 ### 数学公式
 
-| 宏包 | 说明 | 安装命令 |
-|------|------|----------|
-| `amsmath` | `align`、`cases` 等核心数学环境，几乎必装 | `tlmgr install amsmath` |
-| `mathtools` | `amsmath` 超集，修复已知 bug 并扩展更多命令 | `tlmgr install mathtools` |
-| `amsfonts` / `amssymb` | ℝ ∀ ∈ 等数学符号，`\mathbb` 黑板粗体字族 | `tlmgr install amsfonts` |
-| `unicode-math` | XeLaTeX/LuaLaTeX 下使用 Unicode 数学字体 | `tlmgr install unicode-math` |
-| `physics` | `\dv`、`\pdv` 导数，Dirac 括号等物理学快捷命令 | `tlmgr install physics` |
-| `bm` | `\bm{}` 数学粗体，比 `\boldsymbol` 更健壮 | `tlmgr install bm` |
+| 宏包                   | 说明                                           | 安装命令                     |
+| ---------------------- | ---------------------------------------------- | ---------------------------- |
+| `amsmath`              | `align`、`cases` 等核心数学环境，几乎必装      | `tlmgr install amsmath`      |
+| `mathtools`            | `amsmath` 超集，修复已知 bug 并扩展更多命令    | `tlmgr install mathtools`    |
+| `amsfonts` / `amssymb` | ℝ ∀ ∈ 等数学符号，`\mathbb` 黑板粗体字族       | `tlmgr install amsfonts`     |
+| `unicode-math`         | XeLaTeX/LuaLaTeX 下使用 Unicode 数学字体       | `tlmgr install unicode-math` |
+| `physics`              | `\dv`、`\pdv` 导数，Dirac 括号等物理学快捷命令 | `tlmgr install physics`      |
+| `bm`                   | `\bm{}` 数学粗体，比 `\boldsymbol` 更健壮      | `tlmgr install bm`           |
 
 ---
 
 ### 图形绘图
 
-| 宏包 | 说明 | 安装命令 |
-|------|------|----------|
-| `graphicx` | `\includegraphics` 插入图片，几乎必装 | `tlmgr install graphics` |
-| `tikz` / `pgf` | 矢量绘图语言，流程图、电路图、脑图均可 | `tlmgr install pgf` |
-| `pgfplots` | 基于 TikZ 的科学数据图表（折线/柱状/极坐标） | `tlmgr install pgfplots` |
-| `float` | `H` 选项强制浮动体位置，图表不再乱跑 | `tlmgr install float` |
-| `subcaption` | 子图并排与独立编号，替代旧版 `subfig` | `tlmgr install caption` |
-| `wrapfig` | 文字环绕图片布局 | `tlmgr install wrapfig` |
+| 宏包           | 说明                                         | 安装命令                 |
+| -------------- | -------------------------------------------- | ------------------------ |
+| `graphicx`     | `\includegraphics` 插入图片，几乎必装        | `tlmgr install graphics` |
+| `tikz` / `pgf` | 矢量绘图语言，流程图、电路图、脑图均可       | `tlmgr install pgf`      |
+| `pgfplots`     | 基于 TikZ 的科学数据图表（折线/柱状/极坐标） | `tlmgr install pgfplots` |
+| `float`        | `H` 选项强制浮动体位置，图表不再乱跑         | `tlmgr install float`    |
+| `subcaption`   | 子图并排与独立编号，替代旧版 `subfig`        | `tlmgr install caption`  |
+| `wrapfig`      | 文字环绕图片布局                             | `tlmgr install wrapfig`  |
 
 ---
 
 ### 表格
 
-| 宏包 | 说明 | 安装命令 |
-|------|------|----------|
-| `booktabs` | 三线表（`\toprule \midrule \bottomrule`），学术论文标配 | `tlmgr install booktabs` |
-| `tabularx` | `X` 列自动撑满剩余宽度，告别手算列宽 | `tlmgr install tabularx` |
-| `multirow` | `\multirow` 单元格跨行合并 | `tlmgr install multirow` |
-| `longtable` | 自动断页的跨页长表格 | `tlmgr install longtable` |
-| `array` | `>{}<{}` 列前后钩子，`p`/`m`/`b` 列类型扩展 | `tlmgr install array` |
-| `tabularray` | 新一代表格宏包，语法更直观，推荐新项目使用 | `tlmgr install tabularray` |
+| 宏包         | 说明                                                    | 安装命令                   |
+| ------------ | ------------------------------------------------------- | -------------------------- |
+| `booktabs`   | 三线表（`\toprule \midrule \bottomrule`），学术论文标配 | `tlmgr install booktabs`   |
+| `tabularx`   | `X` 列自动撑满剩余宽度，告别手算列宽                    | `tlmgr install tabularx`   |
+| `multirow`   | `\multirow` 单元格跨行合并                              | `tlmgr install multirow`   |
+| `longtable`  | 自动断页的跨页长表格                                    | `tlmgr install longtable`  |
+| `array`      | `>{}<{}` 列前后钩子，`p`/`m`/`b` 列类型扩展             | `tlmgr install array`      |
+| `tabularray` | 新一代表格宏包，语法更直观，推荐新项目使用              | `tlmgr install tabularray` |
 
 ---
 
 ### 参考文献
 
-| 宏包 | 说明 | 安装命令 |
-|------|------|----------|
+| 宏包       | 说明                                          | 安装命令                 |
+| ---------- | --------------------------------------------- | ------------------------ |
 | `biblatex` | 现代参考文献管理，支持国标/APA/Chicago 等风格 | `tlmgr install biblatex` |
-| `biber` | BibLaTeX 推荐后端，替代老旧的 BibTeX | `tlmgr install biber` |
-| `natbib` | `\citet{}`、`\citep{}` 自然科学引用格式 | `tlmgr install natbib` |
+| `biber`    | BibLaTeX 推荐后端，替代老旧的 BibTeX          | `tlmgr install biber`    |
+| `natbib`   | `\citet{}`、`\citep{}` 自然科学引用格式       | `tlmgr install natbib`   |
 
 ---
 
 ### 中文支持
 
-| 宏包 | 说明 | 安装命令 |
-|------|------|----------|
-| `ctex` | 中文排版全家桶：字体、标点、版式一站式配置 | `tlmgr install ctex` |
-| `xeCJK` | XeLaTeX 下细粒度控制中英文混排间距 | `tlmgr install xecjk` |
-| `zhnumber` | 中文数字格式：一、二、三……章节自动转换 | `tlmgr install zhnumber` |
+| 宏包       | 说明                                       | 安装命令                 |
+| ---------- | ------------------------------------------ | ------------------------ |
+| `ctex`     | 中文排版全家桶：字体、标点、版式一站式配置 | `tlmgr install ctex`     |
+| `xeCJK`    | XeLaTeX 下细粒度控制中英文混排间距         | `tlmgr install xecjk`    |
+| `zhnumber` | 中文数字格式：一、二、三……章节自动转换     | `tlmgr install zhnumber` |
 
 ---
 
 ### 代码排版
 
-| 宏包 | 说明 | 安装命令 |
-|------|------|----------|
-| `listings` | 代码语法高亮，支持 50+ 语言，高度可定制 | `tlmgr install listings` |
-| `minted` | 基于 Pygments 的精美代码高亮（需安装 Python） | `tlmgr install minted` |
-| `fancyvrb` | 增强 verbatim 环境，支持行号和帧线 | `tlmgr install fancyvrb` |
+| 宏包       | 说明                                          | 安装命令                 |
+| ---------- | --------------------------------------------- | ------------------------ |
+| `listings` | 代码语法高亮，支持 50+ 语言，高度可定制       | `tlmgr install listings` |
+| `minted`   | 基于 Pygments 的精美代码高亮（需安装 Python） | `tlmgr install minted`   |
+| `fancyvrb` | 增强 verbatim 环境，支持行号和帧线            | `tlmgr install fancyvrb` |
 
 ---
 
 ### 页面布局
 
-| 宏包 | 说明 | 安装命令 |
-|------|------|----------|
+| 宏包       | 说明                                   | 安装命令                 |
+| ---------- | -------------------------------------- | ------------------------ |
 | `geometry` | 页面尺寸与页边距设置，比手动设参数安全 | `tlmgr install geometry` |
-| `fancyhdr` | 页眉页脚自定义，可自动填入章节名 | `tlmgr install fancyhdr` |
-| `titlesec` | 章节标题字体、颜色、间距深度定制 | `tlmgr install titlesec` |
-| `setspace` | 1.5 倍/双倍行距，毕业论文格式常用 | `tlmgr install setspace` |
-| `parskip` | 以段间距代替首行缩进，欧式排版风格 | `tlmgr install parskip` |
+| `fancyhdr` | 页眉页脚自定义，可自动填入章节名       | `tlmgr install fancyhdr` |
+| `titlesec` | 章节标题字体、颜色、间距深度定制       | `tlmgr install titlesec` |
+| `setspace` | 1.5 倍/双倍行距，毕业论文格式常用      | `tlmgr install setspace` |
+| `parskip`  | 以段间距代替首行缩进，欧式排版风格     | `tlmgr install parskip`  |
 
 ---
 
 ### 超链接
 
-| 宏包 | 说明 | 安装命令 |
-|------|------|----------|
-| `hyperref` | PDF 超链接、书签、元数据，**务必最后加载** | `tlmgr install hyperref` |
+| 宏包       | 说明                                                       | 安装命令                 |
+| ---------- | ---------------------------------------------------------- | ------------------------ |
+| `hyperref` | PDF 超链接、书签、元数据，**务必最后加载**                 | `tlmgr install hyperref` |
 | `cleveref` | `\cref{}` 自动加"图""表""节"等前缀，加载在 `hyperref` 之后 | `tlmgr install cleveref` |
-| `xurl` | URL 在任意字符处断行，防止溢出页面边界 | `tlmgr install xurl` |
+| `xurl`     | URL 在任意字符处断行，防止溢出页面边界                     | `tlmgr install xurl`     |
 
 ---
 
 ### 字体与颜色
 
-| 宏包 | 说明 | 安装命令 |
-|------|------|----------|
-| `fontspec` | XeLaTeX/LuaLaTeX 下加载系统 OpenType 字体 | `tlmgr install fontspec` |
-| `xcolor` | 颜色支持，`[svgnames]` 启用 147 种标准色名 | `tlmgr install xcolor` |
+| 宏包        | 说明                                       | 安装命令                  |
+| ----------- | ------------------------------------------ | ------------------------- |
+| `fontspec`  | XeLaTeX/LuaLaTeX 下加载系统 OpenType 字体  | `tlmgr install fontspec`  |
+| `xcolor`    | 颜色支持，`[svgnames]` 启用 147 种标准色名 | `tlmgr install xcolor`    |
 | `microtype` | 字符微突出和间距微调，显著提升段落排版质量 | `tlmgr install microtype` |
 
 ---
 
 ### 实用工具
 
-| 宏包 | 说明 | 安装命令 |
-|------|------|----------|
-| `enumitem` | 列表完全定制：间距、标签格式、嵌套层级 | `tlmgr install enumitem` |
-| `siunitx` | `\SI{9.8}{\metre\per\second\squared}` 物理单位排版 | `tlmgr install siunitx` |
-| `csquotes` | 语言感知智能引号，与 `biblatex` 配合必备 | `tlmgr install csquotes` |
-| `tcolorbox` | 彩色信息框、定理框、侧边栏高亮装饰 | `tlmgr install tcolorbox` |
-| `todonotes` | `\todo{}` 边注待办，写作修改阶段的利器 | `tlmgr install todonotes` |
-| `soul` | `\hl{高亮}`、`\st{删除线}` 等文字装饰效果 | `tlmgr install soul` |
+| 宏包        | 说明                                               | 安装命令                  |
+| ----------- | -------------------------------------------------- | ------------------------- |
+| `enumitem`  | 列表完全定制：间距、标签格式、嵌套层级             | `tlmgr install enumitem`  |
+| `siunitx`   | `\SI{9.8}{\metre\per\second\squared}` 物理单位排版 | `tlmgr install siunitx`   |
+| `csquotes`  | 语言感知智能引号，与 `biblatex` 配合必备           | `tlmgr install csquotes`  |
+| `tcolorbox` | 彩色信息框、定理框、侧边栏高亮装饰                 | `tlmgr install tcolorbox` |
+| `todonotes` | `\todo{}` 边注待办，写作修改阶段的利器             | `tlmgr install todonotes` |
+| `soul`      | `\hl{高亮}`、`\st{删除线}` 等文字装饰效果          | `tlmgr install soul`      |
 
 ---
 

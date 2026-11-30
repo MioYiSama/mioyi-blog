@@ -5,10 +5,10 @@ import { defaultLocale } from "@/i18n";
 import { getBlogs } from "@/lib/blogs";
 
 export const getStaticPaths = (async () =>
-    (await getBlogs(defaultLocale)).map((blog) => ({
-        params: { slug: blog.slug },
-        props: { blog },
-    }))) satisfies GetStaticPaths;
+  (await getBlogs(defaultLocale)).map((blog) => ({
+    params: { slug: blog.slug },
+    props: { blog },
+  }))) satisfies GetStaticPaths;
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 

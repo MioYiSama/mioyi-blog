@@ -72,12 +72,7 @@ feedback.enabled = false
 history.persistence = "save-all"
 
 # ================ TUI, Notifications, Appearance & Prompt Status ================
-tui.status_line = [
-    "model-with-reasoning",
-    "current-dir",
-    "permissions",
-    "context-used",
-]
+tui.status_line = ["model-with-reasoning", "current-dir", "permissions", "context-used"]
 tui.status_line_use_colors = true
 notice.hide_full_access_warning = false
 notice.hide_world_writable_warning = false
@@ -163,12 +158,7 @@ feedback.enabled = false
 history.persistence = "save-all"
 
 # ================ TUI, Notifications, Appearance & Prompt Status ================
-tui.status_line = [
-    "model-with-reasoning",
-    "current-dir",
-    "permissions",
-    "context-used",
-]
+tui.status_line = ["model-with-reasoning", "current-dir", "permissions", "context-used"]
 tui.status_line_use_colors = true
 tui.show_tooltips = false
 notice.hide_full_access_warning = false

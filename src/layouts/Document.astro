@@ -4,9 +4,9 @@ import { getI18n, localeMeta, type Alternates, type Locale } from "@/i18n";
 import "@/styles/global.css";
 
 interface Props {
-    locale: Locale;
-    title?: string | undefined;
-    alternates?: Alternates | undefined;
+  locale: Locale;
+  title?: string | undefined;
+  alternates?: Alternates | undefined;
 }
 
 const { locale, title, alternates = {} } = Astro.props;
@@ -15,26 +15,24 @@ const alternateLinks = Object.entries(alternates) as [Locale, string][];
 ---
 
 <html lang={localeMeta[locale].htmlLang}>
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>{title === undefined ? i18n.title : `${title} | ${i18n.title}`}</title>
-        {
-            alternateLinks.map(([l, href]) => (
-                <link rel="alternate" hreflang={localeMeta[l].htmlLang} href={new URL(href, Astro.site)} />
-            ))
-        }
-        <slot name="head" />
-    </head>
-    <body class="min-h-screen bg-white text-zinc-800 antialiased dark:bg-zinc-950 dark:text-zinc-200">
-        <Header locale={locale} alternates={alternates} />
-        <!-- Full-bleed content between the header and the centered column. -->
-        <slot name="hero" />
-        <main class="mx-auto max-w-3xl px-4 pb-16">
-            <slot />
-        </main>
-        <footer class="mx-auto max-w-3xl px-4 pb-8 text-sm text-zinc-500 dark:text-zinc-400">
-            © {new Date().getFullYear()} {i18n.title}
-        </footer>
-    </body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === undefined ? i18n.title : `${title} | ${i18n.title}`}</title>
+    {alternateLinks.map(([l, href]) => (
+      <link rel="alternate" hreflang={localeMeta[l].htmlLang} href={new URL(href, Astro.site)} />
+    ))}
+    <slot name="head" />
+  </head>
+  <body class="min-h-screen bg-white text-zinc-800 antialiased dark:bg-zinc-950 dark:text-zinc-200">
+    <Header locale={locale} alternates={alternates} />
+    <!-- Full-bleed content between the header and the centered column. -->
+    <slot name="hero" />
+    <main class="mx-auto max-w-3xl px-4 pb-16">
+      <slot />
+    </main>
+    <footer class="mx-auto max-w-3xl px-4 pb-8 text-sm text-zinc-500 dark:text-zinc-400">
+      © {new Date().getFullYear()} {i18n.title}
+    </footer>
+  </body>
 </html>

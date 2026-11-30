@@ -6,7 +6,7 @@ import { getBlogAlternates, tagUrl, type Blog } from "@/lib/blogs";
 import "katex/dist/katex.min.css";
 
 interface Props {
-    blog: Blog;
+  blog: Blog;
 }
 
 const { blog } = Astro.props;
@@ -17,125 +17,140 @@ const toc = headings.filter((heading) => heading.depth === 2 || heading.depth ==
 ---
 
 <script>
-    const article = document.querySelector<HTMLElement>("article[data-copy-label]");
-    if (article !== null) {
-        const { copyLabel = "", copiedLabel = "", collapseLabel = "", expandLabel = "" } = article.dataset;
-        const label = (button: HTMLButtonElement, text: string) => {
-            button.ariaLabel = text;
-            button.title = text;
-        };
-        for (const button of article.querySelectorAll<HTMLButtonElement>(".code-button")) {
-            label(button, button.classList.contains("code-copy") ? copyLabel : collapseLabel);
-            button.hidden = false;
-        }
-
-        const zoom = document.querySelector<HTMLDialogElement>("dialog.zoom-dialog");
-        const zoomImage = zoom?.querySelector("img");
-        zoom?.addEventListener("click", () => zoom.close());
-
-        article.addEventListener("click", async (event) => {
-            const target = event.target as Element;
-
-            // Click-to-zoom for content images (not code-block language icons, not linked images).
-            if (target instanceof HTMLImageElement && !target.matches(".code-icon, a img") && zoom && zoomImage) {
-                zoomImage.src = target.currentSrc || target.src;
-                zoomImage.alt = target.alt;
-                zoom.showModal();
-                return;
-            }
-
-            const block = target.closest(".code-block");
-            if (block === null) return;
-
-            const copy = target.closest<HTMLButtonElement>(".code-copy");
-            if (copy !== null) {
-                await navigator.clipboard.writeText(block.querySelector("pre code")?.textContent ?? "");
-                copy.toggleAttribute("data-copied", true);
-                label(copy, copiedLabel);
-                setTimeout(() => {
-                    copy.removeAttribute("data-copied");
-                    label(copy, copyLabel);
-                }, 2000);
-                return;
-            }
-
-            // Anywhere else in the header (including the chevron button) toggles the block.
-            if (target.closest(".code-header") === null) return;
-            const collapsed = block.toggleAttribute("data-collapsed");
-            const toggle = block.querySelector<HTMLButtonElement>(".code-collapse");
-            if (toggle !== null) {
-                label(toggle, collapsed ? expandLabel : collapseLabel);
-                toggle.ariaExpanded = String(!collapsed);
-            }
-        });
+  const article = document.querySelector<HTMLElement>("article[data-copy-label]");
+  if (article !== null) {
+    const {
+      copyLabel = "",
+      copiedLabel = "",
+      collapseLabel = "",
+      expandLabel = "",
+    } = article.dataset;
+    const label = (button: HTMLButtonElement, text: string) => {
+      button.ariaLabel = text;
+      button.title = text;
+    };
+    for (const button of article.querySelectorAll<HTMLButtonElement>(".code-button")) {
+      label(button, button.classList.contains("code-copy") ? copyLabel : collapseLabel);
+      button.hidden = false;
     }
 
-    // Table of contents: mark the section currently at the top of the viewport.
-    const tocLinks = [...document.querySelectorAll<HTMLAnchorElement>(".toc-link")];
-    if (tocLinks.length > 0) {
-        const sections = tocLinks.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))));
-        let frame = 0;
-        const update = () => {
-            frame = 0;
-            let active = 0;
-            sections.forEach((section, i) => {
-                if (section !== null && section.getBoundingClientRect().top < 96) active = i;
-            });
-            tocLinks.forEach((link, i) => (i === active ? link.setAttribute("aria-current", "location") : link.removeAttribute("aria-current")));
-        };
-        addEventListener("scroll", () => (frame ||= requestAnimationFrame(update)), { passive: true });
-        update();
-    }
+    const zoom = document.querySelector<HTMLDialogElement>("dialog.zoom-dialog");
+    const zoomImage = zoom?.querySelector("img");
+    zoom?.addEventListener("click", () => zoom.close());
+
+    article.addEventListener("click", async (event) => {
+      const target = event.target as Element;
+
+      // Click-to-zoom for content images (not code-block language icons, not linked images).
+      if (
+        target instanceof HTMLImageElement &&
+        !target.matches(".code-icon, a img") &&
+        zoom &&
+        zoomImage
+      ) {
+        zoomImage.src = target.currentSrc || target.src;
+        zoomImage.alt = target.alt;
+        zoom.showModal();
+        return;
+      }
+
+      const block = target.closest(".code-block");
+      if (block === null) return;
+
+      const copy = target.closest<HTMLButtonElement>(".code-copy");
+      if (copy !== null) {
+        await navigator.clipboard.writeText(block.querySelector("pre code")?.textContent ?? "");
+        copy.toggleAttribute("data-copied", true);
+        label(copy, copiedLabel);
+        setTimeout(() => {
+          copy.removeAttribute("data-copied");
+          label(copy, copyLabel);
+        }, 2000);
+        return;
+      }
+
+      // Anywhere else in the header (including the chevron button) toggles the block.
+      if (target.closest(".code-header") === null) return;
+      const collapsed = block.toggleAttribute("data-collapsed");
+      const toggle = block.querySelector<HTMLButtonElement>(".code-collapse");
+      if (toggle !== null) {
+        label(toggle, collapsed ? expandLabel : collapseLabel);
+        toggle.ariaExpanded = String(!collapsed);
+      }
+    });
+  }
+
+  // Table of contents: mark the section currently at the top of the viewport.
+  const tocLinks = [...document.querySelectorAll<HTMLAnchorElement>(".toc-link")];
+  if (tocLinks.length > 0) {
+    const sections = tocLinks.map((link) =>
+      document.getElementById(decodeURIComponent(link.hash.slice(1))),
+    );
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      let active = 0;
+      sections.forEach((section, i) => {
+        if (section !== null && section.getBoundingClientRect().top < 96) active = i;
+      });
+      tocLinks.forEach((link, i) =>
+        i === active
+          ? link.setAttribute("aria-current", "location")
+          : link.removeAttribute("aria-current"),
+      );
+    };
+    addEventListener("scroll", () => (frame ||= requestAnimationFrame(update)), { passive: true });
+    update();
+  }
 </script>
 
 <Document locale={locale} title={blog.title} alternates={await getBlogAlternates(blog)}>
-    <div class="relative">
-        <article
-            class="prose prose-zinc max-w-none dark:prose-invert"
-            data-pagefind-body
-            data-copy-label={i18n.code.copy}
-            data-copied-label={i18n.code.copied}
-            data-collapse-label={i18n.code.collapse}
-            data-expand-label={i18n.code.expand}
+  <div class="relative">
+    <article
+      class="prose prose-zinc max-w-none dark:prose-invert"
+      data-pagefind-body
+      data-copy-label={i18n.code.copy}
+      data-copied-label={i18n.code.copied}
+      data-collapse-label={i18n.code.collapse}
+      data-expand-label={i18n.code.expand}
+    >
+      <Content />
+    </article>
+    {toc.length > 0 && (
+      <aside class="absolute top-0 left-full ml-8 hidden h-full w-52 xl:block">
+        <nav
+          aria-label={i18n.toc.title}
+          class="sticky top-8 max-h-[calc(100vh-4rem)] overflow-y-auto text-sm"
         >
-            <Content />
-        </article>
-        {
-            toc.length > 0 && (
-                <aside class="absolute top-0 left-full ml-8 hidden h-full w-52 xl:block">
-                    <nav aria-label={i18n.toc.title} class="sticky top-8 max-h-[calc(100vh-4rem)] overflow-y-auto text-sm">
-                        <p class="mb-3 font-semibold">{i18n.toc.title}</p>
-                        <ul class="space-y-2 border-l border-zinc-200 dark:border-zinc-800">
-                            {toc.map((heading) => (
-                                <li>
-                                    <a href={`#${heading.slug}`} class="toc-link" data-depth={heading.depth}>
-                                        {heading.text}
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
-                    </nav>
-                </aside>
-            )
-        }
-    </div>
-    {
-        blog.tags.length > 0 && (
-            <ul class="mt-10 flex flex-wrap gap-2">
-                {blog.tags.map((tag) => (
-                    <li>
-                        <a
-                            href={tagUrl(locale, tag)}
-                            class="inline-block rounded-full border border-zinc-300 px-2.5 py-0.5 text-sm hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800"
-                        >
-                            #{tag}
-                        </a>
-                    </li>
-                ))}
-            </ul>
-        )
-    }
-    <dialog class="zoom-dialog" aria-label={i18n.image.preview}>
-        <img alt="" />
-    </dialog>
+          <p class="mb-3 font-semibold">{i18n.toc.title}</p>
+          <ul class="space-y-2 border-l border-zinc-200 dark:border-zinc-800">
+            {toc.map((heading) => (
+              <li>
+                <a href={`#${heading.slug}`} class="toc-link" data-depth={heading.depth}>
+                  {heading.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </aside>
+    )}
+  </div>
+  {blog.tags.length > 0 && (
+    <ul class="mt-10 flex flex-wrap gap-2">
+      {blog.tags.map((tag) => (
+        <li>
+          <a
+            href={tagUrl(locale, tag)}
+            class="inline-block rounded-full border border-zinc-300 px-2.5 py-0.5 text-sm hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800"
+          >
+            #{tag}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+  <dialog class="zoom-dialog" aria-label={i18n.image.preview}>
+    <img alt="" />
+  </dialog>
 </Document>

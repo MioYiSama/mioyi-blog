@@ -5,7 +5,11 @@ import { parseBlogId, blogIdFromEntry } from "./blog-id";
 
 type Element = Extract<HastNode, { type: "element" }>;
 
-function h(tagName: string, properties: Element["properties"], children: Element["children"] = []): Element {
+function h(
+  tagName: string,
+  properties: Element["properties"],
+  children: Element["children"] = [],
+): Element {
   return { type: "element", tagName, properties, children };
 }
 
@@ -26,7 +30,10 @@ const alertMarker = /^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\][ \t]*(?:\r?\n|$)
  * (taken from the file name, like the content collection ids).
  */
 export function alerts({ fileURL }: PluginFactoryContext) {
-  const locale = fileURL === undefined ? undefined : parseBlogId(blogIdFromEntry(fileURL.pathname.split("/").at(-1) ?? "")).locale;
+  const locale =
+    fileURL === undefined
+      ? undefined
+      : parseBlogId(blogIdFromEntry(fileURL.pathname.split("/").at(-1) ?? "")).locale;
   const titles = messages[locale ?? "en"].callout;
 
   return defineHastPlugin({
@@ -34,7 +41,9 @@ export function alerts({ fileURL }: PluginFactoryContext) {
     element: {
       filter: ["blockquote"],
       visit(node, ctx) {
-        const children = node.children.filter((child) => !(child.type === "text" && child.value.trim() === ""));
+        const children = node.children.filter(
+          (child) => !(child.type === "text" && child.value.trim() === ""),
+        );
         const [first, ...rest] = children;
         if (first?.type !== "element" || first.tagName !== "p") return;
         const [lead, ...inline] = first.children;
@@ -43,7 +52,8 @@ export function alerts({ fileURL }: PluginFactoryContext) {
 
         const kind = match[1]!.toLowerCase() as CalloutKind;
         const remainder = lead.value.slice(match[0].length);
-        const firstChildren = remainder === "" ? inline : [{ ...lead, value: remainder }, ...inline];
+        const firstChildren =
+          remainder === "" ? inline : [{ ...lead, value: remainder }, ...inline];
         ctx.replaceNode(
           node,
           h("div", { className: ["callout", `callout-${kind}`] }, [
@@ -75,7 +85,15 @@ export function headingAnchors() {
         const id = typeof existing === "string" ? existing : slugger.slug(ctx.textContent(node));
         ctx.setProperty(node, "id", id);
         if (node.tagName === "h1") return;
-        ctx.appendChild(node, h("a", { className: ["heading-anchor"], href: `#${id}`, ariaHidden: "true", tabIndex: -1 }));
+        ctx.appendChild(
+          node,
+          h("a", {
+            className: ["heading-anchor"],
+            href: `#${id}`,
+            ariaHidden: "true",
+            tabIndex: -1,
+          }),
+        );
       },
     },
   });
@@ -94,7 +112,10 @@ export function externalLinks(site: string) {
         const url = new URL(href);
         if (!url.protocol.startsWith("http") || url.origin === origin) return;
         const className = node.properties["className"];
-        ctx.setProperty(node, "className", [...(Array.isArray(className) ? className : []), "external-link"]);
+        ctx.setProperty(node, "className", [
+          ...(Array.isArray(className) ? className : []),
+          "external-link",
+        ]);
         ctx.setProperty(node, "target", "_blank");
         ctx.setProperty(node, "rel", ["noopener", "noreferrer"]);
       },

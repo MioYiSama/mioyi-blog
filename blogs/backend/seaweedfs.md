@@ -74,28 +74,28 @@ volumes:
 
 Parameters (see [Production Setup](https://github.com/seaweedfs/seaweedfs/wiki/Production-Setup)):
 
-| Parameter | Description |
-| --- | --- |
-| `-ip=127.0.0.1` | Address the components advertise to each other. They all live in one container, so loopback is enough |
-| `-ip.bind=0.0.0.0` | Listen on all interfaces, otherwise other containers on the same Docker network cannot reach it |
-| `-disableHttp=true` | Disable the HTTP APIs of master and filer, keeping only gRPC; S3 and WebDAV are unaffected |
-| `-master.telemetry=false` | Disable telemetry |
-| `-master.peers=none` | Single-master mode: skips leader election wait, starts faster |
-| `-master.volumeSizeLimitMB=64` | Size limit of a single volume |
-| `-master.volumePreallocate=false` | Do not preallocate disk space for volumes |
-| `-master.defaultReplication=000` | No replicas, the only option on a single machine. See [Replication](https://github.com/seaweedfs/seaweedfs/wiki/Replication) |
-| `-volume.max=0` | Volume count limit is computed as free disk space ÷ volume size, avoiding [no free volumes left](https://github.com/seaweedfs/seaweedfs/wiki/S3-API-FAQ#can-not-upload-due-to-no-free-volumes-left) |
-| `-volume.minFreeSpace=1GiB` | Mark all volumes read-only when free disk space drops below 1GiB, so the disk never fills up |
-| `-s3` | Start the S3 gateway on port 8333 |
-| `-s3.config` | Static S3 identity config, see below |
-| `-s3.port.iceberg=0` `-s3.port.lance=0` | Disable the unused Iceberg REST Catalog and Lance Namespace servers |
-| `-s3.iam=false` | Disable the IAM API embedded on the S3 port; permissions come solely from the static config file |
-| `-s3.domainName` | Enable Virtual Host Style (`{bucket}.s3.mioyi.net`) |
-| `-s3.externalUrl` | The URL clients actually use; tried first when verifying signatures behind a reverse proxy |
-| `-s3.allowDeleteBucketNotEmpty=false` | Refuse to delete non-empty buckets |
-| `-webdav` | Start WebDAV on port 7333. You can put OpenList (successor of AList) in front of it as a file manager |
-| `-webdav.cacheCapacityMB=0` | Disable the WebDAV local cache |
-| `WEED_MASTER_VOLUME_GROWTH_COPY_1=1` | Equivalent to `copy_1 = 1` under `[master.volume_growth]` in `master.toml`: with replication `000`, each growth creates 1 volume (default 7) |
+| Parameter                               | Description                                                                                                                                                                                         |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `-ip=127.0.0.1`                         | Address the components advertise to each other. They all live in one container, so loopback is enough                                                                                               |
+| `-ip.bind=0.0.0.0`                      | Listen on all interfaces, otherwise other containers on the same Docker network cannot reach it                                                                                                     |
+| `-disableHttp=true`                     | Disable the HTTP APIs of master and filer, keeping only gRPC; S3 and WebDAV are unaffected                                                                                                          |
+| `-master.telemetry=false`               | Disable telemetry                                                                                                                                                                                   |
+| `-master.peers=none`                    | Single-master mode: skips leader election wait, starts faster                                                                                                                                       |
+| `-master.volumeSizeLimitMB=64`          | Size limit of a single volume                                                                                                                                                                       |
+| `-master.volumePreallocate=false`       | Do not preallocate disk space for volumes                                                                                                                                                           |
+| `-master.defaultReplication=000`        | No replicas, the only option on a single machine. See [Replication](https://github.com/seaweedfs/seaweedfs/wiki/Replication)                                                                        |
+| `-volume.max=0`                         | Volume count limit is computed as free disk space ÷ volume size, avoiding [no free volumes left](https://github.com/seaweedfs/seaweedfs/wiki/S3-API-FAQ#can-not-upload-due-to-no-free-volumes-left) |
+| `-volume.minFreeSpace=1GiB`             | Mark all volumes read-only when free disk space drops below 1GiB, so the disk never fills up                                                                                                        |
+| `-s3`                                   | Start the S3 gateway on port 8333                                                                                                                                                                   |
+| `-s3.config`                            | Static S3 identity config, see below                                                                                                                                                                |
+| `-s3.port.iceberg=0` `-s3.port.lance=0` | Disable the unused Iceberg REST Catalog and Lance Namespace servers                                                                                                                                 |
+| `-s3.iam=false`                         | Disable the IAM API embedded on the S3 port; permissions come solely from the static config file                                                                                                    |
+| `-s3.domainName`                        | Enable Virtual Host Style (`{bucket}.s3.mioyi.net`)                                                                                                                                                 |
+| `-s3.externalUrl`                       | The URL clients actually use; tried first when verifying signatures behind a reverse proxy                                                                                                          |
+| `-s3.allowDeleteBucketNotEmpty=false`   | Refuse to delete non-empty buckets                                                                                                                                                                  |
+| `-webdav`                               | Start WebDAV on port 7333. You can put OpenList (successor of AList) in front of it as a file manager                                                                                               |
+| `-webdav.cacheCapacityMB=0`             | Disable the WebDAV local cache                                                                                                                                                                      |
+| `WEED_MASTER_VOLUME_GROWTH_COPY_1=1`    | Equivalent to `copy_1 = 1` under `[master.volume_growth]` in `master.toml`: with replication `000`, each growth creates 1 volume (default 7)                                                        |
 
 > [!NOTE]
 > The image entrypoint adds `-dir=/data` to `server` automatically, so mounting the volume at `/data` is all you need.

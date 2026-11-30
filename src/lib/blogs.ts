@@ -48,7 +48,10 @@ export async function getBlogs(locale: Locale): Promise<Blog[]> {
 
 /** URL-safe path segment for a tag: `#?/%\` and whitespace can't live in a path segment. */
 export function tagSlug(tag: string): string {
-  return tag.trim().replaceAll("#", "sharp").replace(/[\s/?%\\]+/g, "-");
+  return tag
+    .trim()
+    .replaceAll("#", "sharp")
+    .replace(/[\s/?%\\]+/g, "-");
 }
 
 export function tagUrl(locale: Locale, tag: string): string {

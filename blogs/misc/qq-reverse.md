@@ -385,7 +385,7 @@ Column meanings figured out:
 | `40021` | Counterparty uid (conversation primary key, constant for the entire thread) |
 | `40020` | Sender uid                                                                  |
 | `40033` | Sender uin (true sender)                                                    |
-| `40030` | **Counterparty uin (constant = \<their-qq>, not the sender!)**               |
+| `40030` | **Counterparty uin (constant = \<their-qq>, not the sender!)**              |
 | `40050` | Unix timestamp                                                              |
 | `40800` | Message elements (protobuf)                                                 |
 

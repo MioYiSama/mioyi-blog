@@ -52,115 +52,115 @@ tlmgr --version
 
 ### Math Formulas
 
-| Package | Description | Install Command |
-|---------|-------------|-----------------|
-| `amsmath` | Core math environments such as `align`, `cases` — almost essential | `tlmgr install amsmath` |
-| `mathtools` | Superset of `amsmath`, fixes known bugs and extends with more commands | `tlmgr install mathtools` |
-| `amsfonts` / `amssymb` | Math symbols like ℝ ∀ ∈, `\mathbb` blackboard bold font family | `tlmgr install amsfonts` |
-| `unicode-math` | Use Unicode math fonts under XeLaTeX/LuaLaTeX | `tlmgr install unicode-math` |
-| `physics` | `\dv`, `\pdv` derivatives, Dirac brackets, and other physics convenience commands | `tlmgr install physics` |
-| `bm` | `\bm{}` math bold, more robust than `\boldsymbol` | `tlmgr install bm` |
+| Package                | Description                                                                       | Install Command              |
+| ---------------------- | --------------------------------------------------------------------------------- | ---------------------------- |
+| `amsmath`              | Core math environments such as `align`, `cases` — almost essential                | `tlmgr install amsmath`      |
+| `mathtools`            | Superset of `amsmath`, fixes known bugs and extends with more commands            | `tlmgr install mathtools`    |
+| `amsfonts` / `amssymb` | Math symbols like ℝ ∀ ∈, `\mathbb` blackboard bold font family                    | `tlmgr install amsfonts`     |
+| `unicode-math`         | Use Unicode math fonts under XeLaTeX/LuaLaTeX                                     | `tlmgr install unicode-math` |
+| `physics`              | `\dv`, `\pdv` derivatives, Dirac brackets, and other physics convenience commands | `tlmgr install physics`      |
+| `bm`                   | `\bm{}` math bold, more robust than `\boldsymbol`                                 | `tlmgr install bm`           |
 
 ---
 
 ### Graphics & Drawing
 
-| Package | Description | Install Command |
-|---------|-------------|-----------------|
-| `graphicx` | `\includegraphics` for inserting images — almost essential | `tlmgr install graphics` |
-| `tikz` / `pgf` | Vector drawing language for flowcharts, circuit diagrams, mind maps, etc. | `tlmgr install pgf` |
-| `pgfplots` | Scientific data charts based on TikZ (line/bar/polar plots) | `tlmgr install pgfplots` |
-| `float` | The `H` option forces float placement — figures and tables stay put | `tlmgr install float` |
-| `subcaption` | Side-by-side subfigures with independent numbering, replaces the legacy `subfig` | `tlmgr install caption` |
-| `wrapfig` | Text-wrapped figure layouts | `tlmgr install wrapfig` |
+| Package        | Description                                                                      | Install Command          |
+| -------------- | -------------------------------------------------------------------------------- | ------------------------ |
+| `graphicx`     | `\includegraphics` for inserting images — almost essential                       | `tlmgr install graphics` |
+| `tikz` / `pgf` | Vector drawing language for flowcharts, circuit diagrams, mind maps, etc.        | `tlmgr install pgf`      |
+| `pgfplots`     | Scientific data charts based on TikZ (line/bar/polar plots)                      | `tlmgr install pgfplots` |
+| `float`        | The `H` option forces float placement — figures and tables stay put              | `tlmgr install float`    |
+| `subcaption`   | Side-by-side subfigures with independent numbering, replaces the legacy `subfig` | `tlmgr install caption`  |
+| `wrapfig`      | Text-wrapped figure layouts                                                      | `tlmgr install wrapfig`  |
 
 ---
 
 ### Tables
 
-| Package | Description | Install Command |
-|---------|-------------|-----------------|
-| `booktabs` | Three-line tables (`\toprule \midrule \bottomrule`) — standard for academic papers | `tlmgr install booktabs` |
-| `tabularx` | The `X` column auto-fills remaining width — no more manual column width calculations | `tlmgr install tabularx` |
-| `multirow` | `\multirow` for cells spanning multiple rows | `tlmgr install multirow` |
-| `longtable` | Multi-page tables with automatic page breaks | `tlmgr install longtable` |
-| `array` | `>{}<{}` column pre/post hooks, extended `p`/`m`/`b` column types | `tlmgr install array` |
+| Package      | Description                                                                                | Install Command            |
+| ------------ | ------------------------------------------------------------------------------------------ | -------------------------- |
+| `booktabs`   | Three-line tables (`\toprule \midrule \bottomrule`) — standard for academic papers         | `tlmgr install booktabs`   |
+| `tabularx`   | The `X` column auto-fills remaining width — no more manual column width calculations       | `tlmgr install tabularx`   |
+| `multirow`   | `\multirow` for cells spanning multiple rows                                               | `tlmgr install multirow`   |
+| `longtable`  | Multi-page tables with automatic page breaks                                               | `tlmgr install longtable`  |
+| `array`      | `>{}<{}` column pre/post hooks, extended `p`/`m`/`b` column types                          | `tlmgr install array`      |
 | `tabularray` | A new-generation table package with a more intuitive syntax — recommended for new projects | `tlmgr install tabularray` |
 
 ---
 
 ### Bibliographies & References
 
-| Package | Description | Install Command |
-|---------|-------------|-----------------|
+| Package    | Description                                                             | Install Command          |
+| ---------- | ----------------------------------------------------------------------- | ------------------------ |
 | `biblatex` | Modern bibliography management, supports styles like GB/T, APA, Chicago | `tlmgr install biblatex` |
-| `biber` | Recommended BibLaTeX backend, replacing the legacy BibTeX | `tlmgr install biber` |
-| `natbib` | `\citet{}`, `\citep{}` for natural science citation formats | `tlmgr install natbib` |
+| `biber`    | Recommended BibLaTeX backend, replacing the legacy BibTeX               | `tlmgr install biber`    |
+| `natbib`   | `\citet{}`, `\citep{}` for natural science citation formats             | `tlmgr install natbib`   |
 
 ---
 
 ### Chinese Language Support
 
-| Package | Description | Install Command |
-|---------|-------------|-----------------|
-| `ctex` | All-in-one Chinese typesetting: fonts, punctuation, layout — one-stop configuration | `tlmgr install ctex` |
-| `xeCJK` | Fine-grained control over Chinese/English mixed-line spacing under XeLaTeX | `tlmgr install xecjk` |
-| `zhnumber` | Chinese numeral formatting: 一, 二, 三... automatic chapter number conversion | `tlmgr install zhnumber` |
+| Package    | Description                                                                         | Install Command          |
+| ---------- | ----------------------------------------------------------------------------------- | ------------------------ |
+| `ctex`     | All-in-one Chinese typesetting: fonts, punctuation, layout — one-stop configuration | `tlmgr install ctex`     |
+| `xeCJK`    | Fine-grained control over Chinese/English mixed-line spacing under XeLaTeX          | `tlmgr install xecjk`    |
+| `zhnumber` | Chinese numeral formatting: 一, 二, 三... automatic chapter number conversion       | `tlmgr install zhnumber` |
 
 ---
 
 ### Code Typesetting
 
-| Package | Description | Install Command |
-|---------|-------------|-----------------|
+| Package    | Description                                                           | Install Command          |
+| ---------- | --------------------------------------------------------------------- | ------------------------ |
 | `listings` | Code syntax highlighting, supports 50+ languages, highly customizable | `tlmgr install listings` |
-| `minted` | Beautiful code highlighting via Pygments (requires Python) | `tlmgr install minted` |
-| `fancyvrb` | Enhanced verbatim environment with line numbers and frames | `tlmgr install fancyvrb` |
+| `minted`   | Beautiful code highlighting via Pygments (requires Python)            | `tlmgr install minted`   |
+| `fancyvrb` | Enhanced verbatim environment with line numbers and frames            | `tlmgr install fancyvrb` |
 
 ---
 
 ### Page Layout
 
-| Package | Description | Install Command |
-|---------|-------------|-----------------|
-| `geometry` | Page dimensions and margin settings — safer than setting parameters manually | `tlmgr install geometry` |
-| `fancyhdr` | Custom headers/footers with automatic chapter name insertion | `tlmgr install fancyhdr` |
-| `titlesec` | Deep customization of section title fonts, colors, and spacing | `tlmgr install titlesec` |
-| `setspace` | 1.5× / double line spacing — commonly used for thesis formatting | `tlmgr install setspace` |
-| `parskip` | Paragraph spacing instead of first-line indentation — European typesetting style | `tlmgr install parskip` |
+| Package    | Description                                                                      | Install Command          |
+| ---------- | -------------------------------------------------------------------------------- | ------------------------ |
+| `geometry` | Page dimensions and margin settings — safer than setting parameters manually     | `tlmgr install geometry` |
+| `fancyhdr` | Custom headers/footers with automatic chapter name insertion                     | `tlmgr install fancyhdr` |
+| `titlesec` | Deep customization of section title fonts, colors, and spacing                   | `tlmgr install titlesec` |
+| `setspace` | 1.5× / double line spacing — commonly used for thesis formatting                 | `tlmgr install setspace` |
+| `parskip`  | Paragraph spacing instead of first-line indentation — European typesetting style | `tlmgr install parskip`  |
 
 ---
 
 ### Hyperlinks
 
-| Package | Description | Install Command |
-|---------|-------------|-----------------|
-| `hyperref` | PDF hyperlinks, bookmarks, metadata — **must be loaded last** | `tlmgr install hyperref` |
+| Package    | Description                                                                          | Install Command          |
+| ---------- | ------------------------------------------------------------------------------------ | ------------------------ |
+| `hyperref` | PDF hyperlinks, bookmarks, metadata — **must be loaded last**                        | `tlmgr install hyperref` |
 | `cleveref` | `\cref{}` auto-adds prefixes like "fig.", "table", "section" — load after `hyperref` | `tlmgr install cleveref` |
-| `xurl` | Line-break URLs at any character to prevent overflow beyond page boundaries | `tlmgr install xurl` |
+| `xurl`     | Line-break URLs at any character to prevent overflow beyond page boundaries          | `tlmgr install xurl`     |
 
 ---
 
 ### Fonts & Colors
 
-| Package | Description | Install Command |
-|---------|-------------|-----------------|
-| `fontspec` | Load system OpenType fonts under XeLaTeX/LuaLaTeX | `tlmgr install fontspec` |
-| `xcolor` | Color support; `[svgnames]` enables 147 standard color names | `tlmgr install xcolor` |
+| Package     | Description                                                                                               | Install Command           |
+| ----------- | --------------------------------------------------------------------------------------------------------- | ------------------------- |
+| `fontspec`  | Load system OpenType fonts under XeLaTeX/LuaLaTeX                                                         | `tlmgr install fontspec`  |
+| `xcolor`    | Color support; `[svgnames]` enables 147 standard color names                                              | `tlmgr install xcolor`    |
 | `microtype` | Character protrusion and micro-spacing adjustments — significantly improves paragraph typesetting quality | `tlmgr install microtype` |
 
 ---
 
 ### Utility Packages
 
-| Package | Description | Install Command |
-|---------|-------------|-----------------|
-| `enumitem` | Full list customization: spacing, label format, nesting levels | `tlmgr install enumitem` |
-| `siunitx` | `\SI{9.8}{\metre\per\second\squared}` for physical unit typesetting | `tlmgr install siunitx` |
-| `csquotes` | Language-aware smart quotes, essential companion to `biblatex` | `tlmgr install csquotes` |
-| `tcolorbox` | Colored info boxes, theorem boxes, sidebar highlight decorations | `tlmgr install tcolorbox` |
+| Package     | Description                                                                          | Install Command           |
+| ----------- | ------------------------------------------------------------------------------------ | ------------------------- |
+| `enumitem`  | Full list customization: spacing, label format, nesting levels                       | `tlmgr install enumitem`  |
+| `siunitx`   | `\SI{9.8}{\metre\per\second\squared}` for physical unit typesetting                  | `tlmgr install siunitx`   |
+| `csquotes`  | Language-aware smart quotes, essential companion to `biblatex`                       | `tlmgr install csquotes`  |
+| `tcolorbox` | Colored info boxes, theorem boxes, sidebar highlight decorations                     | `tlmgr install tcolorbox` |
 | `todonotes` | `\todo{}` margin notes for to-dos — invaluable during the writing and revision phase | `tlmgr install todonotes` |
-| `soul` | Text decoration effects like `\hl{highlight}`, `\st{strikethrough}` | `tlmgr install soul` |
+| `soul`      | Text decoration effects like `\hl{highlight}`, `\st{strikethrough}`                  | `tlmgr install soul`      |
 
 ---
 

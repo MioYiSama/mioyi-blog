@@ -19,4 +19,11 @@ export const customLanguages: LanguageRegistration[] = [
 ];
 
 /** What Shiki must load up front: custom languages, preceded by the bundled ones they embed. */
-export const preloadLanguages: LanguageRegistration[] = [...css, ...html, ...javascript, ...json, ...xml, ...customLanguages];
+export const preloadLanguages: LanguageRegistration[] = [
+  ...css,
+  ...html,
+  ...javascript,
+  ...json,
+  ...xml,
+  ...customLanguages,
+];

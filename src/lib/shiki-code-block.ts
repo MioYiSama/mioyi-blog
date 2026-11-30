@@ -78,7 +78,11 @@ function languageIcon(id: string): string | undefined {
   return iconCache.get(id);
 }
 
-function h(tagName: string, properties: Element["properties"], children: Element["children"] = []): Element {
+function h(
+  tagName: string,
+  properties: Element["properties"],
+  children: Element["children"] = [],
+): Element {
   return { type: "element", tagName, properties, children };
 }
 
@@ -93,13 +97,21 @@ function icon(className: string): Element {
  * The block takes the theme colours of its `<pre>` so header and code share one background.
  * Line numbers are drawn by CSS; the buttons stay hidden until the page script labels and reveals them.
  */
-export function codeBlockTransformer(customLanguages: LanguageRegistration[] = []): ShikiTransformer {
+export function codeBlockTransformer(
+  customLanguages: LanguageRegistration[] = [],
+): ShikiTransformer {
   const infos: LanguageInfo[] = [
     ...bundledLanguagesInfo,
-    ...customLanguages.map((lang) => ({ id: lang.name, name: lang.displayName ?? lang.name, aliases: lang.aliases })),
+    ...customLanguages.map((lang) => ({
+      id: lang.name,
+      name: lang.displayName ?? lang.name,
+      aliases: lang.aliases,
+    })),
   ];
   /** Shiki language id or alias → language info (canonical id + display name). */
-  const languages = new Map(infos.flatMap((info) => [info.id, ...(info.aliases ?? [])].map((key) => [key, info] as const)));
+  const languages = new Map(
+    infos.flatMap((info) => [info.id, ...(info.aliases ?? [])].map((key) => [key, info] as const)),
+  );
 
   return {
     name: "mioyi:code-block",
@@ -111,7 +123,8 @@ export function codeBlockTransformer(customLanguages: LanguageRegistration[] = [
         header.push(h("img", { class: "code-icon", src, alt: "", width: 16, height: 16 }));
       }
       // ```lang {filename="x"} shows the file name in place of the language name.
-      const label = filenameAttribute.exec(String(this.options.meta?.__raw ?? ""))?.[1] ?? info.name;
+      const label =
+        filenameAttribute.exec(String(this.options.meta?.__raw ?? ""))?.[1] ?? info.name;
       header.push(h("span", { class: "code-lang" }, [{ type: "text", value: label }]));
       header.push(
         h("div", { class: "code-actions" }, [
@@ -119,20 +132,36 @@ export function codeBlockTransformer(customLanguages: LanguageRegistration[] = [
             icon("code-copy-icon icon-[lucide--copy]"),
             icon("code-copied-icon icon-[lucide--check]"),
           ]),
-          h("button", { type: "button", class: "code-button code-collapse", ariaExpanded: "true", hidden: true }, [
-            icon("code-chevron icon-[lucide--chevron-down]"),
-          ]),
+          h(
+            "button",
+            {
+              type: "button",
+              class: "code-button code-collapse",
+              ariaExpanded: "true",
+              hidden: true,
+            },
+            [icon("code-chevron icon-[lucide--chevron-down]")],
+          ),
         ]),
       );
 
       const colors = String(this.pre.properties["style"] ?? "")
         .split(";")
-        .filter((declaration) => declaration.trim() !== "" && !declaration.trim().startsWith("overflow"));
+        .filter(
+          (declaration) => declaration.trim() !== "" && !declaration.trim().startsWith("overflow"),
+        );
       root.children = [
-        h("div", { class: "code-block", style: [...colors, `--line-digits:${String(this.lines.length).length}`].join(";") }, [
-          h("div", { class: "code-header", dataPagefindIgnore: "" }, header),
-          ...root.children.filter((node) => node.type === "element"),
-        ]),
+        h(
+          "div",
+          {
+            class: "code-block",
+            style: [...colors, `--line-digits:${String(this.lines.length).length}`].join(";"),
+          },
+          [
+            h("div", { class: "code-header", dataPagefindIgnore: "" }, header),
+            ...root.children.filter((node) => node.type === "element"),
+          ],
+        ),
       ];
     },
   };

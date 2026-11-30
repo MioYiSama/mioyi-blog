@@ -8,13 +8,13 @@ tags: ["编程语言"]
 
 ## 目标
 
-| ⬇️Target \ Host➡️        | Windows | macOS | Linux |
+| ⬇️Target \ Host➡️      | Windows | macOS | Linux |
 | ---------------------- | ------- | ----- | ----- |
-| Windows（相同CPU架构） | 🚫       |       |       |
+| Windows（相同CPU架构） | 🚫      |       |       |
 | Windows（不同CPU架构） |         |       |       |
-| macOS（相同CPU架构）   |         | 🚫     |       |
+| macOS（相同CPU架构）   |         | 🚫    |       |
 | macOS（不同CPU架构）   |         |       |       |
-| Linux（相同CPU架构）   |         |       | 🚫     |
+| Linux（相同CPU架构）   |         |       | 🚫    |
 | Linux（不同CPU架构）   |         |       |       |
 | WASM (Browser)         |         |       |       |
 | WASM (WASI)            |         |       |       |
@@ -193,13 +193,13 @@ docker build --platform linux/arm64 -o /opt/aarch64-unknown-linux-musl -f linux-
 
 CMake支持通过CMakeToolchains交叉编译；Meson也类似：<https://mesonbuild.com/Cross-compilation.html>。
 
-| ⬇️Target \ Host➡️        | Windows         | macOS          | Linux                |
+| ⬇️Target \ Host➡️      | Windows         | macOS          | Linux                |
 | ---------------------- | --------------- | -------------- | -------------------- |
-| Windows（相同CPU架构） | 🚫               | sysroot + LLVM | MinGW/sysroot + LLVM |
+| Windows（相同CPU架构） | 🚫              | sysroot + LLVM | MinGW/sysroot + LLVM |
 | Windows（不同CPU架构） | MSVC Cross Tool | sysroot + LLVM | MinGW/sysroot + LLVM |
-| macOS（相同CPU架构）   | sysroot + LLVM  | 🚫              | sysroot + LLVM       |
+| macOS（相同CPU架构）   | sysroot + LLVM  | 🚫             | sysroot + LLVM       |
 | macOS（不同CPU架构）   | sysroot + LLVM  | LLVM           | sysroot + LLVM       |
-| Linux（相同CPU架构）   | sysroot + LLVM  | sysroot + LLVM | 🚫                    |
+| Linux（相同CPU架构）   | sysroot + LLVM  | sysroot + LLVM | 🚫                   |
 | Linux（不同CPU架构）   | sysroot + LLVM  | sysroot + LLVM | cross GCC            |
 | WASM (Browser)         | emscripten      | emscripten     | emscripten           |
 | WASM (WASI)            | LLVM            | LLVM           | LLVM                 |
@@ -376,13 +376,13 @@ Rustc本身就能做到输出不同cpu架构的目标文件，因此关键在于
 
 <https://github.com/rust-cross/cargo-zigbuild>
 
-| ⬇️Target \ Host➡️        | Windows          | macOS            | Linux            |
+| ⬇️Target \ Host➡️      | Windows          | macOS            | Linux            |
 | ---------------------- | ---------------- | ---------------- | ---------------- |
-| Windows（相同CPU架构） | 🚫                | cargo-xwin       | cargo-xwin       |
+| Windows（相同CPU架构） | 🚫               | cargo-xwin       | cargo-xwin       |
 | Windows（不同CPU架构） | MSVC Cross Tool  | cargo-xwin       | cargo-xwin       |
-| macOS（相同CPU架构）   | sysroot + LLVM   | 🚫                | sysroot + LLVM   |
+| macOS（相同CPU架构）   | sysroot + LLVM   | 🚫               | sysroot + LLVM   |
 | macOS（不同CPU架构）   | sysroot + LLVM   | LLVM             | sysroot + LLVM   |
-| Linux（相同CPU架构）   | cargo-zigbuild   | cargo-zigbuild   | 🚫                |
+| Linux（相同CPU架构）   | cargo-zigbuild   | cargo-zigbuild   | 🚫               |
 | Linux（不同CPU架构）   | cargo-zigbuild   | cargo-zigbuild   | cross gcc        |
 | WASM (Browser)         | wasm-bindgen     | wasm-bindgen     | wasm-bindgen     |
 | WASM (WASI)            | wasi-sdk（可选） | wasi-sdk（可选） | wasi-sdk（可选） |
