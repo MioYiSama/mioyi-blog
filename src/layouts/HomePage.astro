@@ -4,6 +4,13 @@ import PostList from "@/components/PostList.astro";
 import TagList from "@/components/TagList.astro";
 import { alternatesFor, getI18n, localizePath, type Locale } from "@/i18n";
 import { getBlogs, getTags } from "@/lib/blogs";
+import { Font, Image, getImage } from "astro:assets";
+import skyDay from "@/assets/home/sky-day.png";
+import skyNight from "@/assets/home/sky-night.png";
+import mioyiDay from "@/assets/home/mioyi-day.png";
+import mioyiNight from "@/assets/home/mioyi-night.png";
+import legsDay from "@/assets/home/mioyi-legs-day.png";
+import legsNight from "@/assets/home/mioyi-legs-night.png";
 
 interface Props {
     locale: Locale;
@@ -13,12 +20,92 @@ const { locale } = Astro.props;
 const i18n = getI18n(locale);
 const blogs = await getBlogs(locale);
 const tags = await getTags(locale);
+const socials = [
+    { label: "GitHub", href: "https://github.com/MioYiSama", icon: "icon-[simple-icons--github]" },
+    { label: i18n.home.email, href: "mailto:mioyisama@gmail.com", icon: "icon-[lucide--mail]" },
+    { label: "X", href: "https://x.com/mioyi_sama", icon: "icon-[simple-icons--x]" },
+    { label: "YouTube", href: "https://www.youtube.com/@MioYiSama", icon: "icon-[simple-icons--youtube]" },
+    { label: "QQ", href: "https://qm.qq.com/q/bYeVaQXJ9m", icon: "icon-[simple-icons--qq]" },
+    { label: "Bilibili", href: "https://space.bilibili.com/3546701476399826", icon: "icon-[simple-icons--bilibili]" },
+    { label: i18n.home.zhihu, href: "https://www.zhihu.com/people/MioYiSama", icon: "icon-[simple-icons--zhihu]" },
+    {
+        label: i18n.home.xiaohongshu,
+        href: "https://www.xiaohongshu.com/user/profile/666a283b000000001e00f82f",
+        icon: "icon-[simple-icons--xiaohongshu]",
+    },
+    {
+        label: i18n.home.douyin,
+        href: "https://www.douyin.com/user/MS4wLjABAAAAj8nIm1qpz4CYinDc0wxJfvN0xjlyrufPukkv7LIiIDNW6RxICSatMlKXYM1RHWEd",
+        // Douyin shares TikTok's note mark; Simple Icons only ships it under that name.
+        icon: "icon-[simple-icons--tiktok]",
+    },
+];
+
+// Light and dark artwork: the <img> carries the light version, a <source> swaps in the dark one.
+const sky = { widths: [768, 1536], sizes: "100vw" };
+const mioyi = { widths: [480, 978], sizes: "(min-width: 1024px) 680px, 90vw" };
+const skyDark = await getImage({ src: skyNight, widths: sky.widths });
+// Two layers of the same artwork on one canvas: the body is cut off at the hero's border (it sits behind that plane),
+// the legs-only layer (cut out below the border) is drawn in front of it and of the content underneath.
+const mioyiLayers = await Promise.all(
+    [
+        { part: "body", light: mioyiDay, dark: mioyiNight },
+        { part: "legs", light: legsDay, dark: legsNight },
+    ].map(async (layer) => ({ ...layer, darkSet: await getImage({ src: layer.dark, widths: mioyi.widths }) })),
+);
+const dark = "(prefers-color-scheme: dark)";
 ---
 
 <Document locale={locale} alternates={alternatesFor("")}>
-    <h1 class="text-3xl font-bold">{i18n.title}</h1>
-    <section class="mt-10">
-        <h2 class="mb-4 text-xl font-semibold">{i18n.home.posts}</h2>
+    <Font slot="head" cssVariable="--font-script" preload />
+
+    <div slot="hero" class="home-top">
+        <section class="home-hero" aria-labelledby="home-greeting">
+            <picture class="home-sky" aria-hidden="true">
+                <source media={dark} srcset={skyDark.srcSet.attribute} sizes={sky.sizes} />
+                <Image src={skyDay} alt="" widths={sky.widths} sizes={sky.sizes} loading="eager" fetchpriority="high" />
+            </picture>
+            <div class="home-hero-text mx-auto max-w-3xl px-4">
+                <h1 id="home-greeting" class="text-2xl font-bold sm:text-4xl">{i18n.home.greeting}</h1>
+                <p class="home-signature" lang="en">My name is MioYi</p>
+            </div>
+        </section>
+
+        <!-- Sized against the hero so the row where she sits lands on its bottom border. -->
+        {
+            mioyiLayers.map((layer) => (
+                <picture class:list={["home-mioyi", `home-mioyi-${layer.part}`]} aria-hidden="true">
+                    <source media={dark} srcset={layer.darkSet.srcSet.attribute} sizes={mioyi.sizes} />
+                    <Image src={layer.light} alt="" widths={mioyi.widths} sizes={mioyi.sizes} loading="eager" />
+                </picture>
+            ))
+        }
+
+        <div class="home-intro mx-auto max-w-3xl px-4">
+            <div class="home-intro-body">
+                <ul class="home-socials mb-4 flex" style={`--count: ${socials.length}`} aria-label={i18n.home.socials}>
+                    {
+                        socials.map(({ label, href, icon }) => (
+                            <li>
+                                <a
+                                    href={href}
+                                    class="grid place-items-center rounded-lg text-zinc-600 transition hover:-translate-y-0.5 hover:text-zinc-900 active:translate-y-0 dark:text-zinc-400 dark:hover:text-zinc-100"
+                                    aria-label={label}
+                                    title={label}
+                                >
+                                    <span class={icon} aria-hidden="true" />
+                                </a>
+                            </li>
+                        ))
+                    }
+                </ul>
+                <p>{i18n.home.welcome}</p>
+            </div>
+        </div>
+    </div>
+
+    <section>
+        <h2 class="mb-4 text-xl font-semibold">{i18n.home.posts(blogs.length)}</h2>
         {blogs.length === 0 ? <p class="text-zinc-500 dark:text-zinc-400">{i18n.blogs.empty}</p> : <PostList blogs={blogs.slice(0, 10)} />}
         {
             blogs.length > 10 && (
@@ -32,7 +119,7 @@ const tags = await getTags(locale);
     </section>
 
     <section class="mt-10">
-        <h2 class="mb-4 text-xl font-semibold">{i18n.home.tags}</h2>
+        <h2 class="mb-4 text-xl font-semibold">{i18n.home.tags(tags.length)}</h2>
         {tags.length === 0 ? <p class="text-zinc-500 dark:text-zinc-400">{i18n.tags.empty}</p> : <TagList tags={tags.slice(0, 20)} />}
         {
             tags.length > 20 && (
@@ -45,3 +132,183 @@ const tags = await getTags(locale);
         }
     </section>
 </Document>
+
+<style>
+    .home-top {
+        /* Hero height; the character is taller than it, and the part below `--seat` hangs past the border. */
+        /* Phones: tall enough that her hat clears the greeting stacked above her. */
+        --hero-h: 26rem;
+        --char-h: min(calc(var(--hero-h) * 1.4), 120vw);
+        /* Where the border crosses the artwork (fraction of its height; the legs layer is cut at this row),
+           and how far her stretched foot dips below it. */
+        --seat: 0.5727; /* row 729 of 1273: where the hand-cut legs layer starts */
+        --legs-h: calc(var(--char-h) * (1 - var(--seat)));
+        --foot-h: calc(var(--char-h) * 0.13);
+        position: relative;
+    }
+
+    .home-hero {
+        position: relative;
+        display: flex;
+        height: var(--hero-h);
+        border-bottom: 1px solid var(--color-zinc-800);
+    }
+
+    .home-sky {
+        display: block;
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+    }
+
+    .home-sky img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 65% 70%;
+    }
+
+    .home-hero-text {
+        position: relative;
+        z-index: 20;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        padding-top: 2rem;
+        color: var(--color-zinc-800);
+        text-shadow: 0 0 1rem rgb(255 255 255 / 0.9);
+        animation: home-fade 0.8s ease-out both;
+    }
+
+    .home-signature {
+        margin-top: 0.5rem;
+        font-family: var(--font-script);
+        font-size: 2.5rem;
+        line-height: 1.1;
+    }
+
+    .home-mioyi {
+        position: absolute;
+        z-index: 10;
+        /* The cut row sits `--overlap` above the hero's bottom edge, so the legs layer covers the 1px border drawn inside it.
+           (The legs layer also fades in over the 8 rows above the cut, hiding the seam between the two webp encodes.) */
+        --overlap: 4px;
+        top: calc(var(--hero-h) - var(--overlap) - var(--char-h) * var(--seat));
+        right: max(0rem, calc(50% - 40rem));
+        display: block;
+        height: var(--char-h);
+        pointer-events: none;
+        user-select: none;
+        filter: drop-shadow(0 0.5rem 1rem rgb(15 23 42 / 0.12));
+        animation: home-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .home-mioyi img {
+        display: block;
+        width: auto;
+        height: 100%;
+    }
+
+    /* Everything from the top of the border down is hidden, so the border reads as the edge she sits behind. */
+    .home-mioyi-body {
+        clip-path: inset(0 0 calc(var(--legs-h) - var(--overlap) + 1px) 0);
+    }
+
+    .home-intro-body {
+        container-type: inline-size;
+    }
+
+    /* Always one row: cells are 2.75rem with 1.5rem icons, shrinking together (icon = 60% of the cell) once
+       the column is too narrow. The negative margin lines the first icon up with the text; the row is
+       count × cell minus that margin (≥ 0.2 cell), so dividing by count − 0.2 always fits. */
+    .home-socials {
+        --cell: min(2.75rem, 100cqi / (var(--count) - 0.2));
+        --icon: min(1.5rem, var(--cell) * 0.6);
+        margin-left: calc((var(--icon) - var(--cell)) / 2);
+    }
+
+    .home-socials a {
+        width: var(--cell);
+        height: var(--cell);
+    }
+
+    .home-socials a > span {
+        width: var(--icon);
+        height: var(--icon);
+    }
+
+    /* Below the border: text starts under her shoes on phones, beside her legs from `sm` up. */
+    .home-intro {
+        padding-top: calc(var(--legs-h) + 1.5rem);
+        padding-bottom: 3rem;
+    }
+
+    @media (min-width: 40rem) {
+        .home-top {
+            --hero-h: clamp(26rem, min(70vh, 75vw), 44rem);
+        }
+
+        .home-hero-text {
+            justify-content: flex-end;
+            padding-bottom: calc(var(--hero-h) * 0.16);
+        }
+
+        .home-signature {
+            font-size: 3.75rem;
+        }
+
+        .home-intro {
+            min-height: calc(var(--legs-h) + 3rem);
+            padding-top: calc(var(--foot-h) + 1.5rem);
+        }
+
+        .home-intro-body {
+            max-width: 50%;
+        }
+    }
+
+    /* Wide screens: she sits at the right edge, clear of the text column, so nothing below the border
+       has to make room for her legs. */
+    @media (min-width: 80rem) {
+        .home-mioyi {
+            right: max(0rem, calc(50% - 48rem));
+        }
+
+        .home-intro {
+            min-height: 0;
+            padding-top: 1.5rem;
+            padding-bottom: 2rem;
+        }
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .home-hero {
+            border-bottom-color: var(--color-zinc-400);
+        }
+
+        .home-hero-text {
+            color: var(--color-zinc-100);
+            text-shadow: 0 0 1rem rgb(9 9 11 / 0.8);
+        }
+    }
+
+    @keyframes home-fade {
+        from {
+            opacity: 0;
+        }
+    }
+
+    @keyframes home-rise {
+        from {
+            opacity: 0;
+            translate: 0 1.5rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .home-hero-text,
+        .home-mioyi {
+            animation: none;
+        }
+    }
+</style>

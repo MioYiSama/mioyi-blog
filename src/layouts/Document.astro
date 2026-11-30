@@ -24,9 +24,12 @@ const alternateLinks = Object.entries(alternates) as [Locale, string][];
                 <link rel="alternate" hreflang={localeMeta[l].htmlLang} href={new URL(href, Astro.site)} />
             ))
         }
+        <slot name="head" />
     </head>
     <body class="min-h-screen bg-white text-zinc-800 antialiased dark:bg-zinc-950 dark:text-zinc-200">
         <Header locale={locale} alternates={alternates} />
+        <!-- Full-bleed content between the header and the centered column. -->
+        <slot name="hero" />
         <main class="mx-auto max-w-3xl px-4 pb-16">
             <slot />
         </main>

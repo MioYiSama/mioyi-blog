@@ -1,4 +1,4 @@
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 import { satteri } from "@astrojs/markdown-satteri";
@@ -23,6 +23,17 @@ export default defineConfig({
   ],
   site,
   output: "static",
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: "Great Vibes",
+      cssVariable: "--font-script",
+      weights: [400],
+      styles: ["normal"],
+      subsets: ["latin"],
+      fallbacks: ["cursive"],
+    },
+  ],
   i18n: {
     locales: [...locales],
     defaultLocale,

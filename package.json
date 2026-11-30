@@ -18,6 +18,7 @@
     "@astrojs/sitemap": "^3.7.6",
     "@iconify-json/lucide": "^1.2.161",
     "@iconify-json/material-icon-theme": "^1.2.77",
+    "@iconify-json/simple-icons": "^1.2.104",
     "@iconify/tailwind4": "^1.2.3",
     "@iconify/utils": "^3.1.7",
     "@tailwindcss/vite": "^4.3.5",

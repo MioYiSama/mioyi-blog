@@ -222,6 +222,9 @@ importers:
       '@iconify-json/material-icon-theme':
         specifier: ^1.2.77
         version: 1.2.77
+      '@iconify-json/simple-icons':
+        specifier: ^1.2.104
+        version: 1.2.104
       '@iconify/tailwind4':
         specifier: ^1.2.3
         version: 1.2.3(tailwindcss@4.3.5)
@@ -497,6 +500,9 @@ packages:
 
   '@iconify-json/material-icon-theme@1.2.77':
     resolution: {integrity: sha512-g3oBbR7JRB3bHKIH3hWK5WlMah63QjejRTuNdFVWUpY8uXhw4QDREkveG27iepLPDWba4qp3jGzEDX6e3m3zsA==}
+
+  '@iconify-json/simple-icons@1.2.104':
+    resolution: {integrity: sha512-WBozLa9oBsb6XuY+lnH7maIiYmabee0k276PvVVw+34oGAXNRnfJeilEOB4iQs2wFNU/8M/vQFVy66SHGJaDRw==}
 
   '@iconify/tailwind4@1.2.3':
     resolution: {integrity: sha512-z8SKiMHRASJKF/IY//87MF88lcB7ulxh8vlhQXXLWsBkNtOh6ese9R41MyGpQeqXdRvQVt+/fX2glQtHFjQ+MA==}
@@ -3044,6 +3050,10 @@ snapshots:
       '@iconify/types': 2.0.0
 
   '@iconify-json/material-icon-theme@1.2.77':
+    dependencies:
+      '@iconify/types': 2.0.0
+
+  '@iconify-json/simple-icons@1.2.104':
     dependencies:
       '@iconify/types': 2.0.0
 
