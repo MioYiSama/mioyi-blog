@@ -1,0 +1,29 @@
+---
+import { tagUrl, type Blog } from "@/lib/blogs";
+
+interface Props {
+    blogs: Blog[];
+}
+
+const { blogs } = Astro.props;
+---
+
+<ul class="space-y-3">
+    {
+        blogs.map((blog) => (
+            <li class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <a href={blog.url} class="underline-offset-4 hover:underline">
+                    {blog.title}
+                </a>
+                {blog.tags.map((tag) => (
+                    <a
+                        href={tagUrl(blog.locale, tag)}
+                        class="text-sm text-zinc-500 underline-offset-4 hover:underline dark:text-zinc-400"
+                    >
+                        #{tag}
+                    </a>
+                ))}
+            </li>
+        ))
+    }
+</ul>

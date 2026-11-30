@@ -1,14 +1,49 @@
 ---
 import Document from "./Document.astro";
-import { defaultLocale, type Locale } from "@/i18n";
+import PostList from "@/components/PostList.astro";
+import TagList from "@/components/TagList.astro";
+import { alternatesFor, getI18n, localizePath, type Locale } from "@/i18n";
+import { getBlogs, getTags } from "@/lib/blogs";
 
 interface Props {
-    locale?: Locale;
+    locale: Locale;
 }
 
-const { locale = defaultLocale } = Astro.props;
+const { locale } = Astro.props;
+const i18n = getI18n(locale);
+const blogs = await getBlogs(locale);
+const tags = await getTags(locale);
 ---
 
-<Document>
-    <p></p>
+<Document locale={locale} alternates={alternatesFor("")}>
+    <h1 class="text-3xl font-bold">{i18n.title}</h1>
+    <p class="mt-2 text-zinc-500 dark:text-zinc-400">{i18n.description}</p>
+
+    <section class="mt-10">
+        <h2 class="mb-4 text-xl font-semibold">{i18n.home.posts}</h2>
+        {blogs.length === 0 ? <p class="text-zinc-500 dark:text-zinc-400">{i18n.blogs.empty}</p> : <PostList blogs={blogs.slice(0, 10)} />}
+        {
+            blogs.length > 10 && (
+                <p class="mt-4">
+                    <a href={localizePath(locale, "blogs")} class="text-sm underline-offset-4 hover:underline">
+                        {i18n.home.allPosts}
+                    </a>
+                </p>
+            )
+        }
+    </section>
+
+    <section class="mt-10">
+        <h2 class="mb-4 text-xl font-semibold">{i18n.home.tags}</h2>
+        {tags.length === 0 ? <p class="text-zinc-500 dark:text-zinc-400">{i18n.tags.empty}</p> : <TagList tags={tags.slice(0, 20)} />}
+        {
+            tags.length > 20 && (
+                <p class="mt-4">
+                    <a href={localizePath(locale, "tags")} class="text-sm underline-offset-4 hover:underline">
+                        {i18n.home.allTags}
+                    </a>
+                </p>
+            )
+        }
+    </section>
 </Document>

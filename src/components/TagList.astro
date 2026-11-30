@@ -1,0 +1,24 @@
+---
+import type { TagSummary } from "@/lib/blogs";
+
+interface Props {
+    tags: TagSummary[];
+}
+
+const { tags } = Astro.props;
+---
+
+<ul class="flex flex-wrap gap-2">
+    {
+        tags.map((t) => (
+            <li>
+                <a
+                    href={t.url}
+                    class="inline-block rounded-full border border-zinc-300 px-2.5 py-0.5 text-sm hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800"
+                >
+                    #{t.tag} <span class="text-zinc-500">{t.count}</span>
+                </a>
+            </li>
+        ))
+    }
+</ul>

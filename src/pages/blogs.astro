@@ -1,28 +1,6 @@
 ---
-import Document from "@/layouts/Document.astro";
-import { render } from "astro:content";
-import { getCollection } from "astro:content";
-
-const blogs = await getCollection("blogs");
-
-const posts = await Promise.all(
-    blogs.map(async (blog) => {
-        const { headings } = await render(blog);
-        const title = headings.find((h) => h.depth === 1)?.text ?? blog.id;
-        return { id: blog.id, title, tags: blog.data.tags };
-    }),
-);
+import BlogsPage from "@/layouts/BlogsPage.astro";
+import { defaultLocale } from "@/i18n";
 ---
 
-<Document>
-    <h1 class="font-bold">blogs</h1>
-
-    {posts.map((post) => (
-        <li>
-            <a href={`/blog/${post.id}`}>{post.title}</a>
-            {post.tags.map((tag) => (
-                <p>#{tag}</p>
-            ))}
-        </li>
-    ))}
-</Document>
+<BlogsPage locale={defaultLocale} />

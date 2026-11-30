@@ -1,0 +1,35 @@
+---
+import { getI18n, localeMeta, locales, localizePath, type Alternates, type Locale } from "@/i18n";
+
+interface Props {
+    locale: Locale;
+    alternates: Alternates;
+}
+
+const { locale, alternates } = Astro.props;
+const i18n = getI18n(locale);
+---
+
+<nav aria-label={i18n.nav.language} class="flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400">
+    {
+        locales.map((l, i) => (
+            <>
+                {i > 0 && <span aria-hidden="true">·</span>}
+                {l === locale ? (
+                    <span aria-current="page" class="text-zinc-800 dark:text-zinc-200">
+                        {localeMeta[l].label}
+                    </span>
+                ) : (
+                    <a
+                        href={alternates[l] ?? localizePath(l)}
+                        hreflang={localeMeta[l].htmlLang}
+                        lang={localeMeta[l].htmlLang}
+                        class="underline-offset-4 hover:underline"
+                    >
+                        {localeMeta[l].label}
+                    </a>
+                )}
+            </>
+        ))
+    }
+</nav>

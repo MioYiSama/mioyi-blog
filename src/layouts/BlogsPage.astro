@@ -1,14 +1,19 @@
 ---
 import Document from "./Document.astro";
-import { defaultLocale, type Locale } from "@/i18n";
+import PostList from "@/components/PostList.astro";
+import { alternatesFor, getI18n, type Locale } from "@/i18n";
+import { getBlogs } from "@/lib/blogs";
 
 interface Props {
-    locale?: Locale;
+    locale: Locale;
 }
 
-const { locale = defaultLocale } = Astro.props;
+const { locale } = Astro.props;
+const i18n = getI18n(locale);
+const blogs = await getBlogs(locale);
 ---
 
-<Document>
-    <p></p>
+<Document locale={locale} title={i18n.blogs.title} alternates={alternatesFor("blogs")}>
+    <h1 class="mb-6 text-3xl font-bold">{i18n.blogs.title}</h1>
+    {blogs.length === 0 ? <p class="text-zinc-500 dark:text-zinc-400">{i18n.blogs.empty}</p> : <PostList blogs={blogs} />}
 </Document>

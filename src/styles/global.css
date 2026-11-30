@@ -1,2 +1,252 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+@plugin "@iconify/tailwind4";
+
+html {
+  color-scheme: light dark;
+}
+
+/* GitHub alerts (see src/lib/markdown-plugins.ts). */
+.callout {
+  @apply my-6 rounded-r-lg border-l-4 px-4 py-3;
+}
+
+.callout > * {
+  @apply my-2;
+}
+
+.callout > :first-child {
+  @apply mt-0;
+}
+
+.callout > :last-child {
+  @apply mb-0;
+}
+
+.callout-title {
+  @apply flex items-center gap-2 font-semibold;
+}
+
+.callout-icon {
+  @apply size-4 shrink-0;
+}
+
+.callout-note {
+  @apply border-blue-500 bg-blue-500/5;
+}
+
+.callout-note .callout-title {
+  @apply text-blue-600 dark:text-blue-400;
+}
+
+.callout-tip {
+  @apply border-green-500 bg-green-500/5;
+}
+
+.callout-tip .callout-title {
+  @apply text-green-600 dark:text-green-400;
+}
+
+.callout-important {
+  @apply border-violet-500 bg-violet-500/5;
+}
+
+.callout-important .callout-title {
+  @apply text-violet-600 dark:text-violet-400;
+}
+
+.callout-warning {
+  @apply border-amber-500 bg-amber-500/5;
+}
+
+.callout-warning .callout-title {
+  @apply text-amber-600 dark:text-amber-400;
+}
+
+.callout-caution {
+  @apply border-red-500 bg-red-500/5;
+}
+
+.callout-caution .callout-title {
+  @apply text-red-600 dark:text-red-400;
+}
+
+/* Heading anchors: "#" after the heading, shown on hover. */
+.prose :is(h2, h3, h4, h5, h6) {
+  scroll-margin-top: 1.5rem;
+}
+
+.prose .heading-anchor {
+  @apply ml-2 font-normal text-zinc-400 no-underline opacity-0 transition-opacity hover:text-zinc-600 dark:text-zinc-500 dark:hover:text-zinc-300;
+}
+
+.prose .heading-anchor::before {
+  content: "#";
+}
+
+.prose :is(h2, h3, h4, h5, h6):hover .heading-anchor {
+  @apply opacity-100;
+}
+
+/* External links get an ↗ marker. */
+.prose .external-link::after {
+  @apply ml-0.5 inline-block text-[0.75em] text-zinc-400 no-underline;
+  content: "↗";
+}
+
+/* Table of contents (BlogPage). */
+.toc-link {
+  @apply -ml-px block border-l border-transparent pl-3 text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200;
+}
+
+.toc-link[data-depth="3"] {
+  @apply pl-6;
+}
+
+.toc-link[aria-current] {
+  @apply border-zinc-800 font-medium text-zinc-900 dark:border-zinc-200 dark:text-zinc-100;
+}
+
+/* Click-to-zoom images (BlogPage). */
+.prose img:not(.code-icon, a img) {
+  @apply cursor-zoom-in;
+}
+
+.zoom-dialog {
+  @apply m-auto max-h-none max-w-none cursor-zoom-out bg-transparent p-0 backdrop:bg-black/80;
+}
+
+.zoom-dialog[open] {
+  @apply grid h-screen w-screen place-items-center;
+}
+
+.zoom-dialog img {
+  @apply max-h-[95vh] max-w-[95vw] object-contain;
+}
+
+/* Search dialog (Header) + Pagefind UI theme. */
+.search-dialog {
+  @apply mx-auto mt-[10vh] max-h-[80vh] w-[min(42rem,calc(100vw-2rem))] overflow-y-auto rounded-xl border border-zinc-200 bg-white p-4 text-zinc-800 shadow-2xl backdrop:bg-black/40 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200;
+  --pagefind-ui-scale: 0.8;
+  --pagefind-ui-primary: var(--color-zinc-800);
+  --pagefind-ui-text: var(--color-zinc-800);
+  --pagefind-ui-background: var(--color-white);
+  --pagefind-ui-border: var(--color-zinc-200);
+  --pagefind-ui-tag: var(--color-zinc-100);
+  --pagefind-ui-border-width: 1px;
+  --pagefind-ui-border-radius: 0.5rem;
+  --pagefind-ui-font: inherit;
+}
+
+@media (prefers-color-scheme: dark) {
+  .search-dialog {
+    --pagefind-ui-primary: var(--color-zinc-200);
+    --pagefind-ui-text: var(--color-zinc-200);
+    --pagefind-ui-background: var(--color-zinc-900);
+    --pagefind-ui-border: var(--color-zinc-700);
+    --pagefind-ui-tag: var(--color-zinc-800);
+  }
+}
+
+/* Code blocks: header (see src/lib/shiki-code-block.ts) + line numbers. */
+.code-block {
+  @apply my-6 overflow-hidden rounded-xl border border-zinc-200 dark:border-white/10;
+}
+
+.code-header {
+  @apply flex items-center gap-2 border-b border-zinc-200 py-1 pr-1.5 pl-4 text-sm select-none dark:border-white/10;
+}
+
+/* The whole header toggles once the page script is active (it reveals the buttons). */
+.code-header:has(.code-collapse:not([hidden])) {
+  @apply cursor-pointer;
+}
+
+.code-icon {
+  @apply m-0 size-4;
+}
+
+.code-actions {
+  @apply ml-auto flex items-center gap-1;
+}
+
+.code-button {
+  @apply grid size-6 cursor-pointer place-items-center rounded text-zinc-500 hover:bg-zinc-200/70 hover:text-zinc-800 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-zinc-100;
+}
+
+.code-button > span {
+  @apply size-3.5;
+}
+
+.code-collapse {
+  @apply bg-zinc-200/70 text-zinc-700 dark:bg-white/10 dark:text-zinc-200;
+}
+
+.code-chevron {
+  @apply transition-transform;
+}
+
+.code-block[data-collapsed] .code-chevron {
+  @apply -rotate-90;
+}
+
+.code-copied-icon,
+.code-copy[data-copied] .code-copy-icon {
+  @apply hidden;
+}
+
+.code-copy[data-copied] .code-copied-icon {
+  @apply inline-block;
+}
+
+/* Copy shows on hover; touch screens (no hover) always show it. */
+@media (hover: hover) {
+  .code-copy {
+    @apply opacity-0 transition-opacity;
+  }
+
+  .code-block:hover .code-copy,
+  .code-copy:focus-visible,
+  .code-copy[data-copied] {
+    @apply opacity-100;
+  }
+}
+
+.code-block[data-collapsed] .code-header {
+  @apply border-b-0;
+}
+
+.code-block[data-collapsed] pre {
+  @apply hidden;
+}
+
+.code-block pre {
+  @apply m-0 rounded-none;
+}
+
+.code-block pre code {
+  counter-reset: line;
+}
+
+.code-block .line::before {
+  @apply mr-6 inline-block text-right text-zinc-400 dark:text-zinc-600;
+  counter-increment: line;
+  content: counter(line);
+  min-width: calc(var(--line-digits) * 1ch);
+}
+
+@media (prefers-color-scheme: dark) {
+  .code-block {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
+
+  .astro-code,
+  .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+    font-style: var(--shiki-dark-font-style) !important;
+    font-weight: var(--shiki-dark-font-weight) !important;
+    text-decoration: var(--shiki-dark-text-decoration) !important;
+  }
+}

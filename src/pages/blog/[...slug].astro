@@ -1,26 +1,18 @@
 ---
-import { getCollection, render } from "astro:content";
-import Document from "@/layouts/Document.astro";
-import "katex/dist/katex.min.css";
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import BlogPage from "@/layouts/BlogPage.astro";
+import { defaultLocale } from "@/i18n";
+import { getBlogs } from "@/lib/blogs";
 
-export async function getStaticPaths() {
-    const blogs = await getCollection("blogs");
-
-    return blogs.map((blog) => ({
-        params: { slug: blog.id },
+export const getStaticPaths = (async () =>
+    (await getBlogs(defaultLocale)).map((blog) => ({
+        params: { slug: blog.slug },
         props: { blog },
-    }));
-}
+    }))) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { blog } = Astro.props;
-const { Content, headings } = await render(blog);
-
-const title = headings.find((heading) => heading.depth === 1)?.text;
-// blog.data -> frontmatter
 ---
 
-<Document title={title}>
-    <article class="prose lg:prose-xl">
-        <Content />
-    </article>
-</Document>
+<BlogPage blog={blog} />

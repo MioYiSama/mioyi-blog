@@ -3,14 +3,28 @@ import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 import { satteri } from "@astrojs/markdown-satteri";
 import { satteriKatex } from "satteri-katex";
-import { locales, defaultLocale } from "./src/i18n";
+import { locales, defaultLocale, localeMeta } from "./src/i18n/config";
+import { alerts, externalLinks, headingAnchors } from "./src/lib/markdown-plugins";
+import { pagefind } from "./src/lib/pagefind";
+import { codeBlockTransformer } from "./src/lib/shiki-code-block";
+import { customLanguages, preloadLanguages } from "./src/lib/shiki-languages";
+
+const site = "https://www.mioyi.net";
 
 export default defineConfig({
-  integrations: [sitemap()],
-  site: "https://www.mioyi.net",
+  integrations: [
+    sitemap({
+      i18n: {
+        defaultLocale,
+        locales: Object.fromEntries(locales.map((l) => [l, localeMeta[l].htmlLang])),
+      },
+    }),
+    pagefind(),
+  ],
+  site,
   output: "static",
   i18n: {
-    locales,
+    locales: [...locales],
     defaultLocale,
   },
   markdown: {
@@ -21,12 +35,15 @@ export default defineConfig({
         frontmatter: true,
       },
       mdastPlugins: [satteriKatex()],
+      hastPlugins: [alerts, headingAnchors, externalLinks(site)],
     }),
     shikiConfig: {
       themes: {
         light: "github-light",
         dark: "github-dark",
       },
+      langs: preloadLanguages,
+      transformers: [codeBlockTransformer(customLanguages)],
     },
   },
   vite: {

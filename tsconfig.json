@@ -1,7 +1,6 @@
 {
-  "extends": "astro/tsconfigs/base",
+  "extends": "astro/tsconfigs/strictest",
   "compilerOptions": {
-    "noUncheckedIndexedAccess": true,
     "paths": {
       "@/*": ["./src/*"]
     }

@@ -1,14 +1,13 @@
 ---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import HomePage from "@/layouts/HomePage.astro";
-import { nonDefaultLocales } from "@/i18n";
+import { localeStaticPaths } from "@/i18n";
 
-export async function getStaticPaths() {
-    return nonDefaultLocales.map((locale) => ({
-        params: { locale },
-    }));
-}
+export const getStaticPaths = (() => localeStaticPaths()) satisfies GetStaticPaths;
 
-const { locale } = Astro.params;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { locale } = Astro.props;
 ---
 
 <HomePage locale={locale} />

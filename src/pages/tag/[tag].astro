@@ -1,0 +1,18 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import TagPage from "@/layouts/TagPage.astro";
+import { defaultLocale } from "@/i18n";
+import { getTags } from "@/lib/blogs";
+
+export const getStaticPaths = (async () =>
+    (await getTags(defaultLocale)).map((tag) => ({
+        params: { tag: tag.slug },
+        props: { locale: defaultLocale, tag },
+    }))) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { locale, tag } = Astro.props;
+---
+
+<TagPage locale={locale} tag={tag} />

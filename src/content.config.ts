@@ -1,7 +1,7 @@
 import { glob } from "astro/loaders";
 import * as z from "astro/zod";
 import { defineCollection } from "astro:content";
-import { parseBlog } from "./i18n";
+import { blogIdFromEntry } from "./lib/blog-id";
 
 export const collections = {
   blogs: defineCollection({
@@ -9,7 +9,7 @@ export const collections = {
       base: "blogs",
       pattern: "**/*.md",
       generateId({ entry }) {
-        return parseBlog(entry).slug;
+        return blogIdFromEntry(entry);
       },
     }),
     schema: z.looseObject({

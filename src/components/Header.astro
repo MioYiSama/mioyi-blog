@@ -1,0 +1,88 @@
+---
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+import { getI18n, localizePath, type Alternates, type Locale } from "@/i18n";
+
+interface Props {
+    locale: Locale;
+    alternates: Alternates;
+}
+
+const { locale, alternates } = Astro.props;
+const i18n = getI18n(locale);
+---
+
+<script>
+    interface PagefindUIOptions {
+        element: HTMLElement;
+        showSubResults?: boolean;
+        showImages?: boolean;
+        autofocus?: boolean;
+    }
+    type PagefindUIConstructor = new (options: PagefindUIOptions) => unknown;
+
+    const dialog = document.querySelector<HTMLDialogElement>("dialog.search-dialog");
+    const container = dialog?.querySelector<HTMLElement>(".search-container");
+    let loading: Promise<void> | undefined;
+
+    /** The Pagefind UI is generated into dist/pagefind/ at build time, so it is loaded at runtime on first open. */
+    function loadSearch(element: HTMLElement): Promise<void> {
+        loading ??= new Promise<void>((resolve, reject) => {
+            const style = document.createElement("link");
+            style.rel = "stylesheet";
+            style.href = "/pagefind/pagefind-ui.css";
+            const script = document.createElement("script");
+            script.src = "/pagefind/pagefind-ui.js";
+            script.onload = () => resolve();
+            script.onerror = () => reject(new Error("Pagefind UI not found"));
+            document.head.append(style, script);
+        }).then(() => {
+            const { PagefindUI } = window as unknown as { PagefindUI: PagefindUIConstructor };
+            new PagefindUI({ element, showSubResults: true, showImages: false, autofocus: true });
+        });
+        return loading;
+    }
+
+    function openSearch() {
+        if (!dialog || !container || dialog.open) return;
+        dialog.showModal();
+        loadSearch(container).then(
+            () => container.querySelector("input")?.focus(),
+            () => (container.textContent = dialog.dataset["unavailable"] ?? ""),
+        );
+    }
+
+    document.querySelector(".search-button")?.addEventListener("click", openSearch);
+    // Close when clicking the backdrop (the dialog element itself, outside its content).
+    dialog?.addEventListener("click", (event) => event.target === dialog && dialog.close());
+    addEventListener("keydown", (event) => {
+        const typing = event.target instanceof HTMLElement && event.target.closest("input, textarea, [contenteditable]");
+        if ((event.key === "k" && (event.metaKey || event.ctrlKey)) || (event.key === "/" && !typing)) {
+            event.preventDefault();
+            openSearch();
+        }
+    });
+</script>
+
+<header class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-4 px-4 py-6">
+    <div class="flex flex-wrap items-center gap-6">
+        <a href={localizePath(locale)} class="font-semibold underline-offset-4 hover:underline">{i18n.title}</a>
+        <nav class="flex gap-4 text-zinc-500 dark:text-zinc-400">
+            <a href={localizePath(locale, "blogs")} class="underline-offset-4 hover:underline">{i18n.nav.blogs}</a>
+            <a href={localizePath(locale, "tags")} class="underline-offset-4 hover:underline">{i18n.nav.tags}</a>
+        </nav>
+    </div>
+    <div class="flex items-center gap-4">
+        <button
+            type="button"
+            class="search-button grid size-8 cursor-pointer place-items-center rounded-md text-zinc-500 hover:bg-zinc-100 hover:text-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-200"
+            aria-label={i18n.search.label}
+            title={`${i18n.search.label} (⌘K)`}
+        >
+            <span class="icon-[lucide--search] size-4" aria-hidden="true"></span>
+        </button>
+        <LanguageSwitcher locale={locale} alternates={alternates} />
+    </div>
+    <dialog class="search-dialog" aria-label={i18n.search.label} data-unavailable={i18n.search.unavailable}>
+        <div class="search-container"></div>
+    </dialog>
+</header>

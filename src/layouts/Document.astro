@@ -1,26 +1,38 @@
 ---
-import { i18n, getLocale } from "@/i18n";
+import Header from "@/components/Header.astro";
+import { getI18n, localeMeta, type Alternates, type Locale } from "@/i18n";
 import "@/styles/global.css";
 
 interface Props {
-    title?: string;
+    locale: Locale;
+    title?: string | undefined;
+    alternates?: Alternates | undefined;
 }
 
-Astro.locals.locale = getLocale(Astro.currentLocale);
-const locale = Astro.locals.locale;
-const { title: siteTitle, description } = i18n[locale];
-
-const { title } = Astro.props;
+const { locale, title, alternates = {} } = Astro.props;
+const i18n = getI18n(locale);
+const alternateLinks = Object.entries(alternates) as [Locale, string][];
 ---
 
-<html lang={locale}>
+<html lang={localeMeta[locale].htmlLang}>
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>{title === undefined ? siteTitle : `${title} | ${siteTitle}`}</title>
-        <meta name="description" content={description} />
+        <title>{title === undefined ? i18n.title : `${title} | ${i18n.title}`}</title>
+        <meta name="description" content={i18n.description} />
+        {
+            alternateLinks.map(([l, href]) => (
+                <link rel="alternate" hreflang={localeMeta[l].htmlLang} href={new URL(href, Astro.site)} />
+            ))
+        }
     </head>
-    <body>
-        <slot />
+    <body class="min-h-screen bg-white text-zinc-800 antialiased dark:bg-zinc-950 dark:text-zinc-200">
+        <Header locale={locale} alternates={alternates} />
+        <main class="mx-auto max-w-3xl px-4 pb-16">
+            <slot />
+        </main>
+        <footer class="mx-auto max-w-3xl px-4 pb-8 text-sm text-zinc-500 dark:text-zinc-400">
+            © {new Date().getFullYear()} {i18n.title}
+        </footer>
     </body>
 </html>
