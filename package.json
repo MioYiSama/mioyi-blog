@@ -26,12 +26,12 @@
     "github-slugger": "^2.0.0",
     "pagefind": "^1.6.0",
     "prettier-plugin-astro": "^1.1.2",
-    "satteri": "0.11.7",
+    "satteri": "^0.11.7",
     "satteri-katex": "^0.3.0",
-    "shiki": "4.6.0",
-    "typescript": "7.1.0-beta",
+    "shiki": "^4.6.0",
+    "typescript": "^7.1.0-beta",
     "vite": "npm:@voidzero-dev/vite-plus-core",
-    "vite-plus": "1.8.0"
+    "vite-plus": "^1.8.0"
   },
   "devEngines": {
     "packageManager": {
