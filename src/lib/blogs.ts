@@ -1,5 +1,5 @@
 import type { MarkdownHeading } from "astro";
-import { getCollection, type CollectionEntry } from "astro:content";
+import { getCollection, render, type CollectionEntry } from "astro:content";
 import { locales, localeMeta, localizePath, type Alternates, type Locale } from "@/i18n";
 import { parseBlogId } from "./blog-id";
 
@@ -19,11 +19,14 @@ export interface TagSummary {
   url: string;
 }
 
-function toBlog(entry: CollectionEntry<"blogs">): Blog {
+async function toBlog(entry: CollectionEntry<"blogs">): Promise<Blog> {
   const { locale, slug } = parseBlogId(entry.id);
   // The generated `astro:content` types leave `headings` as unknown; Astro's data store fills it with MarkdownHeading[].
-  const headings = entry.rendered?.metadata?.["headings"] as MarkdownHeading[] | undefined;
-  const title = headings?.find((h) => h.depth === 1)?.text ?? slug.split("/").at(-1) ?? slug;
+  // Only .md entries are pre-rendered into the store; .mdx ones must be rendered to get their headings.
+  const headings =
+    (entry.rendered?.metadata?.["headings"] as MarkdownHeading[] | undefined) ??
+    (await render(entry)).headings;
+  const title = headings.find((h) => h.depth === 1)?.text ?? slug.split("/").at(-1) ?? slug;
   return {
     entry,
     locale,
@@ -40,8 +43,7 @@ function collator(locale: Locale): Intl.Collator {
 
 export async function getBlogs(locale: Locale): Promise<Blog[]> {
   const { compare } = collator(locale);
-  return (await getCollection("blogs"))
-    .map(toBlog)
+  return (await Promise.all((await getCollection("blogs")).map(toBlog)))
     .filter((blog) => blog.locale === locale)
     .sort((a, b) => compare(a.title, b.title));
 }

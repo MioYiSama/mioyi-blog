@@ -1,10 +1,10 @@
 import { defaultLocale, isLocale, type Locale } from "../i18n/config";
 
 /** Glob entry (relative to blogs/) → collection id "<locale>/<dirs>/<name>".
- *  "a.md" → "en/a", "os/rust.zh.md" → "zh/os/rust", "x.en.md" → "en/x". */
+ *  "a.md" → "en/a", "os/rust.zh.md" → "zh/os/rust", "x.en.mdx" → "en/x". */
 export function blogIdFromEntry(entry: string): string {
   const dirs = entry.split("/");
-  const base = dirs.pop()!.replace(/\.md$/, "");
+  const base = dirs.pop()!.replace(/\.mdx?$/, "");
 
   const dot = base.lastIndexOf(".");
   const suffix = dot >= 0 ? base.slice(dot + 1) : "";

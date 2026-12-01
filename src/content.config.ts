@@ -7,7 +7,7 @@ export const collections = {
   blogs: defineCollection({
     loader: glob({
       base: "blogs",
-      pattern: "**/*.md",
+      pattern: "**/*.{md,mdx}",
       generateId({ entry }) {
         return blogIdFromEntry(entry);
       },

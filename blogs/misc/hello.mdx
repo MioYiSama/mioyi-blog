@@ -1,0 +1,498 @@
+---
+tags: ["misc"]
+---
+
+# Hello, world!
+
+$$
+\LaTeX: \text{Hello, world!}
+$$
+
+```c {filename="main.c"}
+puts("Hello, world!");
+```
+
+```c++ {filename="main.cpp"}
+std::println("Hello, world!");
+```
+
+```go {filename="main.go"}
+fmt.Println("Hello, world!")
+```
+
+```rust {filename="main.rs"}
+println!("Hello, world!")
+```
+
+```java {filename="main.cpp"}
+IO.println("Hello, world!");
+```
+
+```kotlin {filename="main.kt"}
+println("Hello, world!");
+```
+
+```csharp {filename="Program.cs"}
+Console.WriteLine("Hello, world!");
+```
+
+```py {filename="main.py"}
+print("Hello, world!")
+```
+
+```javascript {filename="index.js"}
+console.log("Hello, world!");
+```
+
+```sql {filename="query.sql"}
+SELECT 'Hello, world!';
+```
+
+## Words
+
+<Callout type="note" title="Hello">
+
+Every language above prints the same thirteen characters. The rest of this page draws them.
+
+</Callout>
+
+<Callout type="tip">
+
+Run any of the snippets with **one** command — see the terminal below.
+
+</Callout>
+
+<Callout type="warning">
+
+`puts` adds the newline for you; `printf` does not.
+
+</Callout>
+
+<Callout type="danger">
+
+Forgetting the semicolon in C is still the most common first error.
+
+</Callout>
+
+<Quote by="Kernighan & Ritchie" source="The C Programming Language">
+
+The only way to learn a new programming language is by writing programs in it. The first program to write is the same for all languages: print the words hello, world.
+
+</Quote>
+
+<Steps title="FIRST PROGRAM">
+
+1. Install a compiler
+
+   `cc`, `rustc`, `go` — pick one.
+
+2. **Write `main`**
+
+   One line that prints a string.
+
+3. *Run it*
+
+   Watch the terminal say hello back.
+
+</Steps>
+
+<Terminal title="SHELL">
+
+```console
+$ cc main.c -o hello
+$ ./hello
+Hello, world!
+# it works
+✓ exit 0
+```
+
+</Terminal>
+
+<Changelog version="1.1.0" date="Dec 01">
+
+- added: every mdxcn component on one page
+- changed: hello.md became hello.mdx
+- fixed: the Java snippet still says main.cpp
+- removed: nothing, yet
+
+</Changelog>
+
+<Annotate title="hello.rs">
+
+```rust
+fn main() { // (1)
+    let name = "world";
+    println!("Hello, {name}!"); // (2)
+}
+```
+
+1. The entry point, no arguments.
+2. Inline format args since Rust 1.58.
+
+</Annotate>
+
+<Decision title="FIRST LANGUAGE" status="accepted" date="Dec 01">
+
+- **C** — closest to the machine, smallest hello
+- *Java* — too much ceremony before the first line
+- Python — great, but hides the compile step
+
+Revisit when the reader asks for a garbage collector.
+
+</Decision>
+
+<Chat title="SESSION">
+
+- you: how do I print hello world in Go?
+- agent: `fmt.Println("Hello, world!")` inside `func main`.
+- agent: *checks go.mod exists*
+- you: and without the fmt import?
+- agent: `println` works, but it writes to stderr.
+
+</Chat>
+
+<Env title="HELLO">
+
+```bash
+# Who to greet. Required.
+HELLO_NAME=world
+
+# Punctuation after the name
+HELLO_SUFFIX=!
+
+# Leave empty to print in English
+HELLO_LOCALE=
+```
+
+</Env>
+
+<Endpoint>
+
+GET /api/hello
+
+Returns the greeting in the requested language.
+
+| Param | Type | |
+| --- | --- | --- |
+| **lang** | string | `c`, `go`, `rust`, … |
+| name | string | Defaults to `world` |
+
+```json
+{ "message": "Hello, world!" }
+```
+
+</Endpoint>
+
+<Keys title="SHORTCUTS">
+
+- **⌘K: search the blog**
+- ⌘C: copy a snippet
+- g then h: go home
+
+</Keys>
+
+<Faq>
+
+### Why "Hello, world"?
+
+Kernighan used it in 1972 to test B, and it stuck.
+
+### **Is the comma required?**
+
+No. K&R wrote `hello, world` in lowercase; this page adds the capitals.
+
+</Faq>
+
+## Diagrams
+
+<GraphFlow title="BUILD">
+
+- source → compile → link → **run**
+- source → *interpret* → run
+
+</GraphFlow>
+
+<GraphTimeline title="HISTORY">
+
+- 1972: B tutorial — Kernighan's first hello
+- 1978: The C Programming Language
+- **2026: this page**
+- *next: the Chinese version*
+
+</GraphTimeline>
+
+<GraphTree title="FILES">
+
+- blogs/misc
+  - **hello.mdx** — this page
+  - hello.zh.md
+- src/components/mdxcn
+  - graph-frame.tsx
+  - graph-tree.tsx
+
+</GraphTree>
+
+<GraphGantt title="LEARNING">
+
+- syntax: 0 0.3 1
+- types: 0.2 0.6 0.7
+- memory: 0.5 0.9 0.3
+- ship: 0.85 1 0
+
+</GraphGantt>
+
+<GraphBoard title="ROADMAP">
+
+### Now
+
+- **hello in every language**
+
+### Next
+
+- *Chinese translation* — after review
+
+### Later
+
+- Brainfuck
+
+</GraphBoard>
+
+## Data
+
+<GraphStat title="THIS PAGE">
+
+- 10 languages
+- **46 components**
+- 1 greeting
+
+</GraphStat>
+
+<GraphSpec title="GREETING">
+
+- Text: `Hello, world!`
+- Length: 13 characters
+- Encoding: UTF-8
+- Since: 1972
+
+</GraphSpec>
+
+<GraphCheck title="LAUNCH">
+
+- [x] write the snippets — ten languages
+- [x] support MDX
+- [ ] translate this page
+  - [x] title
+  - [ ] the figures
+
+</GraphCheck>
+
+<GraphDiff title="BUNDLE">
+
+- react: +58 kb
+- motion: +42 kb
+- ~~hello.md~~ hello.mdx
+- **total: +100 kb**
+
+</GraphDiff>
+
+<GraphKpi title="READS">
+
+12,400 this week — +18%
+
+4 5 5 6 8 7 9 8 11 10 12 14
+
+</GraphKpi>
+
+<GraphTable title="HELLO SIZES">
+
+| Language | Lines | Bytes |
+| --- | ---: | ---: |
+| C | 1 | 23 |
+| Go | 1 | 28 |
+| Java | 1 | 28 |
+| **Total** | **3** | **79** |
+
+</GraphTable>
+
+<GraphSheet title="LANGUAGES">
+
+### Compiled
+
+| Language | Print | Newline |
+| --- | --- | --- |
+| C | `puts` | yes |
+| Rust | `println!` | yes |
+
+### Interpreted
+
+| Language | Print | Newline |
+| --- | --- | --- |
+| Python | `print` | yes |
+| JavaScript | `console.log` | yes |
+
+</GraphSheet>
+
+<GraphCompare title="PRINT">
+
+| | C | Python | Rust |
+| --- | --- | --- | --- |
+| Newline added | yes | yes | yes |
+| Needs import | yes | no | no |
+| Format args | yes | yes | yes |
+| Compile step | yes | no | yes |
+
+</GraphCompare>
+
+<GraphMatrix title="TYPO DETECT">
+
+| | Caught | Missed |
+| --- | ---: | ---: |
+| Compiler | 41 | 3 |
+| Reviewer | 12 | 9 |
+
+</GraphMatrix>
+
+<GraphInvoice
+  title="INVOICE 0001"
+  from={{ name: "MioYi", lines: ["www.mioyi.net"] }}
+  to={{ name: "Reader", lines: ["Somewhere on the internet"] }}
+  meta={[
+    { label: "No.", value: "0001" },
+    { label: "Issued", value: "Dec 01, 2026" },
+  ]}
+  items={[
+    { description: "Hello, world", qty: "10", rate: "0", amount: "0" },
+    { description: "Diagrams", qty: "46", rate: "0", amount: "0" },
+  ]}
+  totals={[{ label: "Amount due", value: "0" }]}
+  note="Free forever."
+/>
+
+## Charts
+
+<GraphRank title="LANGUAGES BY USE">
+
+- 12,400 JavaScript
+- 9,800 Python
+- 4,100 Rust
+- 860 C
+
+</GraphRank>
+
+<GraphFunnel title="TUTORIAL">
+
+- 12,400 opened
+- 4,100 compiled
+- 860 printed hello
+
+</GraphFunnel>
+
+<GraphSlope title="READERS" fromLabel="2025" toLabel="2026">
+
+- docs: 8200 → 12400
+- copy: 5100 → 4100
+- ship: 640 → 860
+
+</GraphSlope>
+
+<GraphBullet
+  title="BUDGET"
+  items={[
+    { label: "Design", value: 42, target: 40 },
+    { label: "Motion", value: 18, target: 24 },
+    { label: "Docs", value: 9, target: 12 },
+  ]}
+/>
+
+<GraphScore title="REVIEW">
+
+- Brevity: 5/5
+- Clarity: 4/5
+- **Originality: 0.5/5**
+
+</GraphScore>
+
+<GraphWaterfall title="MARGIN">
+
+- Revenue: 48
+- Refunds: -6
+- Hosting: -4
+- **Profit: 38**
+
+</GraphWaterfall>
+
+<GraphStack title="PAGE WEIGHT">
+
+- hello.md: 70 text 30 code
+- hello.mdx: 20 text 15 code 65 figures
+
+</GraphStack>
+
+<GraphSpark title="LATENCY">2 3 4 3 6 5 8 7 9 6 10 8 — ms per print</GraphSpark>
+
+<GraphPlot title="READS">
+
+- Mon: 4
+- Tue: 6
+- Wed: 5
+- Thu: 9
+- Fri: 7
+- Sat: 3
+- Sun: 2
+
+</GraphPlot>
+
+<GraphMeter title="DONE">67% — of the figures written</GraphMeter>
+
+<GraphWaffle title="COVERAGE">73% — tests green</GraphWaffle>
+
+<GraphCells title="TWO WAYS TO LEARN">
+
+- fragments: 1 0 1 0 0 / 0 1 0 1 0 / 1 0 0 0 1
+- a system: 1 1 1 1 1 / 1 1 1 1 1 / 1 1 1 1 1
+
+</GraphCells>
+
+<GraphBars title="THROUGHPUT">
+
+- before: 2 4 3 5 2
+- after: 4 6 5 8 6
+
+</GraphBars>
+
+<GraphHeatmap title="COMMITS" palette="duo">
+
+| | 0 | 6 | 12 | 18 |
+| --- | ---: | ---: | ---: | ---: |
+| Mon | 0 | 2 | 8 | 4 |
+| Tue | 1 | 3 | 9 | 2 |
+| Wed | 0 | 5 | 12 | 6 |
+| Sat | 0 | 0 | 1 | 0 |
+
+</GraphHeatmap>
+
+## Time
+
+<GraphActivity title="SHIPPED" weekStartsOn={1}>
+
+- 2026-09-07: 0 1 4 2 0*3 3 7 0 12 4 0 0 1 2 5 3 8 0 0*8 2 6 1 9 4 0*2
+
+</GraphActivity>
+
+<GraphUptime title="API" from="Sep 01" to="Nov 29">
+
+ok*40 degraded ok*20 down*2 ok*26
+
+</GraphUptime>
+
+<GraphCalendar title="DECEMBER" year={2026} month={12}>
+
+- **1: hello.mdx**
+- 24: freeze
+- 31: ship
+
+</GraphCalendar>
+
+<GraphTimer title="SINCE">1972-01-01T00:00Z — since the first hello</GraphTimer>
+
+<GraphCountdown title="NEW YEAR">2027-01-01T00:00Z — until 2027</GraphCountdown>

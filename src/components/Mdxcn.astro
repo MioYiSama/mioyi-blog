@@ -1,0 +1,43 @@
+---
+import type { Root, RootContent } from "hast";
+import { htmlToHast } from "satteri";
+import { mdxcnHeadingPrefix } from "@/lib/mdxcn-tags";
+import MdxcnIsland, { preloadMdxcn } from "./MdxcnIsland";
+
+interface Props {
+  /** mdxcn export name, e.g. "GraphTimeline". */
+  name: string;
+  [prop: string]: unknown;
+}
+
+const headingTag = new RegExp(`^${mdxcnHeadingPrefix}(h[1-6])$`);
+
+/** The Markdown as mdxcn expects it: bare `<pre>` without the site's code-block chrome, headings restored. */
+function plain(node: RootContent): RootContent {
+  if (node.type !== "element") return node;
+  const className = node.properties["className"];
+  if (Array.isArray(className) && className.includes("code-block")) {
+    return (
+      node.children.find((child) => child.type === "element" && child.tagName === "pre") ?? node
+    );
+  }
+  return {
+    ...node,
+    tagName: headingTag.exec(node.tagName)?.[1] ?? node.tagName,
+    children: node.children.map(plain) as typeof node.children,
+  };
+}
+
+const { name, ...props } = Astro.props;
+await preloadMdxcn(name);
+const html = Astro.slots.has("default") ? await Astro.slots.render("default") : "";
+let tree: Root | undefined;
+if (html.trim() !== "") {
+  const root = htmlToHast(html, { fragment: true }) as Root;
+  tree = { ...root, children: root.children.map(plain) };
+}
+---
+
+<div class="not-prose my-6">
+  <MdxcnIsland client:visible name={name} props={props} tree={tree} />
+</div>

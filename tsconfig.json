@@ -1,8 +1,12 @@
 {
   "extends": "astro/tsconfigs/strictest",
   "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
     "paths": {
       "@/*": ["./src/*"]
     }
-  }
+  },
+  // mdxcn sources are vendored by the shadcn CLI and not written for `strictest`.
+  "exclude": ["${configDir}/dist", "${configDir}/src/components/mdxcn"]
 }

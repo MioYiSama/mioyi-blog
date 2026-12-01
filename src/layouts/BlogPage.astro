@@ -1,6 +1,9 @@
 ---
 import { render } from "astro:content";
+import { createComponent, render as renderTemplate, renderComponent } from "astro/compiler-runtime";
 import Document from "./Document.astro";
+import Mdxcn from "@/components/Mdxcn.astro";
+import { mdxcnNames } from "@/components/MdxcnIsland";
 import { getI18n } from "@/i18n";
 import { getBlogAlternates, tagUrl, type Blog } from "@/lib/blogs";
 import "katex/dist/katex.min.css";
@@ -13,6 +16,16 @@ const { blog } = Astro.props;
 const locale = blog.locale;
 const i18n = getI18n(locale);
 const { Content, headings } = await render(blog.entry);
+// mdxcn tags (`<GraphTimeline>` …) for .mdx posts, without imports: Mdxcn.astro bound to each name.
+const mdxcnComponents = Object.fromEntries(
+  mdxcnNames.map((name) => [
+    name,
+    createComponent(
+      (result, props, slots) =>
+        renderTemplate`${renderComponent(result, name, Mdxcn, { ...props, name }, slots)}`,
+    ),
+  ]),
+);
 const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 ---
 
@@ -114,7 +127,7 @@ const toc = headings.filter((heading) => heading.depth === 2 || heading.depth ==
       data-collapse-label={i18n.code.collapse}
       data-expand-label={i18n.code.expand}
     >
-      <Content />
+      <Content components={mdxcnComponents} />
     </article>
     {toc.length > 0 && (
       <aside class="absolute top-0 left-full ml-8 hidden h-full w-52 xl:block">

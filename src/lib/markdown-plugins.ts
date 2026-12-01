@@ -2,6 +2,7 @@ import GithubSlugger from "github-slugger";
 import { defineHastPlugin, type HastNode, type PluginFactoryContext } from "satteri";
 import { messages } from "../i18n/messages";
 import { parseBlogId, blogIdFromEntry } from "./blog-id";
+import { mdxcnHeadingPrefix } from "./mdxcn-tags";
 
 type Element = Extract<HastNode, { type: "element" }>;
 
@@ -94,6 +95,36 @@ export function headingAnchors() {
             tabIndex: -1,
           }),
         );
+      },
+    },
+  });
+}
+
+/**
+ * Headings inside an mdxcn tag are its data (Faq questions, Board columns …), not sections of the page:
+ * renamed `mdxcn-h3` … so `headingAnchors` and Astro's heading-ids skip them (no anchor, no TOC entry).
+ * Mdxcn.astro renames them back. Runs before `headingAnchors`.
+ */
+export function mdxcnHeadings(tags: ReadonlySet<string>) {
+  return defineHastPlugin({
+    name: "mioyi:mdxcn-headings",
+    element: {
+      filter: ["h1", "h2", "h3", "h4", "h5", "h6"],
+      visit(node, ctx) {
+        for (
+          let parent: Readonly<HastNode> | undefined = ctx.parent(node);
+          parent !== undefined;
+          parent = ctx.parent(parent)
+        ) {
+          if (
+            parent.type === "mdxJsxFlowElement" &&
+            parent.name !== null &&
+            tags.has(parent.name)
+          ) {
+            ctx.setField(node, "tagName", `${mdxcnHeadingPrefix}${node.tagName}`);
+            return;
+          }
+        }
       },
     },
   });
