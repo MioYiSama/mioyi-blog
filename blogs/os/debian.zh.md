@@ -6,58 +6,50 @@ tags: ["操作系统"]
 
 ## 前言
 
-我用过一些Linux发行版，给我的感受是或多或少都有一些问题。Arch容易滚挂；Debian太毛坯；Ubuntu太bloated；Fedora没有apt生态；别的发行版要么太冷门要么不适合桌面用户场景。有没有办法结合Arch的干净清爽+滚动更新和Debian的庞大生态+稳定？因此我打算用命令行的方式装Debian Testing来实现这点。
-
-> 以下教程仅针对 PC（无WIFI） + 双硬盘 + Intel CPU + 单NV显卡 + KDE + 音频走显示器 + UEFI + Secure Boot
+我用过一些Linux发行版，给我的感受是或多或少都有一些问题。Arch容易滚挂；Debian太毛坯；Ubuntu太臃肿；Fedora没有apt生态；别的发行版要么太冷门要么不适合桌面用户场景。有没有办法结合Arch的干净清爽+滚动更新和Debian的庞大生态+稳定？因此我打算用命令行的方式装Debian Testing来实现这点。
 
 ## 前置步骤
 
-1. 下载Debian Live Standard镜像（https://cdimage.debian.org/cdimage/weekly-live-builds/amd64/iso-hybrid/）
-2. 启动镜像后选择Live System
-3. 开始敲命令
+1. 下载 [`debian-live-testing-amd64-standard.iso`](https://cdimage.debian.org/cdimage/weekly-live-builds/amd64/iso-hybrid/) 镜像
+2. 启动镜像后选择「Live System」
+3. 运行命令
 
 ```bash
 sudo su
-
-# 调大终端字体（可选）
+# （可选）调大终端字体
 setfont /usr/share/consolefonts/Lat15-TerminusBold32x16.psf.gz
+
+# 连接无线网络（有线网络无需此步）
+ip a # 查看无线网卡名称（下以wlan0为例）
+sudo ip link set wlan0 up # 启用无线网卡
+sudo iw dev wlan0 scan | grep SSID # 扫描周边网络（SSID为名称）
+wpa_passphrase "你的Wi-Fi名称" "你的Wi-Fi密码" | sudo tee /tmp/wpa.conf # 生成配置文件
+sudo wpa_supplicant -B -i wlan0 -c /tmp/wpa.conf # 连接
+sudo dhcpcd wlan0 # 通过DHCP获取IP地址
+ping -c 3 223.5.5.5 # 测试链接
 
 apt update
 # dosfstools提供mkfs.fat
-apt install dosfstools btrfs-progs debootstrap arch-install-scripts
+apt install dosfstools debootstrap arch-install-scripts
 ```
 
 ## 分区 + bootstrap
 
 ```bash
-cfdisk /dev/nvme1n1 # 512M EFI System + ??G Linux filesystem
+# 分区成 512MB EFI + 若干G Linux Swap + 若干G Linux Filesystem
+# 注：如果你是双系统玩家，已经有现成的引导分区了，可以不创建EFI分区，下面挂载时选择已有的引导分区
+cfdisk /dev/nvme1n1
 
-# 格式化
-mkfs.fat -F32 /dev/nvme1n1p1
-mkfs.btrfs -f /dev/nvme1n1p2
+mkfs.ext4 /dev/nvme1n1p3 # 格式化（按实际情况填写）
 
-# 创建子卷
-mount /dev/nvme1n1p2 /mnt
-btrfs subvolume create /mnt/@
-btrfs subvolume create /mnt/@home
-btrfs subvolume create /mnt/@var_log
-btrfs subvolume create /mnt/@snapshots
-btrfs subvolume create /mnt/@swap
-umount /mnt
+mount /dev/nvme1n1p3 /mnt
+mkdir -p /mnt/boot/efi
+mount /dev/nvme1n1p1 /mnt/boot/efi # 选择引导分区
+swapon /dev/nvme1n1p2
 
-# 逐个挂载
-mount -o subvol=@,compress=zstd,noatime /dev/nvme1n1p2 /mnt
-mkdir -p /mnt/{home,var/log,.snapshots,swap,boot/efi}
-mount -o subvol=@home,compress=zstd,noatime /dev/nvme1n1p2 /mnt/home
-mount -o subvol=@var_log,compress=zstd,noatime /dev/nvme1n1p2 /mnt/var/log
-mount -o subvol=@snapshots,compress=zstd,noatime /dev/nvme1n1p2 /mnt/.snapshots
-mount -o subvol=@swap,noatime /dev/nvme1n1p2 /mnt/swap
-mount /dev/nvme1n1p1 /mnt/boot/efi
-btrfs filesystem mkswapfile --size 32G /mnt/swap/swapfile
-swapon /mnt/swap/swapfile # swapon --show检查
-
-# 安装系统
+# 安装系统（类似于pacstrap）
 # 注：minbase不包含debian-archive-keyring，需要额外安装
+# 仓库可更换为 https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian
 debootstrap \
     --variant=minbase \
     --components=main,contrib,non-free,non-free-firmware \
@@ -66,7 +58,7 @@ debootstrap \
     /mnt \
     https://deb.debian.org/debian
 
-genfstab -U /mnt > /mnt/etc/fstab # /mnt/etc/fstab检查
+genfstab -U /mnt > /mnt/etc/fstab
 arch-chroot /mnt
 ```
 
@@ -78,9 +70,9 @@ apt update
 apt install \
   linux-image-amd64 \
   initramfs-tools \
-  btrfs-progs \
   grub-efi-amd64 efibootmgr \ # Boot
   network-manager locales tzdata \ # 网络 地区 时区
+  wpasupplicant firmware-iwlwifi \ # 可选：无线网络驱动
   sudo curl wget adduser kbd \ # nvidia-sleep.sh需要fgconsole和chvt（位于kbd内）
   intel-microcode firmware-linux # 微码 驱动
 ```
@@ -88,6 +80,7 @@ apt install \
 ## 基本配置
 
 ```bash
+# 注：把 mioyi-pc 换成你的主机名
 echo mioyi-pc > /etc/hostname
 cat > /etc/hosts <<'EOF'
 127.0.0.1 localhost
@@ -112,7 +105,7 @@ systemctl enable NetworkManager
 grub-install \
   --target=x86_64-efi \
   --efi-directory=/boot/efi \
-  --bootloader-id=Debian
+  --bootloader-id=GRUB
 update-grub
 ```
 
@@ -136,19 +129,24 @@ apt update
 apt install linux-headers-amd64 dkms nvidia-open mokutil
 dkms status # 检查
 
+# 注：下列步骤仅针对已开启Secure Boot的电脑
 dkms generate_mok
-mokutil --import /var/lib/dkms/mok.pub # 随便设置密码
-# 重启后会出现蓝色的 MOK Manager界面
+mokutil --import /var/lib/dkms/mok.pub # 设置一个密码，后续要用
+# 后面重启后会出现蓝色的 MOK Manager界面
 # 选择Enroll MOK
 # → Continue
 # → Yes
 # → 输入刚才设置的一次性密码
 # → Reboot
+```
 
+## 收尾
+
+```bash
 update-initramfs -u -k all
 update-grub # 保险起见
 exit
-swapoff /mnt/swap/swapfile
+swapoff /dev/nvme1n1p2
 umount -R /mnt
 reboot
 ```
@@ -180,17 +178,4 @@ menuentry "Windows Boot Manager" {
     search --no-floppy --fs-uuid --set=root <UUID>
     chainloader /EFI/Microsoft/Boot/bootmgfw.efi
 }
-```
-
-## 安装snapper（可选）管理btrfs快照
-
-```bash
-sudo apt install snapper
-sudo umount /.snapshots
-sudo rmdir /.snapshots
-sudo snapper -c root create-config /
-sudo btrfs subvolume delete /.snapshots
-sudo mkdir /.snapshots
-sudo mount /.snapshots
-sudo snapper -c root list
 ```

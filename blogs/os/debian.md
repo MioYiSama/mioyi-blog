@@ -8,11 +8,9 @@ tags: ["OS"]
 
 I've used a few Linux distros, and each of them has given me some degree of trouble. Arch breaks easily on rolling updates; Debian is too barebones; Ubuntu is too bloated; Fedora lacks the apt ecosystem; and the remaining distros are either too obscure or not suited for desktop use. Is there a way to combine Arch's cleanliness and rolling releases with Debian's massive ecosystem and stability? So I decided to install Debian Testing from the command line to achieve that.
 
-> The following tutorial only applies to: PC (no WiFi) + dual disks + Intel CPU + single NVIDIA GPU + KDE + audio over the display + UEFI + Secure Boot.
-
 ## Preliminary Steps
 
-1. Download the Debian Live Standard image (https://cdimage.debian.org/cdimage/weekly-live-builds/amd64/iso-hybrid/)
+1. Download the [`debian-live-testing-amd64-standard.iso`](https://cdimage.debian.org/cdimage/weekly-live-builds/amd64/iso-hybrid/) image
 2. Boot the image and select Live System
 3. Start typing commands
 
@@ -22,42 +20,37 @@ sudo su
 # Enlarge the terminal font (optional)
 setfont /usr/share/consolefonts/Lat15-TerminusBold32x16.psf.gz
 
+# Connect to Wi-Fi (skip this step for a wired connection)
+ip a # Find the wireless interface name (wlan0 in this example)
+sudo ip link set wlan0 up # Enable the wireless interface
+sudo iw dev wlan0 scan | grep SSID # Scan for nearby networks
+wpa_passphrase "Your Wi-Fi name" "Your Wi-Fi password" | sudo tee /tmp/wpa.conf # Generate the configuration file
+sudo wpa_supplicant -B -i wlan0 -c /tmp/wpa.conf # Connect
+sudo dhcpcd wlan0 # Obtain an IP address via DHCP
+ping -c 3 223.5.5.5 # Test the connection
+
 apt update
 # dosfstools provides mkfs.fat
-apt install dosfstools btrfs-progs debootstrap arch-install-scripts
+apt install dosfstools debootstrap arch-install-scripts
 ```
 
 ## Partitioning + Bootstrap
 
 ```bash
-cfdisk /dev/nvme1n1 # 512M EFI System + ??G Linux filesystem
+# Partition into 512 MB EFI + a Linux swap partition + a Linux filesystem partition
+# If dual-booting with an existing EFI partition, reuse it when mounting below
+cfdisk /dev/nvme1n1
 
-# Format
-mkfs.fat -F32 /dev/nvme1n1p1
-mkfs.btrfs -f /dev/nvme1n1p2
+mkfs.ext4 /dev/nvme1n1p3 # Format the filesystem (adjust the device as needed)
 
-# Create subvolumes
-mount /dev/nvme1n1p2 /mnt
-btrfs subvolume create /mnt/@
-btrfs subvolume create /mnt/@home
-btrfs subvolume create /mnt/@var_log
-btrfs subvolume create /mnt/@snapshots
-btrfs subvolume create /mnt/@swap
-umount /mnt
+mount /dev/nvme1n1p3 /mnt
+mkdir -p /mnt/boot/efi
+mount /dev/nvme1n1p1 /mnt/boot/efi # Select the boot partition
+swapon /dev/nvme1n1p2
 
-# Mount them one by one
-mount -o subvol=@,compress=zstd,noatime /dev/nvme1n1p2 /mnt
-mkdir -p /mnt/{home,var/log,.snapshots,swap,boot/efi}
-mount -o subvol=@home,compress=zstd,noatime /dev/nvme1n1p2 /mnt/home
-mount -o subvol=@var_log,compress=zstd,noatime /dev/nvme1n1p2 /mnt/var/log
-mount -o subvol=@snapshots,compress=zstd,noatime /dev/nvme1n1p2 /mnt/.snapshots
-mount -o subvol=@swap,noatime /dev/nvme1n1p2 /mnt/swap
-mount /dev/nvme1n1p1 /mnt/boot/efi
-btrfs filesystem mkswapfile --size 32G /mnt/swap/swapfile
-swapon /mnt/swap/swapfile # check with swapon --show
-
-# Install the system
+# Install the system (similar to pacstrap)
 # Note: minbase does not include debian-archive-keyring, so it needs to be installed explicitly
+# The repository can be replaced with https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian
 debootstrap \
     --variant=minbase \
     --components=main,contrib,non-free,non-free-firmware \
@@ -66,7 +59,7 @@ debootstrap \
     /mnt \
     https://deb.debian.org/debian
 
-genfstab -U /mnt > /mnt/etc/fstab # check /mnt/etc/fstab
+genfstab -U /mnt > /mnt/etc/fstab
 arch-chroot /mnt
 ```
 
@@ -78,16 +71,17 @@ apt update
 apt install \
   linux-image-amd64 \
   initramfs-tools \
-  btrfs-progs \
   grub-efi-amd64 efibootmgr \ # Boot
   network-manager locales tzdata \ # Network, locale, timezone
-  sudo curl wget adduser kbd \ # nvidia-sleep.sh needs fgconsole & chvt（in the kbd package）
+  wpasupplicant firmware-iwlwifi \ # Optional: wireless networking drivers
+  sudo curl wget adduser kbd \ # nvidia-sleep.sh needs fgconsole and chvt (in the kbd package)
   intel-microcode firmware-linux # Microcode and drivers
 ```
 
 ## Basic Configuration
 
 ```bash
+# Replace mioyi-pc with your hostname
 echo mioyi-pc > /etc/hostname
 cat > /etc/hosts <<'EOF'
 127.0.0.1 localhost
@@ -112,7 +106,7 @@ systemctl enable NetworkManager
 grub-install \
   --target=x86_64-efi \
   --efi-directory=/boot/efi \
-  --bootloader-id=Debian
+  --bootloader-id=GRUB
 update-grub
 ```
 
@@ -136,19 +130,24 @@ apt update
 apt install linux-headers-amd64 dkms nvidia-open mokutil
 dkms status # check
 
+# The following steps are only for computers with Secure Boot enabled
 dkms generate_mok
-mokutil --import /var/lib/dkms/mok.pub # Set any password you like
+mokutil --import /var/lib/dkms/mok.pub # Set a password to use later
 # After rebooting, a blue MOK Manager screen will appear
 # Choose Enroll MOK
 # → Continue
 # → Yes
 # → Enter the one-time password you just set
 # → Reboot
+```
 
+## Finishing Up
+
+```bash
 update-initramfs -u -k all
 update-grub # just to be safe
 exit
-swapoff /mnt/swap/swapfile
+swapoff /dev/nvme1n1p2
 umount -R /mnt
 reboot
 ```
@@ -180,17 +179,4 @@ menuentry "Windows Boot Manager" {
     search --no-floppy --fs-uuid --set=root <UUID>
     chainloader /EFI/Microsoft/Boot/bootmgfw.efi
 }
-```
-
-## Installing snapper (Optional) to Manage Btrfs Snapshots
-
-```bash
-sudo apt install snapper
-sudo umount /.snapshots
-sudo rmdir /.snapshots
-sudo snapper -c root create-config /
-sudo btrfs subvolume delete /.snapshots
-sudo mkdir /.snapshots
-sudo mount /.snapshots
-sudo snapper -c root list
 ```
