@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@tailwindcss/typography": "^0.5.20",
-    "astro": "^7.4.13",
+    "astro": "^7.4.14",
     "katex": "^0.19.1",
     "tailwindcss": "^4.3.5"
   },
@@ -18,12 +18,12 @@
     "@astrojs/markdown-satteri": "^0.4.10",
     "@astrojs/mdx": "^8.1.6",
     "@astrojs/react": "^7.1.9",
-    "@astrojs/sitemap": "^3.7.6",
-    "@iconify-json/lucide": "^1.2.161",
-    "@iconify-json/material-icon-theme": "^1.2.77",
-    "@iconify-json/simple-icons": "^1.2.104",
+    "@astrojs/sitemap": "^3.7.7",
+    "@iconify-json/lucide": "^1.2.165",
+    "@iconify-json/material-icon-theme": "^1.2.78",
+    "@iconify-json/simple-icons": "^1.2.106",
     "@iconify/tailwind4": "^1.2.3",
-    "@iconify/utils": "^3.1.7",
+    "@iconify/utils": "^3.1.8",
     "@tailwindcss/vite": "^4.3.5",
     "@types/hast": "^3.0.5",
     "@types/node": "^26.6.11",
@@ -37,12 +37,12 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "satteri": "^0.11.7",
-    "satteri-katex": "^0.3.0",
-    "shiki": "^4.6.0",
-    "tailwind-merge": "^3.7.1",
-    "typescript": "^7.1.0-beta",
-    "vite": "npm:@voidzero-dev/vite-plus-core",
-    "vite-plus": "^1.8.0"
+    "satteri-katex": "^0.3.1",
+    "shiki": "^4.6.1",
+    "tailwind-merge": "^3.7.3",
+    "typescript": "^7.1.0-dev.20261202.1",
+    "vite": "npm:@voidzero-dev/vite-plus-core@^8.4.2000",
+    "vite-plus": "^1.10.0"
   },
   "devEngines": {
     "packageManager": {
