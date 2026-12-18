@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MioYi 澪依 · SVG Logo 方案预览</title>
+  <link id="live-favicon" rel="icon" type="image/svg+xml" href="./emblem-color.svg" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --surface: #ffffff;
+      --border: #e4e4e7;
+      --text: #18181b;
+      --muted: #71717a;
+      --icon-color: #27272a;
+      --logo-size: 112px;
+    }
+    [data-theme="dark"] {
+      --bg: #09090b;
+      --card: #121215;
+      --surface: #09090b;
+      --border: #27272a;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --icon-color: #f4f4f5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 20px 64px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+      transition: background 0.2s, color 0.2s;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .toolbar h1 { margin: 0; font-size: 18px; font-weight: 650; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 13px; color: var(--muted); }
+    .btn {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn.active { border-color: #58B2F8; box-shadow: 0 0 0 2px rgb(88 178 248 / 0.25); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: baseline; }
+    .card-head h2 { margin: 0; font-size: 16px; }
+    .card-head span { font-size: 12px; color: var(--muted); }
+    .stage-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 170px;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--icon-color);
+    }
+    .stage svg {
+      width: var(--logo-size);
+      height: var(--logo-size);
+      max-width: 100%;
+      transition: width 0.1s, height 0.1s;
+    }
+    .stage small { font-size: 12px; color: var(--muted); }
+    .sizes {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 10px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--icon-color);
+    }
+    .sizes .s48 svg { width: 48px; height: 48px; }
+    .sizes .s28 svg { width: 28px; height: 28px; }
+    .sizes .s16 svg { width: 16px; height: 16px; }
+    .mock-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .mock-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--icon-color);
+    }
+    .mock-brand svg { width: 24px; height: 24px; flex: none; }
+    .mock-nav { display: flex; gap: 12px; color: var(--muted); font-size: 13px; }
+    input[type="color"] { border: none; width: 24px; height: 24px; padding: 0; background: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="toolbar">
+      <h1>澪依 MioYi · 简约 SVG Logo 预览</h1>
+      <div class="controls">
+        <label style="display:flex;align-items:center;gap:6px;">
+          尺寸 <input id="size-range" type="range" min="16" max="148" value="112" /> <span id="size-val">112px</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;">
+          单色版着色 <input id="tint-picker" type="color" value="#27272a" />
+        </label>
+        <button id="theme-btn" class="btn" type="button">切换深色 / 浅色背景</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <div class="card-head">
+          <h2>方案 A · 夏帽星月（符号徽标）</h2>
+          <span>emblem-*.svg</span>
+        </div>
+        <div class="stage-row">
+          <div class="stage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <g transform="rotate(-4.5 32 24)">
+    <path d="M 5.5 28.5 C 13.5 19.2 50.5 19.2 58.5 28.5 C 52.5 35.8 11.5 35.8 5.5 28.5 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M 10.0 29.3 C 17.5 24.8 46.5 24.8 54.0 29.3 C 47.6 34.0 16.4 34.0 10.0 29.3 Z" fill="#E1E6FA"/>
+    <path d="M 13.32 24.04 C 17.4 11.0 23.6 7.6 32 7.6 C 40.4 7.6 46.6 11.0 50.68 24.04 C 40.32 20.69 23.68 20.69 13.32 24.04 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M 13.32 24.04 C 23.68 20.69 40.32 20.69 50.68 24.04 L 50.18 19.54 C 40.12 16.19 23.88 16.19 13.82 19.54 Z" fill="#58B2F8" stroke="#2B334A" stroke-width="2.2" stroke-linejoin="round"/>
+    <g transform="translate(43.2 18.2) rotate(12) scale(0.84)" stroke="#2B334A" stroke-width="2.62" stroke-linejoin="round"><path d="M -1.1 -1.07 A 0.7 0.7 0 0 0 -1.48 -1.69 L -6.15 -4.06 A 1.83 1.83 0 0 0 -8.78 -2.7 L -9.13 -0.47 A 2.5 2.5 0 0 0 -9.09 0.47 L -8.57 2.71 A 2 2 0 0 0 -5.72 4.04 L -1.48 1.89 A 0.7 0.7 0 0 0 -1.1 1.27 Z" fill="#58B2F8"/><path d="M 1.1 -1.07 A 0.7 0.7 0 0 1 1.48 -1.69 L 6.15 -4.06 A 1.83 1.83 0 0 1 8.78 -2.7 L 9.13 -0.47 A 2.5 2.5 0 0 1 9.09 0.47 L 8.57 2.71 A 2 2 0 0 1 5.72 4.04 L 1.48 1.89 A 0.7 0.7 0 0 1 1.1 1.27 Z" fill="#58B2F8"/><rect x="-2.4" y="-2.7" width="4.8" height="5.4" rx="1.8" fill="#82C8FF"/></g>
+  </g>
+  <path d="M 19.84 40.74 A 1.35 1.35 0 0 1 22.18 40.37 L 23.72 42.38 A 1.1 1.1 0 0 0 24.57 42.8 L 27.09 42.87 A 1.35 1.35 0 0 1 28.17 44.99 L 26.74 47.07 A 1.1 1.1 0 0 0 26.59 48.01 L 27.31 50.43 A 1.35 1.35 0 0 1 25.63 52.11 L 23.21 51.39 A 1.1 1.1 0 0 0 22.27 51.54 L 20.19 52.97 A 1.35 1.35 0 0 1 18.07 51.89 L 18 49.37 A 1.1 1.1 0 0 0 17.58 48.52 L 15.57 46.98 A 1.35 1.35 0 0 1 15.94 44.64 L 18.32 43.79 A 1.1 1.1 0 0 0 18.99 43.12 Z" fill="#F2525C" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M 38.44 38.05 A 8.3 8.3 0 1 1 36.02 53.31 A 1.35 1.35 0 0 1 36.73 50.8 A 5.18 5.18 0 0 0 38.33 40.66 A 1.35 1.35 0 0 1 38.44 38.05 Z" fill="#58B2F8" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+</svg><small>彩色版</small></div>
+          <div class="stage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <g transform="rotate(-4.5 32 24)" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 13.55 23.83 C 17.6 11.2 23.8 7.8 32 7.8 C 37.8 7.8 42.6 9.8 45.0 14.5"/>
+    <path d="M 14.25 19.73 C 23.5 16.2 30.8 16.0 35.8 16.6"/>
+    <path d="M 36.64 21.81 C 24.15 21.08 10.36 23.31 5.8 28.5 C 11.8 35.5 52.2 35.5 58.2 28.5 C 57.24 27.41 55.87 26.45 54.19 25.62"/>
+    <g transform="translate(43.2 18.2) rotate(12)">
+      <path d="M -1.8 -1.2 L -6.6 -3.8 C -7.7 -4.2 -8.0 4.2 -6.6 3.8 L -1.8 1.2"/>
+      <path d="M 1.8 -1.2 L 6.6 -3.8 C 7.7 -4.2 8.0 4.2 6.6 3.8 L 1.8 1.2"/>
+      <circle cx="0" cy="0" r="2.0" fill="currentColor" stroke="none"/>
+    </g>
+  </g>
+  <path d="M 19.86 40.84 A 1.35 1.35 0 0 1 22.2 40.47 L 23.7 42.42 A 1.1 1.1 0 0 0 24.54 42.85 L 27.01 42.92 A 1.35 1.35 0 0 1 28.08 45.03 L 26.69 47.06 A 1.1 1.1 0 0 0 26.54 48 L 27.24 50.36 A 1.35 1.35 0 0 1 25.56 52.04 L 23.2 51.34 A 1.1 1.1 0 0 0 22.26 51.49 L 20.23 52.88 A 1.35 1.35 0 0 1 18.12 51.81 L 18.05 49.34 A 1.1 1.1 0 0 0 17.62 48.5 L 15.67 47 A 1.35 1.35 0 0 1 16.04 44.66 L 18.36 43.83 A 1.1 1.1 0 0 0 19.03 43.16 Z" fill="currentColor"/>
+  <path d="M 38.48 38.15 A 8.2 8.2 0 1 1 36.1 53.23 A 1.33 1.33 0 0 1 36.8 50.74 A 5.12 5.12 0 0 0 38.38 40.73 A 1.33 1.33 0 0 1 38.48 38.15 Z" fill="currentColor"/>
+</svg><small>单色 currentColor</small></div>
+        </div>
+        <div class="sizes">
+          <span class="s48"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <g transform="rotate(-4.5 32 24)">
+    <path d="M 5.5 28.5 C 13.5 19.2 50.5 19.2 58.5 28.5 C 52.5 35.8 11.5 35.8 5.5 28.5 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M 10.0 29.3 C 17.5 24.8 46.5 24.8 54.0 29.3 C 47.6 34.0 16.4 34.0 10.0 29.3 Z" fill="#E1E6FA"/>
+    <path d="M 13.32 24.04 C 17.4 11.0 23.6 7.6 32 7.6 C 40.4 7.6 46.6 11.0 50.68 24.04 C 40.32 20.69 23.68 20.69 13.32 24.04 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M 13.32 24.04 C 23.68 20.69 40.32 20.69 50.68 24.04 L 50.18 19.54 C 40.12 16.19 23.88 16.19 13.82 19.54 Z" fill="#58B2F8" stroke="#2B334A" stroke-width="2.2" stroke-linejoin="round"/>
+    <g transform="translate(43.2 18.2) rotate(12) scale(0.84)" stroke="#2B334A" stroke-width="2.62" stroke-linejoin="round"><path d="M -1.1 -1.07 A 0.7 0.7 0 0 0 -1.48 -1.69 L -6.15 -4.06 A 1.83 1.83 0 0 0 -8.78 -2.7 L -9.13 -0.47 A 2.5 2.5 0 0 0 -9.09 0.47 L -8.57 2.71 A 2 2 0 0 0 -5.72 4.04 L -1.48 1.89 A 0.7 0.7 0 0 0 -1.1 1.27 Z" fill="#58B2F8"/><path d="M 1.1 -1.07 A 0.7 0.7 0 0 1 1.48 -1.69 L 6.15 -4.06 A 1.83 1.83 0 0 1 8.78 -2.7 L 9.13 -0.47 A 2.5 2.5 0 0 1 9.09 0.47 L 8.57 2.71 A 2 2 0 0 1 5.72 4.04 L 1.48 1.89 A 0.7 0.7 0 0 1 1.1 1.27 Z" fill="#58B2F8"/><rect x="-2.4" y="-2.7" width="4.8" height="5.4" rx="1.8" fill="#82C8FF"/></g>
+  </g>
+  <path d="M 19.84 40.74 A 1.35 1.35 0 0 1 22.18 40.37 L 23.72 42.38 A 1.1 1.1 0 0 0 24.57 42.8 L 27.09 42.87 A 1.35 1.35 0 0 1 28.17 44.99 L 26.74 47.07 A 1.1 1.1 0 0 0 26.59 48.01 L 27.31 50.43 A 1.35 1.35 0 0 1 25.63 52.11 L 23.21 51.39 A 1.1 1.1 0 0 0 22.27 51.54 L 20.19 52.97 A 1.35 1.35 0 0 1 18.07 51.89 L 18 49.37 A 1.1 1.1 0 0 0 17.58 48.52 L 15.57 46.98 A 1.35 1.35 0 0 1 15.94 44.64 L 18.32 43.79 A 1.1 1.1 0 0 0 18.99 43.12 Z" fill="#F2525C" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M 38.44 38.05 A 8.3 8.3 0 1 1 36.02 53.31 A 1.35 1.35 0 0 1 36.73 50.8 A 5.18 5.18 0 0 0 38.33 40.66 A 1.35 1.35 0 0 1 38.44 38.05 Z" fill="#58B2F8" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+</svg></span>
+          <span class="s28"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <g transform="rotate(-4.5 32 24)">
+    <path d="M 5.5 28.5 C 13.5 19.2 50.5 19.2 58.5 28.5 C 52.5 35.8 11.5 35.8 5.5 28.5 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M 10.0 29.3 C 17.5 24.8 46.5 24.8 54.0 29.3 C 47.6 34.0 16.4 34.0 10.0 29.3 Z" fill="#E1E6FA"/>
+    <path d="M 13.32 24.04 C 17.4 11.0 23.6 7.6 32 7.6 C 40.4 7.6 46.6 11.0 50.68 24.04 C 40.32 20.69 23.68 20.69 13.32 24.04 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M 13.32 24.04 C 23.68 20.69 40.32 20.69 50.68 24.04 L 50.18 19.54 C 40.12 16.19 23.88 16.19 13.82 19.54 Z" fill="#58B2F8" stroke="#2B334A" stroke-width="2.2" stroke-linejoin="round"/>
+    <g transform="translate(43.2 18.2) rotate(12) scale(0.84)" stroke="#2B334A" stroke-width="2.62" stroke-linejoin="round"><path d="M -1.1 -1.07 A 0.7 0.7 0 0 0 -1.48 -1.69 L -6.15 -4.06 A 1.83 1.83 0 0 0 -8.78 -2.7 L -9.13 -0.47 A 2.5 2.5 0 0 0 -9.09 0.47 L -8.57 2.71 A 2 2 0 0 0 -5.72 4.04 L -1.48 1.89 A 0.7 0.7 0 0 0 -1.1 1.27 Z" fill="#58B2F8"/><path d="M 1.1 -1.07 A 0.7 0.7 0 0 1 1.48 -1.69 L 6.15 -4.06 A 1.83 1.83 0 0 1 8.78 -2.7 L 9.13 -0.47 A 2.5 2.5 0 0 1 9.09 0.47 L 8.57 2.71 A 2 2 0 0 1 5.72 4.04 L 1.48 1.89 A 0.7 0.7 0 0 1 1.1 1.27 Z" fill="#58B2F8"/><rect x="-2.4" y="-2.7" width="4.8" height="5.4" rx="1.8" fill="#82C8FF"/></g>
+  </g>
+  <path d="M 19.84 40.74 A 1.35 1.35 0 0 1 22.18 40.37 L 23.72 42.38 A 1.1 1.1 0 0 0 24.57 42.8 L 27.09 42.87 A 1.35 1.35 0 0 1 28.17 44.99 L 26.74 47.07 A 1.1 1.1 0 0 0 26.59 48.01 L 27.31 50.43 A 1.35 1.35 0 0 1 25.63 52.11 L 23.21 51.39 A 1.1 1.1 0 0 0 22.27 51.54 L 20.19 52.97 A 1.35 1.35 0 0 1 18.07 51.89 L 18 49.37 A 1.1 1.1 0 0 0 17.58 48.52 L 15.57 46.98 A 1.35 1.35 0 0 1 15.94 44.64 L 18.32 43.79 A 1.1 1.1 0 0 0 18.99 43.12 Z" fill="#F2525C" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M 38.44 38.05 A 8.3 8.3 0 1 1 36.02 53.31 A 1.35 1.35 0 0 1 36.73 50.8 A 5.18 5.18 0 0 0 38.33 40.66 A 1.35 1.35 0 0 1 38.44 38.05 Z" fill="#58B2F8" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+</svg></span>
+          <span class="s16"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <g transform="rotate(-4.5 32 24)">
+    <path d="M 5.5 28.5 C 13.5 19.2 50.5 19.2 58.5 28.5 C 52.5 35.8 11.5 35.8 5.5 28.5 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M 10.0 29.3 C 17.5 24.8 46.5 24.8 54.0 29.3 C 47.6 34.0 16.4 34.0 10.0 29.3 Z" fill="#E1E6FA"/>
+    <path d="M 13.32 24.04 C 17.4 11.0 23.6 7.6 32 7.6 C 40.4 7.6 46.6 11.0 50.68 24.04 C 40.32 20.69 23.68 20.69 13.32 24.04 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M 13.32 24.04 C 23.68 20.69 40.32 20.69 50.68 24.04 L 50.18 19.54 C 40.12 16.19 23.88 16.19 13.82 19.54 Z" fill="#58B2F8" stroke="#2B334A" stroke-width="2.2" stroke-linejoin="round"/>
+    <g transform="translate(43.2 18.2) rotate(12) scale(0.84)" stroke="#2B334A" stroke-width="2.62" stroke-linejoin="round"><path d="M -1.1 -1.07 A 0.7 0.7 0 0 0 -1.48 -1.69 L -6.15 -4.06 A 1.83 1.83 0 0 0 -8.78 -2.7 L -9.13 -0.47 A 2.5 2.5 0 0 0 -9.09 0.47 L -8.57 2.71 A 2 2 0 0 0 -5.72 4.04 L -1.48 1.89 A 0.7 0.7 0 0 0 -1.1 1.27 Z" fill="#58B2F8"/><path d="M 1.1 -1.07 A 0.7 0.7 0 0 1 1.48 -1.69 L 6.15 -4.06 A 1.83 1.83 0 0 1 8.78 -2.7 L 9.13 -0.47 A 2.5 2.5 0 0 1 9.09 0.47 L 8.57 2.71 A 2 2 0 0 1 5.72 4.04 L 1.48 1.89 A 0.7 0.7 0 0 1 1.1 1.27 Z" fill="#58B2F8"/><rect x="-2.4" y="-2.7" width="4.8" height="5.4" rx="1.8" fill="#82C8FF"/></g>
+  </g>
+  <path d="M 19.84 40.74 A 1.35 1.35 0 0 1 22.18 40.37 L 23.72 42.38 A 1.1 1.1 0 0 0 24.57 42.8 L 27.09 42.87 A 1.35 1.35 0 0 1 28.17 44.99 L 26.74 47.07 A 1.1 1.1 0 0 0 26.59 48.01 L 27.31 50.43 A 1.35 1.35 0 0 1 25.63 52.11 L 23.21 51.39 A 1.1 1.1 0 0 0 22.27 51.54 L 20.19 52.97 A 1.35 1.35 0 0 1 18.07 51.89 L 18 49.37 A 1.1 1.1 0 0 0 17.58 48.52 L 15.57 46.98 A 1.35 1.35 0 0 1 15.94 44.64 L 18.32 43.79 A 1.1 1.1 0 0 0 18.99 43.12 Z" fill="#F2525C" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M 38.44 38.05 A 8.3 8.3 0 1 1 36.02 53.31 A 1.35 1.35 0 0 1 36.73 50.8 A 5.18 5.18 0 0 0 38.33 40.66 A 1.35 1.35 0 0 1 38.44 38.05 Z" fill="#58B2F8" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+</svg></span>
+          <span class="s28"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <g transform="rotate(-4.5 32 24)" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 13.55 23.83 C 17.6 11.2 23.8 7.8 32 7.8 C 37.8 7.8 42.6 9.8 45.0 14.5"/>
+    <path d="M 14.25 19.73 C 23.5 16.2 30.8 16.0 35.8 16.6"/>
+    <path d="M 36.64 21.81 C 24.15 21.08 10.36 23.31 5.8 28.5 C 11.8 35.5 52.2 35.5 58.2 28.5 C 57.24 27.41 55.87 26.45 54.19 25.62"/>
+    <g transform="translate(43.2 18.2) rotate(12)">
+      <path d="M -1.8 -1.2 L -6.6 -3.8 C -7.7 -4.2 -8.0 4.2 -6.6 3.8 L -1.8 1.2"/>
+      <path d="M 1.8 -1.2 L 6.6 -3.8 C 7.7 -4.2 8.0 4.2 6.6 3.8 L 1.8 1.2"/>
+      <circle cx="0" cy="0" r="2.0" fill="currentColor" stroke="none"/>
+    </g>
+  </g>
+  <path d="M 19.86 40.84 A 1.35 1.35 0 0 1 22.2 40.47 L 23.7 42.42 A 1.1 1.1 0 0 0 24.54 42.85 L 27.01 42.92 A 1.35 1.35 0 0 1 28.08 45.03 L 26.69 47.06 A 1.1 1.1 0 0 0 26.54 48 L 27.24 50.36 A 1.35 1.35 0 0 1 25.56 52.04 L 23.2 51.34 A 1.1 1.1 0 0 0 22.26 51.49 L 20.23 52.88 A 1.35 1.35 0 0 1 18.12 51.81 L 18.05 49.34 A 1.1 1.1 0 0 0 17.62 48.5 L 15.67 47 A 1.35 1.35 0 0 1 16.04 44.66 L 18.36 43.83 A 1.1 1.1 0 0 0 19.03 43.16 Z" fill="currentColor"/>
+  <path d="M 38.48 38.15 A 8.2 8.2 0 1 1 36.1 53.23 A 1.33 1.33 0 0 1 36.8 50.74 A 5.12 5.12 0 0 0 38.38 40.73 A 1.33 1.33 0 0 1 38.48 38.15 Z" fill="currentColor"/>
+</svg></span>
+          <span class="s16"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <g transform="rotate(-4.5 32 24)" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 13.55 23.83 C 17.6 11.2 23.8 7.8 32 7.8 C 37.8 7.8 42.6 9.8 45.0 14.5"/>
+    <path d="M 14.25 19.73 C 23.5 16.2 30.8 16.0 35.8 16.6"/>
+    <path d="M 36.64 21.81 C 24.15 21.08 10.36 23.31 5.8 28.5 C 11.8 35.5 52.2 35.5 58.2 28.5 C 57.24 27.41 55.87 26.45 54.19 25.62"/>
+    <g transform="translate(43.2 18.2) rotate(12)">
+      <path d="M -1.8 -1.2 L -6.6 -3.8 C -7.7 -4.2 -8.0 4.2 -6.6 3.8 L -1.8 1.2"/>
+      <path d="M 1.8 -1.2 L 6.6 -3.8 C 7.7 -4.2 8.0 4.2 6.6 3.8 L 1.8 1.2"/>
+      <circle cx="0" cy="0" r="2.0" fill="currentColor" stroke="none"/>
+    </g>
+  </g>
+  <path d="M 19.86 40.84 A 1.35 1.35 0 0 1 22.2 40.47 L 23.7 42.42 A 1.1 1.1 0 0 0 24.54 42.85 L 27.01 42.92 A 1.35 1.35 0 0 1 28.08 45.03 L 26.69 47.06 A 1.1 1.1 0 0 0 26.54 48 L 27.24 50.36 A 1.35 1.35 0 0 1 25.56 52.04 L 23.2 51.34 A 1.1 1.1 0 0 0 22.26 51.49 L 20.23 52.88 A 1.35 1.35 0 0 1 18.12 51.81 L 18.05 49.34 A 1.1 1.1 0 0 0 17.62 48.5 L 15.67 47 A 1.35 1.35 0 0 1 16.04 44.66 L 18.36 43.83 A 1.1 1.1 0 0 0 19.03 43.16 Z" fill="currentColor"/>
+  <path d="M 38.48 38.15 A 8.2 8.2 0 1 1 36.1 53.23 A 1.33 1.33 0 0 1 36.8 50.74 A 5.12 5.12 0 0 0 38.38 40.73 A 1.33 1.33 0 0 1 38.48 38.15 Z" fill="currentColor"/>
+</svg></span>
+        </div>
+        <div class="mock-header">
+          <div class="mock-brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <g transform="rotate(-4.5 32 24)">
+    <path d="M 5.5 28.5 C 13.5 19.2 50.5 19.2 58.5 28.5 C 52.5 35.8 11.5 35.8 5.5 28.5 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M 10.0 29.3 C 17.5 24.8 46.5 24.8 54.0 29.3 C 47.6 34.0 16.4 34.0 10.0 29.3 Z" fill="#E1E6FA"/>
+    <path d="M 13.32 24.04 C 17.4 11.0 23.6 7.6 32 7.6 C 40.4 7.6 46.6 11.0 50.68 24.04 C 40.32 20.69 23.68 20.69 13.32 24.04 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M 13.32 24.04 C 23.68 20.69 40.32 20.69 50.68 24.04 L 50.18 19.54 C 40.12 16.19 23.88 16.19 13.82 19.54 Z" fill="#58B2F8" stroke="#2B334A" stroke-width="2.2" stroke-linejoin="round"/>
+    <g transform="translate(43.2 18.2) rotate(12) scale(0.84)" stroke="#2B334A" stroke-width="2.62" stroke-linejoin="round"><path d="M -1.1 -1.07 A 0.7 0.7 0 0 0 -1.48 -1.69 L -6.15 -4.06 A 1.83 1.83 0 0 0 -8.78 -2.7 L -9.13 -0.47 A 2.5 2.5 0 0 0 -9.09 0.47 L -8.57 2.71 A 2 2 0 0 0 -5.72 4.04 L -1.48 1.89 A 0.7 0.7 0 0 0 -1.1 1.27 Z" fill="#58B2F8"/><path d="M 1.1 -1.07 A 0.7 0.7 0 0 1 1.48 -1.69 L 6.15 -4.06 A 1.83 1.83 0 0 1 8.78 -2.7 L 9.13 -0.47 A 2.5 2.5 0 0 1 9.09 0.47 L 8.57 2.71 A 2 2 0 0 1 5.72 4.04 L 1.48 1.89 A 0.7 0.7 0 0 1 1.1 1.27 Z" fill="#58B2F8"/><rect x="-2.4" y="-2.7" width="4.8" height="5.4" rx="1.8" fill="#82C8FF"/></g>
+  </g>
+  <path d="M 19.84 40.74 A 1.35 1.35 0 0 1 22.18 40.37 L 23.72 42.38 A 1.1 1.1 0 0 0 24.57 42.8 L 27.09 42.87 A 1.35 1.35 0 0 1 28.17 44.99 L 26.74 47.07 A 1.1 1.1 0 0 0 26.59 48.01 L 27.31 50.43 A 1.35 1.35 0 0 1 25.63 52.11 L 23.21 51.39 A 1.1 1.1 0 0 0 22.27 51.54 L 20.19 52.97 A 1.35 1.35 0 0 1 18.07 51.89 L 18 49.37 A 1.1 1.1 0 0 0 17.58 48.52 L 15.57 46.98 A 1.35 1.35 0 0 1 15.94 44.64 L 18.32 43.79 A 1.1 1.1 0 0 0 18.99 43.12 Z" fill="#F2525C" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M 38.44 38.05 A 8.3 8.3 0 1 1 36.02 53.31 A 1.35 1.35 0 0 1 36.73 50.8 A 5.18 5.18 0 0 0 38.33 40.66 A 1.35 1.35 0 0 1 38.44 38.05 Z" fill="#58B2F8" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+</svg><span>澪依的博客</span></div>
+          <div class="mock-nav"><span>文章</span><span>标签</span></div>
+        </div>
+        <button class="btn fav-btn active" data-fav="./emblem-color.svg">在当前浏览器标签页预览此 Favicon</button>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>方案 B · 澪依剪影（极简头像）</h2>
+          <span>avatar-*.svg</span>
+        </div>
+        <div class="stage-row">
+          <div class="stage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <path d="M 5.5 27.8 C 11.5 35.2 52.5 35.2 58.5 27.8 C 51.5 20.8 12.5 20.8 5.5 27.8 Z" fill="#CCD5F5" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M 14.0 23.0 C 10.2 33.0 10.5 46.5 15.8 55.2 C 18.2 52.8 19.6 48.8 20.0 44.5 L 44.0 44.5 C 44.4 48.8 45.8 52.8 48.2 55.2 C 53.5 46.5 53.8 33.0 50.0 23.0 Z" fill="#E1E6FA" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M 16.8 28.5 C 16.8 44.8 22.0 53.0 32 53.0 C 42.0 53.0 47.2 44.8 47.2 28.5 Z" fill="#FFF7F4" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+  <rect x="21.4" y="38.5" width="4.8" height="7.4" rx="2.4" fill="#F2525C"/>
+  <circle cx="22.9" cy="40.6" r="1.05" fill="#FFFFFF"/>
+  <rect x="37.8" y="38.5" width="4.8" height="7.4" rx="2.4" fill="#3A97EA"/>
+  <circle cx="39.3" cy="40.6" r="1.05" fill="#FFFFFF"/>
+  <path d="M 29.8 47.2 Q 32 48.9 34.2 47.2" fill="none" stroke="#2B334A" stroke-width="2.0" stroke-linecap="round"/>
+  <path d="M 15.2 22.8 C 15.0 30.8 16.4 35.8 18.2 38.2 C 21.2 34.8 24.8 31.8 28.2 29.2 C 29.6 32.5 30.8 34.5 32.0 35.4 C 33.2 34.5 34.4 32.5 35.8 29.2 C 39.2 31.8 42.8 34.8 45.8 38.2 C 47.6 35.8 49.0 30.8 48.8 22.8 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M 19.68 27.76 A 0.55 0.55 0 0 1 20.63 27.59 L 21.28 28.38 A 0.45 0.45 0 0 0 21.61 28.54 L 22.64 28.57 A 0.55 0.55 0 0 1 23.09 29.42 L 22.54 30.29 A 0.45 0.45 0 0 0 22.49 30.65 L 22.78 31.64 A 0.55 0.55 0 0 1 22.11 32.32 L 21.12 32.07 A 0.45 0.45 0 0 0 20.75 32.14 L 19.91 32.71 A 0.55 0.55 0 0 1 19.05 32.3 L 18.98 31.27 A 0.45 0.45 0 0 0 18.81 30.94 L 17.99 30.32 A 0.55 0.55 0 0 1 18.13 29.37 L 19.08 28.99 A 0.45 0.45 0 0 0 19.34 28.72 Z" fill="#F2525C"/>
+  <path d="M 41.98 26.84 A 3.25 3.25 0 1 1 40.92 32.87 A 0.58 0.58 0 0 1 41.23 31.79 A 1.95 1.95 0 0 0 41.9 27.97 A 0.58 0.58 0 0 1 41.98 26.84 Z" fill="#3A97EA"/>
+  <path d="M 13.72 23.4 C 17.8 10.6 23.8 7.2 32 7.2 C 40.2 7.2 46.2 10.6 50.28 23.4 C 39.98 20.27 24.02 20.27 13.72 23.4 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M 13.72 23.4 C 24.02 20.27 39.98 20.27 50.28 23.4 L 49.78 19 C 39.78 15.87 24.22 15.87 14.22 19 Z" fill="#58B2F8" stroke="#2B334A" stroke-width="2.1" stroke-linejoin="round"/>
+  <path d="M 5.5 27.8 C 14.0 18.8 50.0 18.8 58.5 27.8" fill="none" stroke="#2B334A" stroke-width="2.4" stroke-linecap="round"/>
+  <g transform="translate(43.8 17.5) rotate(13) scale(0.78)" stroke="#2B334A" stroke-width="2.82" stroke-linejoin="round"><path d="M -1.1 -1.07 A 0.7 0.7 0 0 0 -1.48 -1.69 L -6.15 -4.06 A 1.83 1.83 0 0 0 -8.78 -2.7 L -9.13 -0.47 A 2.5 2.5 0 0 0 -9.09 0.47 L -8.57 2.71 A 2 2 0 0 0 -5.72 4.04 L -1.48 1.89 A 0.7 0.7 0 0 0 -1.1 1.27 Z" fill="#58B2F8"/><path d="M 1.1 -1.07 A 0.7 0.7 0 0 1 1.48 -1.69 L 6.15 -4.06 A 1.83 1.83 0 0 1 8.78 -2.7 L 9.13 -0.47 A 2.5 2.5 0 0 1 9.09 0.47 L 8.57 2.71 A 2 2 0 0 1 5.72 4.04 L 1.48 1.89 A 0.7 0.7 0 0 1 1.1 1.27 Z" fill="#58B2F8"/><rect x="-2.4" y="-2.7" width="4.8" height="5.4" rx="1.8" fill="#82C8FF"/></g>
+</svg><small>彩色版</small></div>
+          <div class="stage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 13.93 23.5 C 18.0 10.6 24.0 7.4 32 7.4 C 37.8 7.4 42.6 9.4 45.0 14.0"/>
+    <path d="M 5.8 27.8 C 10.67 22.7 24.69 20.55 37.25 21.37"/>
+    <path d="M 54.09 25.01 C 55.79 25.81 57.19 26.74 58.2 27.8"/>
+    <path d="M 5.8 27.8 C 8.0 30.6 10.6 32.2 13.2 33.0"/>
+    <path d="M 58.2 27.8 C 56.0 30.6 53.4 32.2 50.8 33.0"/>
+    <g transform="translate(43.8 17.5) rotate(13)">
+      <path d="M -1.6 -1.1 L -6.0 -3.4 C -7.0 -3.8 -7.4 3.8 -6.0 3.4 L -1.6 1.1"/>
+      <path d="M 1.6 -1.1 L 6.0 -3.4 C 7.0 -3.8 7.4 3.8 6.0 3.4 L 1.6 1.1"/>
+      <circle cx="0" cy="0" r="1.8" fill="currentColor" stroke="none"/>
+    </g>
+    <path d="M 14.2 23.6 C 10.6 33.5 10.8 46.5 15.8 54.8 C 18.0 52.5 19.4 48.8 19.8 45.0"/>
+    <path d="M 49.8 23.6 C 53.4 33.5 53.2 46.5 48.2 54.8 C 46.0 52.5 44.6 48.8 44.2 45.0"/>
+    <path d="M 16.2 22.9 C 16.2 30.2 17.2 34.8 18.6 37.2 C 21.6 34.2 25.0 31.4 28.2 29.0 C 29.6 32.2 30.8 34.2 32.0 35.0 C 33.2 34.2 34.4 32.2 35.8 29.0 C 39.0 31.4 42.4 34.2 45.4 37.2 C 46.8 34.8 47.7 30.5 47.8 23.4"/>
+    <path d="M 17.6 36.8 C 18.4 46.8 23.2 53.0 32.0 53.0 C 40.8 53.0 45.6 46.8 46.4 36.8"/>
+    <path d="M 29.8 47.2 Q 32 48.9 34.2 47.2" stroke-width="2.1"/>
+  </g>
+  <path d="M 21.5 40.9 A 2.3 2.3 0 0 1 26.1 40.9 L 26.1 43.5 A 2.3 2.3 0 0 1 21.5 43.5 Z M 22 40.7 A 1 1 0 1 0 24 40.7 A 1 1 0 1 0 22 40.7 Z" fill="currentColor" fill-rule="evenodd"/>
+  <path d="M 37.9 40.9 A 2.3 2.3 0 0 1 42.5 40.9 L 42.5 43.5 A 2.3 2.3 0 0 1 37.9 43.5 Z M 38.4 40.7 A 1 1 0 1 0 40.4 40.7 A 1 1 0 1 0 38.4 40.7 Z" fill="currentColor" fill-rule="evenodd"/>
+  <path d="M 19.56 26.79 A 0.5 0.5 0 0 1 20.43 26.63 L 21 27.36 A 0.4 0.4 0 0 0 21.32 27.52 L 22.25 27.52 A 0.5 0.5 0 0 1 22.66 28.3 L 22.14 29.07 A 0.4 0.4 0 0 0 22.09 29.41 L 22.38 30.3 A 0.5 0.5 0 0 1 21.77 30.93 L 20.87 30.68 A 0.4 0.4 0 0 0 20.53 30.74 L 19.78 31.28 A 0.5 0.5 0 0 1 18.98 30.9 L 18.95 29.97 A 0.4 0.4 0 0 0 18.79 29.66 L 18.04 29.11 A 0.5 0.5 0 0 1 18.16 28.24 L 19.03 27.92 A 0.4 0.4 0 0 0 19.27 27.67 Z" fill="currentColor"/>
+</svg><small>单色 currentColor</small></div>
+        </div>
+        <div class="sizes">
+          <span class="s48"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <path d="M 5.5 27.8 C 11.5 35.2 52.5 35.2 58.5 27.8 C 51.5 20.8 12.5 20.8 5.5 27.8 Z" fill="#CCD5F5" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M 14.0 23.0 C 10.2 33.0 10.5 46.5 15.8 55.2 C 18.2 52.8 19.6 48.8 20.0 44.5 L 44.0 44.5 C 44.4 48.8 45.8 52.8 48.2 55.2 C 53.5 46.5 53.8 33.0 50.0 23.0 Z" fill="#E1E6FA" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M 16.8 28.5 C 16.8 44.8 22.0 53.0 32 53.0 C 42.0 53.0 47.2 44.8 47.2 28.5 Z" fill="#FFF7F4" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+  <rect x="21.4" y="38.5" width="4.8" height="7.4" rx="2.4" fill="#F2525C"/>
+  <circle cx="22.9" cy="40.6" r="1.05" fill="#FFFFFF"/>
+  <rect x="37.8" y="38.5" width="4.8" height="7.4" rx="2.4" fill="#3A97EA"/>
+  <circle cx="39.3" cy="40.6" r="1.05" fill="#FFFFFF"/>
+  <path d="M 29.8 47.2 Q 32 48.9 34.2 47.2" fill="none" stroke="#2B334A" stroke-width="2.0" stroke-linecap="round"/>
+  <path d="M 15.2 22.8 C 15.0 30.8 16.4 35.8 18.2 38.2 C 21.2 34.8 24.8 31.8 28.2 29.2 C 29.6 32.5 30.8 34.5 32.0 35.4 C 33.2 34.5 34.4 32.5 35.8 29.2 C 39.2 31.8 42.8 34.8 45.8 38.2 C 47.6 35.8 49.0 30.8 48.8 22.8 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M 19.68 27.76 A 0.55 0.55 0 0 1 20.63 27.59 L 21.28 28.38 A 0.45 0.45 0 0 0 21.61 28.54 L 22.64 28.57 A 0.55 0.55 0 0 1 23.09 29.42 L 22.54 30.29 A 0.45 0.45 0 0 0 22.49 30.65 L 22.78 31.64 A 0.55 0.55 0 0 1 22.11 32.32 L 21.12 32.07 A 0.45 0.45 0 0 0 20.75 32.14 L 19.91 32.71 A 0.55 0.55 0 0 1 19.05 32.3 L 18.98 31.27 A 0.45 0.45 0 0 0 18.81 30.94 L 17.99 30.32 A 0.55 0.55 0 0 1 18.13 29.37 L 19.08 28.99 A 0.45 0.45 0 0 0 19.34 28.72 Z" fill="#F2525C"/>
+  <path d="M 41.98 26.84 A 3.25 3.25 0 1 1 40.92 32.87 A 0.58 0.58 0 0 1 41.23 31.79 A 1.95 1.95 0 0 0 41.9 27.97 A 0.58 0.58 0 0 1 41.98 26.84 Z" fill="#3A97EA"/>
+  <path d="M 13.72 23.4 C 17.8 10.6 23.8 7.2 32 7.2 C 40.2 7.2 46.2 10.6 50.28 23.4 C 39.98 20.27 24.02 20.27 13.72 23.4 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M 13.72 23.4 C 24.02 20.27 39.98 20.27 50.28 23.4 L 49.78 19 C 39.78 15.87 24.22 15.87 14.22 19 Z" fill="#58B2F8" stroke="#2B334A" stroke-width="2.1" stroke-linejoin="round"/>
+  <path d="M 5.5 27.8 C 14.0 18.8 50.0 18.8 58.5 27.8" fill="none" stroke="#2B334A" stroke-width="2.4" stroke-linecap="round"/>
+  <g transform="translate(43.8 17.5) rotate(13) scale(0.78)" stroke="#2B334A" stroke-width="2.82" stroke-linejoin="round"><path d="M -1.1 -1.07 A 0.7 0.7 0 0 0 -1.48 -1.69 L -6.15 -4.06 A 1.83 1.83 0 0 0 -8.78 -2.7 L -9.13 -0.47 A 2.5 2.5 0 0 0 -9.09 0.47 L -8.57 2.71 A 2 2 0 0 0 -5.72 4.04 L -1.48 1.89 A 0.7 0.7 0 0 0 -1.1 1.27 Z" fill="#58B2F8"/><path d="M 1.1 -1.07 A 0.7 0.7 0 0 1 1.48 -1.69 L 6.15 -4.06 A 1.83 1.83 0 0 1 8.78 -2.7 L 9.13 -0.47 A 2.5 2.5 0 0 1 9.09 0.47 L 8.57 2.71 A 2 2 0 0 1 5.72 4.04 L 1.48 1.89 A 0.7 0.7 0 0 1 1.1 1.27 Z" fill="#58B2F8"/><rect x="-2.4" y="-2.7" width="4.8" height="5.4" rx="1.8" fill="#82C8FF"/></g>
+</svg></span>
+          <span class="s28"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <path d="M 5.5 27.8 C 11.5 35.2 52.5 35.2 58.5 27.8 C 51.5 20.8 12.5 20.8 5.5 27.8 Z" fill="#CCD5F5" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M 14.0 23.0 C 10.2 33.0 10.5 46.5 15.8 55.2 C 18.2 52.8 19.6 48.8 20.0 44.5 L 44.0 44.5 C 44.4 48.8 45.8 52.8 48.2 55.2 C 53.5 46.5 53.8 33.0 50.0 23.0 Z" fill="#E1E6FA" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M 16.8 28.5 C 16.8 44.8 22.0 53.0 32 53.0 C 42.0 53.0 47.2 44.8 47.2 28.5 Z" fill="#FFF7F4" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+  <rect x="21.4" y="38.5" width="4.8" height="7.4" rx="2.4" fill="#F2525C"/>
+  <circle cx="22.9" cy="40.6" r="1.05" fill="#FFFFFF"/>
+  <rect x="37.8" y="38.5" width="4.8" height="7.4" rx="2.4" fill="#3A97EA"/>
+  <circle cx="39.3" cy="40.6" r="1.05" fill="#FFFFFF"/>
+  <path d="M 29.8 47.2 Q 32 48.9 34.2 47.2" fill="none" stroke="#2B334A" stroke-width="2.0" stroke-linecap="round"/>
+  <path d="M 15.2 22.8 C 15.0 30.8 16.4 35.8 18.2 38.2 C 21.2 34.8 24.8 31.8 28.2 29.2 C 29.6 32.5 30.8 34.5 32.0 35.4 C 33.2 34.5 34.4 32.5 35.8 29.2 C 39.2 31.8 42.8 34.8 45.8 38.2 C 47.6 35.8 49.0 30.8 48.8 22.8 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M 19.68 27.76 A 0.55 0.55 0 0 1 20.63 27.59 L 21.28 28.38 A 0.45 0.45 0 0 0 21.61 28.54 L 22.64 28.57 A 0.55 0.55 0 0 1 23.09 29.42 L 22.54 30.29 A 0.45 0.45 0 0 0 22.49 30.65 L 22.78 31.64 A 0.55 0.55 0 0 1 22.11 32.32 L 21.12 32.07 A 0.45 0.45 0 0 0 20.75 32.14 L 19.91 32.71 A 0.55 0.55 0 0 1 19.05 32.3 L 18.98 31.27 A 0.45 0.45 0 0 0 18.81 30.94 L 17.99 30.32 A 0.55 0.55 0 0 1 18.13 29.37 L 19.08 28.99 A 0.45 0.45 0 0 0 19.34 28.72 Z" fill="#F2525C"/>
+  <path d="M 41.98 26.84 A 3.25 3.25 0 1 1 40.92 32.87 A 0.58 0.58 0 0 1 41.23 31.79 A 1.95 1.95 0 0 0 41.9 27.97 A 0.58 0.58 0 0 1 41.98 26.84 Z" fill="#3A97EA"/>
+  <path d="M 13.72 23.4 C 17.8 10.6 23.8 7.2 32 7.2 C 40.2 7.2 46.2 10.6 50.28 23.4 C 39.98 20.27 24.02 20.27 13.72 23.4 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M 13.72 23.4 C 24.02 20.27 39.98 20.27 50.28 23.4 L 49.78 19 C 39.78 15.87 24.22 15.87 14.22 19 Z" fill="#58B2F8" stroke="#2B334A" stroke-width="2.1" stroke-linejoin="round"/>
+  <path d="M 5.5 27.8 C 14.0 18.8 50.0 18.8 58.5 27.8" fill="none" stroke="#2B334A" stroke-width="2.4" stroke-linecap="round"/>
+  <g transform="translate(43.8 17.5) rotate(13) scale(0.78)" stroke="#2B334A" stroke-width="2.82" stroke-linejoin="round"><path d="M -1.1 -1.07 A 0.7 0.7 0 0 0 -1.48 -1.69 L -6.15 -4.06 A 1.83 1.83 0 0 0 -8.78 -2.7 L -9.13 -0.47 A 2.5 2.5 0 0 0 -9.09 0.47 L -8.57 2.71 A 2 2 0 0 0 -5.72 4.04 L -1.48 1.89 A 0.7 0.7 0 0 0 -1.1 1.27 Z" fill="#58B2F8"/><path d="M 1.1 -1.07 A 0.7 0.7 0 0 1 1.48 -1.69 L 6.15 -4.06 A 1.83 1.83 0 0 1 8.78 -2.7 L 9.13 -0.47 A 2.5 2.5 0 0 1 9.09 0.47 L 8.57 2.71 A 2 2 0 0 1 5.72 4.04 L 1.48 1.89 A 0.7 0.7 0 0 1 1.1 1.27 Z" fill="#58B2F8"/><rect x="-2.4" y="-2.7" width="4.8" height="5.4" rx="1.8" fill="#82C8FF"/></g>
+</svg></span>
+          <span class="s16"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <path d="M 5.5 27.8 C 11.5 35.2 52.5 35.2 58.5 27.8 C 51.5 20.8 12.5 20.8 5.5 27.8 Z" fill="#CCD5F5" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M 14.0 23.0 C 10.2 33.0 10.5 46.5 15.8 55.2 C 18.2 52.8 19.6 48.8 20.0 44.5 L 44.0 44.5 C 44.4 48.8 45.8 52.8 48.2 55.2 C 53.5 46.5 53.8 33.0 50.0 23.0 Z" fill="#E1E6FA" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M 16.8 28.5 C 16.8 44.8 22.0 53.0 32 53.0 C 42.0 53.0 47.2 44.8 47.2 28.5 Z" fill="#FFF7F4" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+  <rect x="21.4" y="38.5" width="4.8" height="7.4" rx="2.4" fill="#F2525C"/>
+  <circle cx="22.9" cy="40.6" r="1.05" fill="#FFFFFF"/>
+  <rect x="37.8" y="38.5" width="4.8" height="7.4" rx="2.4" fill="#3A97EA"/>
+  <circle cx="39.3" cy="40.6" r="1.05" fill="#FFFFFF"/>
+  <path d="M 29.8 47.2 Q 32 48.9 34.2 47.2" fill="none" stroke="#2B334A" stroke-width="2.0" stroke-linecap="round"/>
+  <path d="M 15.2 22.8 C 15.0 30.8 16.4 35.8 18.2 38.2 C 21.2 34.8 24.8 31.8 28.2 29.2 C 29.6 32.5 30.8 34.5 32.0 35.4 C 33.2 34.5 34.4 32.5 35.8 29.2 C 39.2 31.8 42.8 34.8 45.8 38.2 C 47.6 35.8 49.0 30.8 48.8 22.8 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M 19.68 27.76 A 0.55 0.55 0 0 1 20.63 27.59 L 21.28 28.38 A 0.45 0.45 0 0 0 21.61 28.54 L 22.64 28.57 A 0.55 0.55 0 0 1 23.09 29.42 L 22.54 30.29 A 0.45 0.45 0 0 0 22.49 30.65 L 22.78 31.64 A 0.55 0.55 0 0 1 22.11 32.32 L 21.12 32.07 A 0.45 0.45 0 0 0 20.75 32.14 L 19.91 32.71 A 0.55 0.55 0 0 1 19.05 32.3 L 18.98 31.27 A 0.45 0.45 0 0 0 18.81 30.94 L 17.99 30.32 A 0.55 0.55 0 0 1 18.13 29.37 L 19.08 28.99 A 0.45 0.45 0 0 0 19.34 28.72 Z" fill="#F2525C"/>
+  <path d="M 41.98 26.84 A 3.25 3.25 0 1 1 40.92 32.87 A 0.58 0.58 0 0 1 41.23 31.79 A 1.95 1.95 0 0 0 41.9 27.97 A 0.58 0.58 0 0 1 41.98 26.84 Z" fill="#3A97EA"/>
+  <path d="M 13.72 23.4 C 17.8 10.6 23.8 7.2 32 7.2 C 40.2 7.2 46.2 10.6 50.28 23.4 C 39.98 20.27 24.02 20.27 13.72 23.4 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M 13.72 23.4 C 24.02 20.27 39.98 20.27 50.28 23.4 L 49.78 19 C 39.78 15.87 24.22 15.87 14.22 19 Z" fill="#58B2F8" stroke="#2B334A" stroke-width="2.1" stroke-linejoin="round"/>
+  <path d="M 5.5 27.8 C 14.0 18.8 50.0 18.8 58.5 27.8" fill="none" stroke="#2B334A" stroke-width="2.4" stroke-linecap="round"/>
+  <g transform="translate(43.8 17.5) rotate(13) scale(0.78)" stroke="#2B334A" stroke-width="2.82" stroke-linejoin="round"><path d="M -1.1 -1.07 A 0.7 0.7 0 0 0 -1.48 -1.69 L -6.15 -4.06 A 1.83 1.83 0 0 0 -8.78 -2.7 L -9.13 -0.47 A 2.5 2.5 0 0 0 -9.09 0.47 L -8.57 2.71 A 2 2 0 0 0 -5.72 4.04 L -1.48 1.89 A 0.7 0.7 0 0 0 -1.1 1.27 Z" fill="#58B2F8"/><path d="M 1.1 -1.07 A 0.7 0.7 0 0 1 1.48 -1.69 L 6.15 -4.06 A 1.83 1.83 0 0 1 8.78 -2.7 L 9.13 -0.47 A 2.5 2.5 0 0 1 9.09 0.47 L 8.57 2.71 A 2 2 0 0 1 5.72 4.04 L 1.48 1.89 A 0.7 0.7 0 0 1 1.1 1.27 Z" fill="#58B2F8"/><rect x="-2.4" y="-2.7" width="4.8" height="5.4" rx="1.8" fill="#82C8FF"/></g>
+</svg></span>
+          <span class="s28"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 13.93 23.5 C 18.0 10.6 24.0 7.4 32 7.4 C 37.8 7.4 42.6 9.4 45.0 14.0"/>
+    <path d="M 5.8 27.8 C 10.67 22.7 24.69 20.55 37.25 21.37"/>
+    <path d="M 54.09 25.01 C 55.79 25.81 57.19 26.74 58.2 27.8"/>
+    <path d="M 5.8 27.8 C 8.0 30.6 10.6 32.2 13.2 33.0"/>
+    <path d="M 58.2 27.8 C 56.0 30.6 53.4 32.2 50.8 33.0"/>
+    <g transform="translate(43.8 17.5) rotate(13)">
+      <path d="M -1.6 -1.1 L -6.0 -3.4 C -7.0 -3.8 -7.4 3.8 -6.0 3.4 L -1.6 1.1"/>
+      <path d="M 1.6 -1.1 L 6.0 -3.4 C 7.0 -3.8 7.4 3.8 6.0 3.4 L 1.6 1.1"/>
+      <circle cx="0" cy="0" r="1.8" fill="currentColor" stroke="none"/>
+    </g>
+    <path d="M 14.2 23.6 C 10.6 33.5 10.8 46.5 15.8 54.8 C 18.0 52.5 19.4 48.8 19.8 45.0"/>
+    <path d="M 49.8 23.6 C 53.4 33.5 53.2 46.5 48.2 54.8 C 46.0 52.5 44.6 48.8 44.2 45.0"/>
+    <path d="M 16.2 22.9 C 16.2 30.2 17.2 34.8 18.6 37.2 C 21.6 34.2 25.0 31.4 28.2 29.0 C 29.6 32.2 30.8 34.2 32.0 35.0 C 33.2 34.2 34.4 32.2 35.8 29.0 C 39.0 31.4 42.4 34.2 45.4 37.2 C 46.8 34.8 47.7 30.5 47.8 23.4"/>
+    <path d="M 17.6 36.8 C 18.4 46.8 23.2 53.0 32.0 53.0 C 40.8 53.0 45.6 46.8 46.4 36.8"/>
+    <path d="M 29.8 47.2 Q 32 48.9 34.2 47.2" stroke-width="2.1"/>
+  </g>
+  <path d="M 21.5 40.9 A 2.3 2.3 0 0 1 26.1 40.9 L 26.1 43.5 A 2.3 2.3 0 0 1 21.5 43.5 Z M 22 40.7 A 1 1 0 1 0 24 40.7 A 1 1 0 1 0 22 40.7 Z" fill="currentColor" fill-rule="evenodd"/>
+  <path d="M 37.9 40.9 A 2.3 2.3 0 0 1 42.5 40.9 L 42.5 43.5 A 2.3 2.3 0 0 1 37.9 43.5 Z M 38.4 40.7 A 1 1 0 1 0 40.4 40.7 A 1 1 0 1 0 38.4 40.7 Z" fill="currentColor" fill-rule="evenodd"/>
+  <path d="M 19.56 26.79 A 0.5 0.5 0 0 1 20.43 26.63 L 21 27.36 A 0.4 0.4 0 0 0 21.32 27.52 L 22.25 27.52 A 0.5 0.5 0 0 1 22.66 28.3 L 22.14 29.07 A 0.4 0.4 0 0 0 22.09 29.41 L 22.38 30.3 A 0.5 0.5 0 0 1 21.77 30.93 L 20.87 30.68 A 0.4 0.4 0 0 0 20.53 30.74 L 19.78 31.28 A 0.5 0.5 0 0 1 18.98 30.9 L 18.95 29.97 A 0.4 0.4 0 0 0 18.79 29.66 L 18.04 29.11 A 0.5 0.5 0 0 1 18.16 28.24 L 19.03 27.92 A 0.4 0.4 0 0 0 19.27 27.67 Z" fill="currentColor"/>
+</svg></span>
+          <span class="s16"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 13.93 23.5 C 18.0 10.6 24.0 7.4 32 7.4 C 37.8 7.4 42.6 9.4 45.0 14.0"/>
+    <path d="M 5.8 27.8 C 10.67 22.7 24.69 20.55 37.25 21.37"/>
+    <path d="M 54.09 25.01 C 55.79 25.81 57.19 26.74 58.2 27.8"/>
+    <path d="M 5.8 27.8 C 8.0 30.6 10.6 32.2 13.2 33.0"/>
+    <path d="M 58.2 27.8 C 56.0 30.6 53.4 32.2 50.8 33.0"/>
+    <g transform="translate(43.8 17.5) rotate(13)">
+      <path d="M -1.6 -1.1 L -6.0 -3.4 C -7.0 -3.8 -7.4 3.8 -6.0 3.4 L -1.6 1.1"/>
+      <path d="M 1.6 -1.1 L 6.0 -3.4 C 7.0 -3.8 7.4 3.8 6.0 3.4 L 1.6 1.1"/>
+      <circle cx="0" cy="0" r="1.8" fill="currentColor" stroke="none"/>
+    </g>
+    <path d="M 14.2 23.6 C 10.6 33.5 10.8 46.5 15.8 54.8 C 18.0 52.5 19.4 48.8 19.8 45.0"/>
+    <path d="M 49.8 23.6 C 53.4 33.5 53.2 46.5 48.2 54.8 C 46.0 52.5 44.6 48.8 44.2 45.0"/>
+    <path d="M 16.2 22.9 C 16.2 30.2 17.2 34.8 18.6 37.2 C 21.6 34.2 25.0 31.4 28.2 29.0 C 29.6 32.2 30.8 34.2 32.0 35.0 C 33.2 34.2 34.4 32.2 35.8 29.0 C 39.0 31.4 42.4 34.2 45.4 37.2 C 46.8 34.8 47.7 30.5 47.8 23.4"/>
+    <path d="M 17.6 36.8 C 18.4 46.8 23.2 53.0 32.0 53.0 C 40.8 53.0 45.6 46.8 46.4 36.8"/>
+    <path d="M 29.8 47.2 Q 32 48.9 34.2 47.2" stroke-width="2.1"/>
+  </g>
+  <path d="M 21.5 40.9 A 2.3 2.3 0 0 1 26.1 40.9 L 26.1 43.5 A 2.3 2.3 0 0 1 21.5 43.5 Z M 22 40.7 A 1 1 0 1 0 24 40.7 A 1 1 0 1 0 22 40.7 Z" fill="currentColor" fill-rule="evenodd"/>
+  <path d="M 37.9 40.9 A 2.3 2.3 0 0 1 42.5 40.9 L 42.5 43.5 A 2.3 2.3 0 0 1 37.9 43.5 Z M 38.4 40.7 A 1 1 0 1 0 40.4 40.7 A 1 1 0 1 0 38.4 40.7 Z" fill="currentColor" fill-rule="evenodd"/>
+  <path d="M 19.56 26.79 A 0.5 0.5 0 0 1 20.43 26.63 L 21 27.36 A 0.4 0.4 0 0 0 21.32 27.52 L 22.25 27.52 A 0.5 0.5 0 0 1 22.66 28.3 L 22.14 29.07 A 0.4 0.4 0 0 0 22.09 29.41 L 22.38 30.3 A 0.5 0.5 0 0 1 21.77 30.93 L 20.87 30.68 A 0.4 0.4 0 0 0 20.53 30.74 L 19.78 31.28 A 0.5 0.5 0 0 1 18.98 30.9 L 18.95 29.97 A 0.4 0.4 0 0 0 18.79 29.66 L 18.04 29.11 A 0.5 0.5 0 0 1 18.16 28.24 L 19.03 27.92 A 0.4 0.4 0 0 0 19.27 27.67 Z" fill="currentColor"/>
+</svg></span>
+        </div>
+        <div class="mock-header">
+          <div class="mock-brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <path d="M 5.5 27.8 C 11.5 35.2 52.5 35.2 58.5 27.8 C 51.5 20.8 12.5 20.8 5.5 27.8 Z" fill="#CCD5F5" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M 14.0 23.0 C 10.2 33.0 10.5 46.5 15.8 55.2 C 18.2 52.8 19.6 48.8 20.0 44.5 L 44.0 44.5 C 44.4 48.8 45.8 52.8 48.2 55.2 C 53.5 46.5 53.8 33.0 50.0 23.0 Z" fill="#E1E6FA" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M 16.8 28.5 C 16.8 44.8 22.0 53.0 32 53.0 C 42.0 53.0 47.2 44.8 47.2 28.5 Z" fill="#FFF7F4" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+  <rect x="21.4" y="38.5" width="4.8" height="7.4" rx="2.4" fill="#F2525C"/>
+  <circle cx="22.9" cy="40.6" r="1.05" fill="#FFFFFF"/>
+  <rect x="37.8" y="38.5" width="4.8" height="7.4" rx="2.4" fill="#3A97EA"/>
+  <circle cx="39.3" cy="40.6" r="1.05" fill="#FFFFFF"/>
+  <path d="M 29.8 47.2 Q 32 48.9 34.2 47.2" fill="none" stroke="#2B334A" stroke-width="2.0" stroke-linecap="round"/>
+  <path d="M 15.2 22.8 C 15.0 30.8 16.4 35.8 18.2 38.2 C 21.2 34.8 24.8 31.8 28.2 29.2 C 29.6 32.5 30.8 34.5 32.0 35.4 C 33.2 34.5 34.4 32.5 35.8 29.2 C 39.2 31.8 42.8 34.8 45.8 38.2 C 47.6 35.8 49.0 30.8 48.8 22.8 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M 19.68 27.76 A 0.55 0.55 0 0 1 20.63 27.59 L 21.28 28.38 A 0.45 0.45 0 0 0 21.61 28.54 L 22.64 28.57 A 0.55 0.55 0 0 1 23.09 29.42 L 22.54 30.29 A 0.45 0.45 0 0 0 22.49 30.65 L 22.78 31.64 A 0.55 0.55 0 0 1 22.11 32.32 L 21.12 32.07 A 0.45 0.45 0 0 0 20.75 32.14 L 19.91 32.71 A 0.55 0.55 0 0 1 19.05 32.3 L 18.98 31.27 A 0.45 0.45 0 0 0 18.81 30.94 L 17.99 30.32 A 0.55 0.55 0 0 1 18.13 29.37 L 19.08 28.99 A 0.45 0.45 0 0 0 19.34 28.72 Z" fill="#F2525C"/>
+  <path d="M 41.98 26.84 A 3.25 3.25 0 1 1 40.92 32.87 A 0.58 0.58 0 0 1 41.23 31.79 A 1.95 1.95 0 0 0 41.9 27.97 A 0.58 0.58 0 0 1 41.98 26.84 Z" fill="#3A97EA"/>
+  <path d="M 13.72 23.4 C 17.8 10.6 23.8 7.2 32 7.2 C 40.2 7.2 46.2 10.6 50.28 23.4 C 39.98 20.27 24.02 20.27 13.72 23.4 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M 13.72 23.4 C 24.02 20.27 39.98 20.27 50.28 23.4 L 49.78 19 C 39.78 15.87 24.22 15.87 14.22 19 Z" fill="#58B2F8" stroke="#2B334A" stroke-width="2.1" stroke-linejoin="round"/>
+  <path d="M 5.5 27.8 C 14.0 18.8 50.0 18.8 58.5 27.8" fill="none" stroke="#2B334A" stroke-width="2.4" stroke-linecap="round"/>
+  <g transform="translate(43.8 17.5) rotate(13) scale(0.78)" stroke="#2B334A" stroke-width="2.82" stroke-linejoin="round"><path d="M -1.1 -1.07 A 0.7 0.7 0 0 0 -1.48 -1.69 L -6.15 -4.06 A 1.83 1.83 0 0 0 -8.78 -2.7 L -9.13 -0.47 A 2.5 2.5 0 0 0 -9.09 0.47 L -8.57 2.71 A 2 2 0 0 0 -5.72 4.04 L -1.48 1.89 A 0.7 0.7 0 0 0 -1.1 1.27 Z" fill="#58B2F8"/><path d="M 1.1 -1.07 A 0.7 0.7 0 0 1 1.48 -1.69 L 6.15 -4.06 A 1.83 1.83 0 0 1 8.78 -2.7 L 9.13 -0.47 A 2.5 2.5 0 0 1 9.09 0.47 L 8.57 2.71 A 2 2 0 0 1 5.72 4.04 L 1.48 1.89 A 0.7 0.7 0 0 1 1.1 1.27 Z" fill="#58B2F8"/><rect x="-2.4" y="-2.7" width="4.8" height="5.4" rx="1.8" fill="#82C8FF"/></g>
+</svg><span>澪依的博客</span></div>
+          <div class="mock-nav"><span>文章</span><span>标签</span></div>
+        </div>
+        <button class="btn fav-btn" data-fav="./avatar-color.svg">在当前浏览器标签页预览此 Favicon</button>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>方案 C · M 礼帽星光（字母结合）</h2>
+          <span>monogram-*.svg</span>
+        </div>
+        <div class="stage-row">
+          <div class="stage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Bold modern splayed rounded 'M' -->
+  <path d="M 12.35 54.5 A 3 3 0 0 1 9.39 51 L 13.35 27.67 A 3.2 3.2 0 0 1 16.5 25 L 20.86 25 A 2.5 2.5 0 0 1 22.94 26.12 L 30.83 38.04 A 1.4 1.4 0 0 0 33.17 38.04 L 41.06 26.12 A 2.5 2.5 0 0 1 43.14 25 L 47.5 25 A 3.2 3.2 0 0 1 50.65 27.67 L 54.61 51 A 3 3 0 0 1 51.65 54.5 L 48.78 54.5 A 2.6 2.6 0 0 1 46.22 52.35 L 43.93 39.39 A 0.8 0.8 0 0 0 42.49 39.07 L 35.86 48.47 A 2.2 2.2 0 0 1 34.06 49.4 L 29.94 49.4 A 2.2 2.2 0 0 1 28.14 48.47 L 21.51 39.07 A 0.8 0.8 0 0 0 20.07 39.39 L 17.78 52.35 A 2.6 2.6 0 0 1 15.22 54.5 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Left Peak: Twinkling Coral-Red Star -->
+  <path d="M 13.29 10.12 A 1 1 0 0 1 15 9.72 L 16.26 11.13 A 0.8 0.8 0 0 0 16.89 11.4 L 18.78 11.33 A 1 1 0 0 1 19.68 12.83 L 18.73 14.47 A 0.8 0.8 0 0 0 18.67 15.15 L 19.32 16.92 A 1 1 0 0 1 18.17 18.25 L 16.32 17.84 A 0.8 0.8 0 0 0 15.66 18 L 14.17 19.17 A 1 1 0 0 1 12.56 18.49 L 12.37 16.6 A 0.8 0.8 0 0 0 12.01 16.02 L 10.44 14.96 A 1 1 0 0 1 10.59 13.22 L 12.33 12.45 A 0.8 0.8 0 0 0 12.77 11.94 Z" fill="#F2525C" stroke="#2B334A" stroke-width="2.1" stroke-linejoin="round"/>
+  <!-- Right Peak: Jaunty Sun Hat with Sky-Blue Ribbon & Bow -->
+  <g transform="translate(47.0 17.0) rotate(16)">
+    <path d="M -14.8 4 C -9.5 -1.8 9.5 -1.8 14.8 4 C 10.5 8.2 -10.5 8.2 -14.8 4 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M -10.8 4.5 C -6.5 1.9 6.5 1.9 10.8 4.5 C 7.0 6.9 -7.0 6.9 -10.8 4.5 Z" fill="#E1E6FA"/>
+    <path d="M -9.9 1.11 C -8.0 -5.4 -4.4 -7.8 0 -7.8 C 4.4 -7.8 8.0 -5.4 9.9 1.11 C 4.19 -0.84 -4.19 -0.84 -9.9 1.11 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M -9.9 1.11 C -4.19 -0.84 4.19 -0.84 9.9 1.11 L 9.6 -1.69 C 4.09 -3.64 -4.09 -3.64 -9.6 -1.69 Z" fill="#58B2F8" stroke="#2B334A" stroke-width="1.9" stroke-linejoin="round"/>
+    <g transform="translate(6.4 -1.7) rotate(11) scale(0.55)" stroke="#2B334A" stroke-width="2.82" stroke-linejoin="round"><path d="M -1.1 -1.07 A 0.7 0.7 0 0 0 -1.48 -1.69 L -6.15 -4.06 A 1.83 1.83 0 0 0 -8.78 -2.7 L -9.13 -0.47 A 2.5 2.5 0 0 0 -9.09 0.47 L -8.57 2.71 A 2 2 0 0 0 -5.72 4.04 L -1.48 1.89 A 0.7 0.7 0 0 0 -1.1 1.27 Z" fill="#58B2F8"/><path d="M 1.1 -1.07 A 0.7 0.7 0 0 1 1.48 -1.69 L 6.15 -4.06 A 1.83 1.83 0 0 1 8.78 -2.7 L 9.13 -0.47 A 2.5 2.5 0 0 1 9.09 0.47 L 8.57 2.71 A 2 2 0 0 1 5.72 4.04 L 1.48 1.89 A 0.7 0.7 0 0 1 1.1 1.27 Z" fill="#58B2F8"/><rect x="-2.4" y="-2.7" width="4.8" height="5.4" rx="1.8" fill="#82C8FF"/></g>
+  </g>
+</svg><small>彩色版</small></div>
+          <div class="stage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <path d="M 13.0 52.0 L 17.6 27.2 L 32.0 45.8 L 46.4 27.2 L 51.0 52.0" fill="none" stroke="currentColor" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(47.0 16.2) rotate(16)" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M -7.6 1.0 C -7.2 -4.8 -3.9 -7.0 0 -7.0 C 3.9 -7.0 7.2 -4.8 7.6 1.0"/>
+    <path d="M -13.5 3.6 C -8.4 -1.0 8.4 -1.0 13.5 3.6"/>
+  </g>
+  <path d="M 13.43 10.55 A 0.95 0.95 0 0 1 15.06 10.18 L 16.15 11.42 A 0.75 0.75 0 0 0 16.75 11.68 L 18.41 11.6 A 0.95 0.95 0 0 1 19.27 13.03 L 18.42 14.46 A 0.75 0.75 0 0 0 18.37 15.1 L 18.95 16.65 A 0.95 0.95 0 0 1 17.85 17.92 L 16.24 17.55 A 0.75 0.75 0 0 0 15.6 17.7 L 14.31 18.73 A 0.95 0.95 0 0 1 12.77 18.08 L 12.62 16.43 A 0.75 0.75 0 0 0 12.28 15.87 L 10.9 14.96 A 0.95 0.95 0 0 1 11.04 13.3 L 12.57 12.64 A 0.75 0.75 0 0 0 12.99 12.15 Z" fill="currentColor"/>
+</svg><small>单色 currentColor</small></div>
+        </div>
+        <div class="sizes">
+          <span class="s48"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Bold modern splayed rounded 'M' -->
+  <path d="M 12.35 54.5 A 3 3 0 0 1 9.39 51 L 13.35 27.67 A 3.2 3.2 0 0 1 16.5 25 L 20.86 25 A 2.5 2.5 0 0 1 22.94 26.12 L 30.83 38.04 A 1.4 1.4 0 0 0 33.17 38.04 L 41.06 26.12 A 2.5 2.5 0 0 1 43.14 25 L 47.5 25 A 3.2 3.2 0 0 1 50.65 27.67 L 54.61 51 A 3 3 0 0 1 51.65 54.5 L 48.78 54.5 A 2.6 2.6 0 0 1 46.22 52.35 L 43.93 39.39 A 0.8 0.8 0 0 0 42.49 39.07 L 35.86 48.47 A 2.2 2.2 0 0 1 34.06 49.4 L 29.94 49.4 A 2.2 2.2 0 0 1 28.14 48.47 L 21.51 39.07 A 0.8 0.8 0 0 0 20.07 39.39 L 17.78 52.35 A 2.6 2.6 0 0 1 15.22 54.5 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Left Peak: Twinkling Coral-Red Star -->
+  <path d="M 13.29 10.12 A 1 1 0 0 1 15 9.72 L 16.26 11.13 A 0.8 0.8 0 0 0 16.89 11.4 L 18.78 11.33 A 1 1 0 0 1 19.68 12.83 L 18.73 14.47 A 0.8 0.8 0 0 0 18.67 15.15 L 19.32 16.92 A 1 1 0 0 1 18.17 18.25 L 16.32 17.84 A 0.8 0.8 0 0 0 15.66 18 L 14.17 19.17 A 1 1 0 0 1 12.56 18.49 L 12.37 16.6 A 0.8 0.8 0 0 0 12.01 16.02 L 10.44 14.96 A 1 1 0 0 1 10.59 13.22 L 12.33 12.45 A 0.8 0.8 0 0 0 12.77 11.94 Z" fill="#F2525C" stroke="#2B334A" stroke-width="2.1" stroke-linejoin="round"/>
+  <!-- Right Peak: Jaunty Sun Hat with Sky-Blue Ribbon & Bow -->
+  <g transform="translate(47.0 17.0) rotate(16)">
+    <path d="M -14.8 4 C -9.5 -1.8 9.5 -1.8 14.8 4 C 10.5 8.2 -10.5 8.2 -14.8 4 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M -10.8 4.5 C -6.5 1.9 6.5 1.9 10.8 4.5 C 7.0 6.9 -7.0 6.9 -10.8 4.5 Z" fill="#E1E6FA"/>
+    <path d="M -9.9 1.11 C -8.0 -5.4 -4.4 -7.8 0 -7.8 C 4.4 -7.8 8.0 -5.4 9.9 1.11 C 4.19 -0.84 -4.19 -0.84 -9.9 1.11 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M -9.9 1.11 C -4.19 -0.84 4.19 -0.84 9.9 1.11 L 9.6 -1.69 C 4.09 -3.64 -4.09 -3.64 -9.6 -1.69 Z" fill="#58B2F8" stroke="#2B334A" stroke-width="1.9" stroke-linejoin="round"/>
+    <g transform="translate(6.4 -1.7) rotate(11) scale(0.55)" stroke="#2B334A" stroke-width="2.82" stroke-linejoin="round"><path d="M -1.1 -1.07 A 0.7 0.7 0 0 0 -1.48 -1.69 L -6.15 -4.06 A 1.83 1.83 0 0 0 -8.78 -2.7 L -9.13 -0.47 A 2.5 2.5 0 0 0 -9.09 0.47 L -8.57 2.71 A 2 2 0 0 0 -5.72 4.04 L -1.48 1.89 A 0.7 0.7 0 0 0 -1.1 1.27 Z" fill="#58B2F8"/><path d="M 1.1 -1.07 A 0.7 0.7 0 0 1 1.48 -1.69 L 6.15 -4.06 A 1.83 1.83 0 0 1 8.78 -2.7 L 9.13 -0.47 A 2.5 2.5 0 0 1 9.09 0.47 L 8.57 2.71 A 2 2 0 0 1 5.72 4.04 L 1.48 1.89 A 0.7 0.7 0 0 1 1.1 1.27 Z" fill="#58B2F8"/><rect x="-2.4" y="-2.7" width="4.8" height="5.4" rx="1.8" fill="#82C8FF"/></g>
+  </g>
+</svg></span>
+          <span class="s28"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Bold modern splayed rounded 'M' -->
+  <path d="M 12.35 54.5 A 3 3 0 0 1 9.39 51 L 13.35 27.67 A 3.2 3.2 0 0 1 16.5 25 L 20.86 25 A 2.5 2.5 0 0 1 22.94 26.12 L 30.83 38.04 A 1.4 1.4 0 0 0 33.17 38.04 L 41.06 26.12 A 2.5 2.5 0 0 1 43.14 25 L 47.5 25 A 3.2 3.2 0 0 1 50.65 27.67 L 54.61 51 A 3 3 0 0 1 51.65 54.5 L 48.78 54.5 A 2.6 2.6 0 0 1 46.22 52.35 L 43.93 39.39 A 0.8 0.8 0 0 0 42.49 39.07 L 35.86 48.47 A 2.2 2.2 0 0 1 34.06 49.4 L 29.94 49.4 A 2.2 2.2 0 0 1 28.14 48.47 L 21.51 39.07 A 0.8 0.8 0 0 0 20.07 39.39 L 17.78 52.35 A 2.6 2.6 0 0 1 15.22 54.5 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Left Peak: Twinkling Coral-Red Star -->
+  <path d="M 13.29 10.12 A 1 1 0 0 1 15 9.72 L 16.26 11.13 A 0.8 0.8 0 0 0 16.89 11.4 L 18.78 11.33 A 1 1 0 0 1 19.68 12.83 L 18.73 14.47 A 0.8 0.8 0 0 0 18.67 15.15 L 19.32 16.92 A 1 1 0 0 1 18.17 18.25 L 16.32 17.84 A 0.8 0.8 0 0 0 15.66 18 L 14.17 19.17 A 1 1 0 0 1 12.56 18.49 L 12.37 16.6 A 0.8 0.8 0 0 0 12.01 16.02 L 10.44 14.96 A 1 1 0 0 1 10.59 13.22 L 12.33 12.45 A 0.8 0.8 0 0 0 12.77 11.94 Z" fill="#F2525C" stroke="#2B334A" stroke-width="2.1" stroke-linejoin="round"/>
+  <!-- Right Peak: Jaunty Sun Hat with Sky-Blue Ribbon & Bow -->
+  <g transform="translate(47.0 17.0) rotate(16)">
+    <path d="M -14.8 4 C -9.5 -1.8 9.5 -1.8 14.8 4 C 10.5 8.2 -10.5 8.2 -14.8 4 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M -10.8 4.5 C -6.5 1.9 6.5 1.9 10.8 4.5 C 7.0 6.9 -7.0 6.9 -10.8 4.5 Z" fill="#E1E6FA"/>
+    <path d="M -9.9 1.11 C -8.0 -5.4 -4.4 -7.8 0 -7.8 C 4.4 -7.8 8.0 -5.4 9.9 1.11 C 4.19 -0.84 -4.19 -0.84 -9.9 1.11 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M -9.9 1.11 C -4.19 -0.84 4.19 -0.84 9.9 1.11 L 9.6 -1.69 C 4.09 -3.64 -4.09 -3.64 -9.6 -1.69 Z" fill="#58B2F8" stroke="#2B334A" stroke-width="1.9" stroke-linejoin="round"/>
+    <g transform="translate(6.4 -1.7) rotate(11) scale(0.55)" stroke="#2B334A" stroke-width="2.82" stroke-linejoin="round"><path d="M -1.1 -1.07 A 0.7 0.7 0 0 0 -1.48 -1.69 L -6.15 -4.06 A 1.83 1.83 0 0 0 -8.78 -2.7 L -9.13 -0.47 A 2.5 2.5 0 0 0 -9.09 0.47 L -8.57 2.71 A 2 2 0 0 0 -5.72 4.04 L -1.48 1.89 A 0.7 0.7 0 0 0 -1.1 1.27 Z" fill="#58B2F8"/><path d="M 1.1 -1.07 A 0.7 0.7 0 0 1 1.48 -1.69 L 6.15 -4.06 A 1.83 1.83 0 0 1 8.78 -2.7 L 9.13 -0.47 A 2.5 2.5 0 0 1 9.09 0.47 L 8.57 2.71 A 2 2 0 0 1 5.72 4.04 L 1.48 1.89 A 0.7 0.7 0 0 1 1.1 1.27 Z" fill="#58B2F8"/><rect x="-2.4" y="-2.7" width="4.8" height="5.4" rx="1.8" fill="#82C8FF"/></g>
+  </g>
+</svg></span>
+          <span class="s16"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Bold modern splayed rounded 'M' -->
+  <path d="M 12.35 54.5 A 3 3 0 0 1 9.39 51 L 13.35 27.67 A 3.2 3.2 0 0 1 16.5 25 L 20.86 25 A 2.5 2.5 0 0 1 22.94 26.12 L 30.83 38.04 A 1.4 1.4 0 0 0 33.17 38.04 L 41.06 26.12 A 2.5 2.5 0 0 1 43.14 25 L 47.5 25 A 3.2 3.2 0 0 1 50.65 27.67 L 54.61 51 A 3 3 0 0 1 51.65 54.5 L 48.78 54.5 A 2.6 2.6 0 0 1 46.22 52.35 L 43.93 39.39 A 0.8 0.8 0 0 0 42.49 39.07 L 35.86 48.47 A 2.2 2.2 0 0 1 34.06 49.4 L 29.94 49.4 A 2.2 2.2 0 0 1 28.14 48.47 L 21.51 39.07 A 0.8 0.8 0 0 0 20.07 39.39 L 17.78 52.35 A 2.6 2.6 0 0 1 15.22 54.5 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Left Peak: Twinkling Coral-Red Star -->
+  <path d="M 13.29 10.12 A 1 1 0 0 1 15 9.72 L 16.26 11.13 A 0.8 0.8 0 0 0 16.89 11.4 L 18.78 11.33 A 1 1 0 0 1 19.68 12.83 L 18.73 14.47 A 0.8 0.8 0 0 0 18.67 15.15 L 19.32 16.92 A 1 1 0 0 1 18.17 18.25 L 16.32 17.84 A 0.8 0.8 0 0 0 15.66 18 L 14.17 19.17 A 1 1 0 0 1 12.56 18.49 L 12.37 16.6 A 0.8 0.8 0 0 0 12.01 16.02 L 10.44 14.96 A 1 1 0 0 1 10.59 13.22 L 12.33 12.45 A 0.8 0.8 0 0 0 12.77 11.94 Z" fill="#F2525C" stroke="#2B334A" stroke-width="2.1" stroke-linejoin="round"/>
+  <!-- Right Peak: Jaunty Sun Hat with Sky-Blue Ribbon & Bow -->
+  <g transform="translate(47.0 17.0) rotate(16)">
+    <path d="M -14.8 4 C -9.5 -1.8 9.5 -1.8 14.8 4 C 10.5 8.2 -10.5 8.2 -14.8 4 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M -10.8 4.5 C -6.5 1.9 6.5 1.9 10.8 4.5 C 7.0 6.9 -7.0 6.9 -10.8 4.5 Z" fill="#E1E6FA"/>
+    <path d="M -9.9 1.11 C -8.0 -5.4 -4.4 -7.8 0 -7.8 C 4.4 -7.8 8.0 -5.4 9.9 1.11 C 4.19 -0.84 -4.19 -0.84 -9.9 1.11 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M -9.9 1.11 C -4.19 -0.84 4.19 -0.84 9.9 1.11 L 9.6 -1.69 C 4.09 -3.64 -4.09 -3.64 -9.6 -1.69 Z" fill="#58B2F8" stroke="#2B334A" stroke-width="1.9" stroke-linejoin="round"/>
+    <g transform="translate(6.4 -1.7) rotate(11) scale(0.55)" stroke="#2B334A" stroke-width="2.82" stroke-linejoin="round"><path d="M -1.1 -1.07 A 0.7 0.7 0 0 0 -1.48 -1.69 L -6.15 -4.06 A 1.83 1.83 0 0 0 -8.78 -2.7 L -9.13 -0.47 A 2.5 2.5 0 0 0 -9.09 0.47 L -8.57 2.71 A 2 2 0 0 0 -5.72 4.04 L -1.48 1.89 A 0.7 0.7 0 0 0 -1.1 1.27 Z" fill="#58B2F8"/><path d="M 1.1 -1.07 A 0.7 0.7 0 0 1 1.48 -1.69 L 6.15 -4.06 A 1.83 1.83 0 0 1 8.78 -2.7 L 9.13 -0.47 A 2.5 2.5 0 0 1 9.09 0.47 L 8.57 2.71 A 2 2 0 0 1 5.72 4.04 L 1.48 1.89 A 0.7 0.7 0 0 1 1.1 1.27 Z" fill="#58B2F8"/><rect x="-2.4" y="-2.7" width="4.8" height="5.4" rx="1.8" fill="#82C8FF"/></g>
+  </g>
+</svg></span>
+          <span class="s28"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <path d="M 13.0 52.0 L 17.6 27.2 L 32.0 45.8 L 46.4 27.2 L 51.0 52.0" fill="none" stroke="currentColor" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(47.0 16.2) rotate(16)" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M -7.6 1.0 C -7.2 -4.8 -3.9 -7.0 0 -7.0 C 3.9 -7.0 7.2 -4.8 7.6 1.0"/>
+    <path d="M -13.5 3.6 C -8.4 -1.0 8.4 -1.0 13.5 3.6"/>
+  </g>
+  <path d="M 13.43 10.55 A 0.95 0.95 0 0 1 15.06 10.18 L 16.15 11.42 A 0.75 0.75 0 0 0 16.75 11.68 L 18.41 11.6 A 0.95 0.95 0 0 1 19.27 13.03 L 18.42 14.46 A 0.75 0.75 0 0 0 18.37 15.1 L 18.95 16.65 A 0.95 0.95 0 0 1 17.85 17.92 L 16.24 17.55 A 0.75 0.75 0 0 0 15.6 17.7 L 14.31 18.73 A 0.95 0.95 0 0 1 12.77 18.08 L 12.62 16.43 A 0.75 0.75 0 0 0 12.28 15.87 L 10.9 14.96 A 0.95 0.95 0 0 1 11.04 13.3 L 12.57 12.64 A 0.75 0.75 0 0 0 12.99 12.15 Z" fill="currentColor"/>
+</svg></span>
+          <span class="s16"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <path d="M 13.0 52.0 L 17.6 27.2 L 32.0 45.8 L 46.4 27.2 L 51.0 52.0" fill="none" stroke="currentColor" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(47.0 16.2) rotate(16)" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M -7.6 1.0 C -7.2 -4.8 -3.9 -7.0 0 -7.0 C 3.9 -7.0 7.2 -4.8 7.6 1.0"/>
+    <path d="M -13.5 3.6 C -8.4 -1.0 8.4 -1.0 13.5 3.6"/>
+  </g>
+  <path d="M 13.43 10.55 A 0.95 0.95 0 0 1 15.06 10.18 L 16.15 11.42 A 0.75 0.75 0 0 0 16.75 11.68 L 18.41 11.6 A 0.95 0.95 0 0 1 19.27 13.03 L 18.42 14.46 A 0.75 0.75 0 0 0 18.37 15.1 L 18.95 16.65 A 0.95 0.95 0 0 1 17.85 17.92 L 16.24 17.55 A 0.75 0.75 0 0 0 15.6 17.7 L 14.31 18.73 A 0.95 0.95 0 0 1 12.77 18.08 L 12.62 16.43 A 0.75 0.75 0 0 0 12.28 15.87 L 10.9 14.96 A 0.95 0.95 0 0 1 11.04 13.3 L 12.57 12.64 A 0.75 0.75 0 0 0 12.99 12.15 Z" fill="currentColor"/>
+</svg></span>
+        </div>
+        <div class="mock-header">
+          <div class="mock-brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Bold modern splayed rounded 'M' -->
+  <path d="M 12.35 54.5 A 3 3 0 0 1 9.39 51 L 13.35 27.67 A 3.2 3.2 0 0 1 16.5 25 L 20.86 25 A 2.5 2.5 0 0 1 22.94 26.12 L 30.83 38.04 A 1.4 1.4 0 0 0 33.17 38.04 L 41.06 26.12 A 2.5 2.5 0 0 1 43.14 25 L 47.5 25 A 3.2 3.2 0 0 1 50.65 27.67 L 54.61 51 A 3 3 0 0 1 51.65 54.5 L 48.78 54.5 A 2.6 2.6 0 0 1 46.22 52.35 L 43.93 39.39 A 0.8 0.8 0 0 0 42.49 39.07 L 35.86 48.47 A 2.2 2.2 0 0 1 34.06 49.4 L 29.94 49.4 A 2.2 2.2 0 0 1 28.14 48.47 L 21.51 39.07 A 0.8 0.8 0 0 0 20.07 39.39 L 17.78 52.35 A 2.6 2.6 0 0 1 15.22 54.5 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Left Peak: Twinkling Coral-Red Star -->
+  <path d="M 13.29 10.12 A 1 1 0 0 1 15 9.72 L 16.26 11.13 A 0.8 0.8 0 0 0 16.89 11.4 L 18.78 11.33 A 1 1 0 0 1 19.68 12.83 L 18.73 14.47 A 0.8 0.8 0 0 0 18.67 15.15 L 19.32 16.92 A 1 1 0 0 1 18.17 18.25 L 16.32 17.84 A 0.8 0.8 0 0 0 15.66 18 L 14.17 19.17 A 1 1 0 0 1 12.56 18.49 L 12.37 16.6 A 0.8 0.8 0 0 0 12.01 16.02 L 10.44 14.96 A 1 1 0 0 1 10.59 13.22 L 12.33 12.45 A 0.8 0.8 0 0 0 12.77 11.94 Z" fill="#F2525C" stroke="#2B334A" stroke-width="2.1" stroke-linejoin="round"/>
+  <!-- Right Peak: Jaunty Sun Hat with Sky-Blue Ribbon & Bow -->
+  <g transform="translate(47.0 17.0) rotate(16)">
+    <path d="M -14.8 4 C -9.5 -1.8 9.5 -1.8 14.8 4 C 10.5 8.2 -10.5 8.2 -14.8 4 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M -10.8 4.5 C -6.5 1.9 6.5 1.9 10.8 4.5 C 7.0 6.9 -7.0 6.9 -10.8 4.5 Z" fill="#E1E6FA"/>
+    <path d="M -9.9 1.11 C -8.0 -5.4 -4.4 -7.8 0 -7.8 C 4.4 -7.8 8.0 -5.4 9.9 1.11 C 4.19 -0.84 -4.19 -0.84 -9.9 1.11 Z" fill="#FFFFFF" stroke="#2B334A" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M -9.9 1.11 C -4.19 -0.84 4.19 -0.84 9.9 1.11 L 9.6 -1.69 C 4.09 -3.64 -4.09 -3.64 -9.6 -1.69 Z" fill="#58B2F8" stroke="#2B334A" stroke-width="1.9" stroke-linejoin="round"/>
+    <g transform="translate(6.4 -1.7) rotate(11) scale(0.55)" stroke="#2B334A" stroke-width="2.82" stroke-linejoin="round"><path d="M -1.1 -1.07 A 0.7 0.7 0 0 0 -1.48 -1.69 L -6.15 -4.06 A 1.83 1.83 0 0 0 -8.78 -2.7 L -9.13 -0.47 A 2.5 2.5 0 0 0 -9.09 0.47 L -8.57 2.71 A 2 2 0 0 0 -5.72 4.04 L -1.48 1.89 A 0.7 0.7 0 0 0 -1.1 1.27 Z" fill="#58B2F8"/><path d="M 1.1 -1.07 A 0.7 0.7 0 0 1 1.48 -1.69 L 6.15 -4.06 A 1.83 1.83 0 0 1 8.78 -2.7 L 9.13 -0.47 A 2.5 2.5 0 0 1 9.09 0.47 L 8.57 2.71 A 2 2 0 0 1 5.72 4.04 L 1.48 1.89 A 0.7 0.7 0 0 1 1.1 1.27 Z" fill="#58B2F8"/><rect x="-2.4" y="-2.7" width="4.8" height="5.4" rx="1.8" fill="#82C8FF"/></g>
+  </g>
+</svg><span>MioYi's Blog</span></div>
+          <div class="mock-nav"><span>Blogs</span><span>Tags</span></div>
+        </div>
+        <button class="btn fav-btn" data-fav="./monogram-color.svg">在当前浏览器标签页预览此 Favicon</button>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const themeBtn = document.getElementById("theme-btn");
+    const sizeRange = document.getElementById("size-range");
+    const sizeVal = document.getElementById("size-val");
+    const tintPicker = document.getElementById("tint-picker");
+    const favLink = document.getElementById("live-favicon");
+
+    themeBtn.addEventListener("click", () => {
+      const dark = root.dataset.theme !== "dark";
+      root.dataset.theme = dark ? "dark" : "light";
+      const nextColor = dark ? "#f4f4f5" : "#27272a";
+      root.style.setProperty("--icon-color", nextColor);
+      tintPicker.value = nextColor;
+    });
+
+    sizeRange.addEventListener("input", () => {
+      const v = sizeRange.value + "px";
+      root.style.setProperty("--logo-size", v);
+      sizeVal.textContent = v;
+    });
+
+    tintPicker.addEventListener("input", () => {
+      root.style.setProperty("--icon-color", tintPicker.value);
+    });
+
+    document.querySelectorAll(".fav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        favLink.href = btn.dataset.fav;
+        document.querySelectorAll(".fav-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
